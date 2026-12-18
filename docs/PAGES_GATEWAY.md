@@ -2,7 +2,7 @@
 
 Planned public origin: `https://intimacare-clinic.pages.dev`.
 Source: `Niket-Malik/IntimaCare`. The Pages project is connected to GitHub.
-Automatic deployments are disabled and the gateway remains closed.
+Automatic deployments are disabled. The approved review gateway is live.
 
 ## Account inventory, 18 December 2026
 
@@ -19,9 +19,16 @@ public routes, and approved records were imported.
 See the [secure migration status](SECURE_DATA_MIGRATION.md) for verification
 and remaining launch requirements. Google OAuth and Turnstile are configured
 as Worker secrets. Google consent is in testing mode. The Pages project is
-connected with production auto-deploy off, previews disabled, no deployments,
-`GATEWAY_ENABLED=no` and fail-open disabled. Review the support email and
-consent publishing status before public launch.
+connected with production auto-deploy off, previews disabled and fail-open
+disabled. An approved manual review deployment is live with
+`GATEWAY_ENABLED=yes`, `BOOKING_ENABLED=no` and `INDEX_PUBLIC=no`.
+Review the support email and consent publishing status before public launch.
+
+Live checks verified English and Hindi rendering on desktop and mobile,
+noindex headers on HTML, Google authorization initiation, booking rejection,
+unauthorized doctor API rejection and preview-origin rejection. Completing
+Google consent, doctor password/TOTP sign-in and physical-device push delivery
+still require a live operator test. No real bookings were submitted.
 
 ## Request flow
 
@@ -54,10 +61,9 @@ This is defense in depth: the deployed backend must also have no public route,
 custom domain, workers.dev URL or preview URL. Verify those settings on Cloudflare
 after any approved deployment. Local tests cannot prove live edge routing.
 
-`GATEWAY_ENABLED=no` closes the entire planned Pages site by default. In addition,
-the production backend starts with `BOOKING_ENABLED=no` and `INDEX_PUBLIC=no`.
-After separate approval, the gateway can be enabled for operator review while
-public appointment submissions and indexing remain disabled. Enabling real
+`GATEWAY_ENABLED=no` closes the Pages gateway. The approved review configuration
+sets it to `yes`, while the production backend retains `BOOKING_ENABLED=no` and
+`INDEX_PUBLIC=no`. Enabling real
 bookings and indexing requires explicit launch approval. Existing local behavior
 is unchanged when these deployment-only controls are absent.
 
@@ -95,7 +101,7 @@ its displayed URL; that command runs the existing Worker directly.
 ## GitHub-connected Pages settings
 
 The existing project uses Git integration. Its source is
-`Niket-Malik/IntimaCare` for the Cloudflare GitHub app.
+`Niket-Malik/IntimaCare` through the Cloudflare GitHub app.
 
 | Setting | Planned value |
 | --- | --- |
@@ -122,6 +128,11 @@ A normal push with a new commit cannot pass the build guard. Keep automatic
 production deployments disabled as well. Initial project creation can start a
 build, so obtain approval before creating the project; an unapproved build must
 remain blocked. No deployment workflow or Cloudflare API token is added to GitHub.
+
+The review release was manually uploaded with Wrangler from the approved
+commit. Direct uploads bypass the build guard, so operators must run the guarded
+build with the approved commit SHA before uploading and obtain release approval
+first. Future pushes do not automatically deploy.
 
 Keep all runtime OAuth, TOTP, password pepper, bootstrap, Turnstile and VAPID
 secrets on the backend Worker in Cloudflare. The Pages gateway needs only its
