@@ -40,7 +40,7 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
   assert.equal(backendConfig.preview_urls,false)
   assert.deepEqual(backendConfig.routes,[])
   assert.equal(backendConfig.vars.GATEWAY_ONLY,'yes')
-  assert.equal(backendConfig.vars.INDEX_PUBLIC,'no')
+  assert.equal(backendConfig.vars.INDEX_PUBLIC,'yes')
   assert.equal(backendConfig.vars.BOOKING_ENABLED,'yes')
   assert.equal(backendConfig.assets.run_worker_first,true)
   assert.deepEqual((await readdir('pages/dist')).sort(),['_routes.json','_worker.js'])
@@ -69,7 +69,7 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
   },{
     name:'backend',modules:true,scriptPath:'.wrangler/gateway-production-test/backend.mjs',compatibilityDate:'2026-02-01',
     d1Databases:{DB:'gateway-isolated-d1'},
-    bindings:{PUBLIC_ORIGIN:origin,GATEWAY_ONLY:'yes',BOOKING_ENABLED:'yes',INDEX_PUBLIC:'yes',BOOTSTRAP_KEY:bootstrap,TOTP_KEY:random(),PASSWORD_PEPPER:random(),
+    bindings:{PUBLIC_ORIGIN:origin,GATEWAY_ONLY:'yes',BOOKING_ENABLED:'yes',INDEX_PUBLIC:'yes',GOOGLE_VERIFICATION:'gateway-verification-fixture',BOOTSTRAP_KEY:bootstrap,TOTP_KEY:random(),PASSWORD_PEPPER:random(),
       GOOGLE_CLIENT_ID:clientId,GOOGLE_CLIENT_SECRET:clientSecret,TURNSTILE_SECRET:'gateway-test-only',
       VAPID_PUBLIC:vapidPublic.toString('base64url'),VAPID_PRIVATE:vapid.d,VAPID_SUBJECT:'mailto:test@example.test'},
     assets:{directory:'dist',binding:'ASSETS',routerConfig:{has_user_worker:true,invoke_user_worker_ahead_of_assets:true},assetConfig:{html_handling:'none'}},
@@ -116,14 +116,33 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
       assert.match(html,new RegExp('<link rel="canonical" href="'+origin+'/'+lang+'">'))
       assert.match(html,/<script type="application\/ld\+json">/)
       assert.match(html,/<h1/)
+      assert.equal(response.headers.has('X-Robots-Tag'),false)
+      assert.ok(!/<meta name="robots" content="noindex/.test(html))
+      assert.match(html,/<meta name="google-site-verification" content="gateway-verification-fixture">/)
       assert.match(response.headers.get('Content-Security-Policy'),/default-src 'self'/)
       const dashboard=await request('/'+lang+'/dashboard')
       assert.equal(dashboard.headers.get('location'),'/'+lang+'/doctor-login')
       assert.equal(dashboard.headers.get('Cache-Control'),'no-store')
+      assert.match(dashboard.headers.get('X-Robots-Tag'),/noindex/)
     }
     const sitemap=await(await request('/sitemap.xml')).text()
     assert.ok(sitemap.includes(origin+'/en/services'))
     assert.ok(!sitemap.includes('/dashboard')&&!sitemap.includes('/doctor-login'))
+    const publicUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1])
+    assert.equal(publicUrls.length,14)
+    for(const target of publicUrls){
+      const response=await request(new URL(target).pathname)
+      const html=await response.text()
+      assert.equal(response.status,200,target)
+      assert.equal(response.headers.has('X-Robots-Tag'),false,target)
+      assert.ok(!/<meta name="robots" content="noindex/.test(html),target)
+      assert.ok(html.includes('name="google-site-verification" content="gateway-verification-fixture"'),target)
+    }
+    for(const lang of ['en','hi'])for(const route of ['doctor-login','setup','dashboard','portal','login','guest','book']){
+      const response=await request('/'+lang+'/'+route)
+      assert.match(response.headers.get('X-Robots-Tag'),/noindex/)
+      assert.equal(response.headers.get('Cache-Control'),'no-store')
+    }
     assert.ok((await(await request('/robots.txt')).text()).includes(origin+'/sitemap.xml'))
     assert.equal((await request('/sw.js')).headers.get('Cache-Control'),'no-cache')
     const manifest=await(await request('/manifest.webmanifest')).json()
