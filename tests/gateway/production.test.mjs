@@ -33,7 +33,7 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
   const pages=JSON.parse(await readFile('pages/wrangler.jsonc','utf8'))
   const backendConfig=JSON.parse(await readFile('wrangler.backend.jsonc','utf8'))
   assert.equal(pages.vars.PUBLIC_ORIGIN,origin)
-  assert.equal(pages.vars.GATEWAY_ENABLED,'no')
+  assert.equal(pages.vars.GATEWAY_ENABLED,'yes')
   assert.equal(pages.env.preview.vars.GATEWAY_ENABLED,'no')
   assert.deepEqual(pages.env.preview.services,[])
   assert.equal(backendConfig.workers_dev,false)

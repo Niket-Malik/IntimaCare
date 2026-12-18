@@ -6,7 +6,7 @@
   "send_metrics": false,
   "vars": {
     "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
-    "GATEWAY_ENABLED": "no"
+    "GATEWAY_ENABLED": "yes"
   },
   "services": [{"binding":"BACKEND","service":"intimacare-backend"}],
   "env": {
