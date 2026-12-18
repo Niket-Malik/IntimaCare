@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { build } from 'esbuild'
 import { mkdir,readFile,readdir } from 'node:fs/promises'
-import { createHash,createHmac,generateKeyPairSync,randomBytes } from 'node:crypto'
+import { createHash,createHmac,generateKeyPairSync,pbkdf2Sync,randomBytes } from 'node:crypto'
 import { performance } from 'node:perf_hooks'
 import { spawnSync } from 'node:child_process'
 import { Miniflare,convertV4MiniflareOptions } from 'miniflare'
@@ -136,8 +136,18 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
     const enrolled=await request('/api/setup',{body:{...setup,secret,code:totp(secret)}})
     assert.equal(enrolled.status,201)
     const {codes}=await enrolled.json()
+    // Rehearse a locally unpeppered imported doctor using synthetic credentials.
+    const salt=randomBytes(16)
+    const oldHash='imported-unpeppered-v1$100000$'+salt.toString('hex')+'$'+pbkdf2Sync(setup.password,salt,100000,32,'sha256').toString('hex')
+    await database.prepare("UPDATE users SET password=? WHERE role='doctor'").bind(oldHash).run()
+    assert.equal((await request('/api/login',{body:{identifier:setup.email,password:setup.password,code:'00000x'}})).status,401)
+    assert.equal((await database.prepare("SELECT password FROM users WHERE role='doctor'").first()).password,oldHash)
     const login=await request('/api/login',{body:{identifier:setup.email,password:setup.password,code:codes[0]}})
     assert.equal(login.status,200)
+    const upgraded=(await database.prepare("SELECT password FROM users WHERE role='doctor'").first()).password
+    assert.match(upgraded,/^100000\$[a-f0-9]{32}\$[a-f0-9]{64}$/)
+    assert.notEqual(upgraded,oldHash)
+    assert.equal((await request('/api/login',{body:{identifier:setup.email,password:setup.password,code:codes[1]}})).status,200)
     assert.ok(login.headers.getSetCookie().some(value=>value.startsWith('__Host-intimacare=')&&/; Secure(?:;|$)/i.test(value)&&/; HttpOnly(?:;|$)/i.test(value)))
     const doctorCookie=cookie(login)
     assert.equal((await request('/en/dashboard',{cookies:doctorCookie})).status,200)

@@ -34,6 +34,11 @@ export async function verifyPassword(secret:string,value?:string,pepper?:string)
   const [iterations,salt,reference] = (value ?? [rounds,'0'.repeat(32),'0'.repeat(64)].join('$')).split('$')
   return equals(await pbkdf(secret,salt,Number(iterations),pepper),reference) && !!value
 }
+// Only explicitly marked imported doctor hashes may use the old local scheme.
+export function importedDoctorHash(value?:string){
+  const match=value?.match(/^imported-unpeppered-v1\$(100000\$[a-f0-9]{32}\$[a-f0-9]{64})$/)
+  return match?.[1]
+}
 export const local = (c:Ctx) => c.env.LOCAL_DEV === 'yes' && ['localhost','127.0.0.1'].includes(new URL(c.req.url).hostname)
 export function passwordPepper(c:Ctx){
   const secret=c.env.PASSWORD_PEPPER

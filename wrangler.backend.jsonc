@@ -14,6 +14,6 @@
     "INDEX_PUBLIC": "no"
   },
   "assets": {"directory":"./dist","binding":"ASSETS","html_handling":"none","run_worker_first":true},
-  "d1_databases": [{"binding":"DB","database_name":"intimacare","database_id":"00000000-0000-0000-0000-000000000000","migrations_dir":"migrations"}],
+  "d1_databases": [{"binding":"DB","database_name":"intimacare","database_id":"f91b4924-e622-4a54-ba8b-7883b082b34d","migrations_dir":"migrations"}],
   "observability": {"enabled":false}
 }

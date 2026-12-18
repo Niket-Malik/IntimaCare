@@ -1,8 +1,27 @@
 # Cloudflare Pages gateway preparation
 
 Planned public origin: `https://intimacare-clinic.pages.dev`.
-Source: `Niket-Malik/IntimaCare`. These files prepare a local deployment path;
-they do not create a Pages project, Worker, D1 database or live deployment.
+Source: `Niket-Malik/IntimaCare`. The Pages project is connected to GitHub.
+Automatic deployments are disabled and the gateway remains closed.
+
+## Account inventory, 18 December 2026
+
+Read-only Wrangler listings returned no Pages projects and no D1 databases.
+Deployment lookups for `intimacare` and `intimacare-backend` both returned
+Worker not found. This inventory applies to the authenticated account only.
+Cloudflare subsequently accepted the exact hostname `intimacare-clinic.pages.dev`.
+The initial inspection made no changes. After separate approval, an empty
+production D1 database named `intimacare` was created in APAC. Its ID is now
+configured in `wrangler.backend.jsonc`. All six migrations were subsequently
+applied with approval. The private backend was subsequently deployed without
+public routes, and approved records were imported.
+
+See the [secure migration status](SECURE_DATA_MIGRATION.md) for verification
+and remaining launch requirements. Google OAuth and Turnstile are configured
+as Worker secrets. Google consent is in testing mode. The Pages project is
+connected with production auto-deploy off, previews disabled, no deployments,
+`GATEWAY_ENABLED=no` and fail-open disabled. Review the support email and
+consent publishing status before public launch.
 
 ## Request flow
 
@@ -42,10 +61,8 @@ public appointment submissions and indexing remain disabled. Enabling real
 bookings and indexing requires explicit launch approval. Existing local behavior
 is unchanged when these deployment-only controls are absent.
 
-The production D1 ID remains an all-zero placeholder. Do not deploy it. An
-approved production database must be selected and its ID configured separately.
-Local database records, `.dev.vars`, credentials and encryption keys are neither
-copied nor changed by the gateway build or its automated tests.
+The gateway build and automated tests do not copy or modify local records,
+`.dev.vars`, credentials or encryption keys.
 
 ## Local checks
 
@@ -75,9 +92,9 @@ database. Neither requires changes to Google OAuth settings. For an interactive
 view of the existing site, use the normal `npm start` development command and
 its displayed URL; that command runs the existing Worker directly.
 
-## GitHub-connected Pages settings: apply only after approval
+## GitHub-connected Pages settings
 
-Use a Git-integrated Pages project, not Direct Upload. Choose only
+The existing project uses Git integration. Its source is
 `Niket-Malik/IntimaCare` for the Cloudflare GitHub app.
 
 | Setting | Planned value |

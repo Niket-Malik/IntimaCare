@@ -4,7 +4,7 @@ import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { canCancel, clinicNow, hhmm, options, type Appointment } from '../shared/clinic'
 import { audit, clinic, clinicSnapshot, db, doctorConfigured, sameClinicRevision } from './db'
-import { captcha, currentUser, equals, hash, hashPassword, limit, local, login, logout, passwordPepper, random, seal, totp, totpSecret, unseal, verifyPassword, type App, type Ctx, type User } from './security'
+import { captcha, currentUser, equals, hash, hashPassword, importedDoctorHash, limit, local, login, logout, passwordPepper, random, seal, totp, totpSecret, unseal, verifyPassword, type App, type Ctx, type User } from './security'
 import { dispatchPush, dispatchRequestPush, endpointSchema, pushConfigured, subscriptionSchema } from './push'
 import { finishGoogle, startGoogle } from './google'
 
@@ -51,7 +51,9 @@ api.post('/login',async c=>{
   const identifier=phone.success?phone.data:v.identifier.toLowerCase()
   if(!await limit(c,'login-id',10,600_000,identifier)) return failure(c,'rate',429)
   const user=await db(c.env.DB,"SELECT * FROM users WHERE role='doctor' AND (email=? OR mobile=?)",identifier,identifier).first<User>()
-  if(!await verifyPassword(v.password,user?.password,passwordPepper(c)) || !user) return failure(c,'credentials',401)
+  const pepper=passwordPepper(c)
+  const legacy=user?.role==='doctor'?importedDoctorHash(user.password):undefined
+  if(!await verifyPassword(v.password,legacy??user?.password,legacy?undefined:pepper) || !user) return failure(c,'credentials',401)
   if(user.role==='doctor') {
     if(!v.code) return failure(c,'twoFactor',401)
     if(!user.totp) return failure(c,'credentials',401)
@@ -68,6 +70,12 @@ api.post('/login',async c=>{
       verified=changes(await db(c.env.DB,"DELETE FROM recovery WHERE hash=? AND user_id=? AND kind='doctor_backup' AND expires>?",await hash(v.code),user.id,Date.now()).run())===1
     }
     if(!verified) return failure(c,'credentials',401)
+    if(legacy){
+      if(!pepper) return failure(c,'credentials',401)
+      const upgraded=await hashPassword(v.password,pepper)
+      if(changes(await db(c.env.DB,'UPDATE users SET password=? WHERE id=? AND password=?',upgraded,user.id,user.password).run())!==1)
+        return failure(c,'credentials',401)
+    }
     await audit(c.env.DB,user.id,'doctor_login').run()
   }
   await logout(c)
