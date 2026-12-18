@@ -1,0 +1,68 @@
+# Testing report
+
+Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
+
+| Check | Result |
+| --- | --- |
+| Local D1 migration | Applied successfully. |
+| TypeScript | Passed with no type errors. |
+| Vitest | 11 tests passed. |
+| Playwright | Latest subscription-fix run: 15 passed, 1 failed on unrelated enlarged-text navigation overflow; push checks passed. |
+| Vite production build | Built successfully. |
+| Wrangler deployment dry run | Bundled the Worker and static assets successfully. |
+| npm audit | 0 known dependency vulnerabilities at verification time. |
+| Backup restoration | Exported a dummy booking, encrypted and decrypted the SQL, verified matching hashes, and restored it into an isolated local D1 database. The booking and both overlap triggers were present. |
+
+## Functional and security coverage
+
+Playwright exercised guest booking in the form, the private guest link, first-time and returning Google patient sign-in, preserved history for previously linked Google accounts, doctor TOTP enrollment and login, recovery codes, appointment history, idempotent retries, concurrent approval, rejection, cancellation, walk-in booking, holiday restrictions, content updates reflected in SSR, CSV formula protection, the calendar’s three views and offline navigation.
+
+Negative checks covered unrelated origins, patient access to doctor APIs, another patient's cancellation, guest token guessing protection through an unrelated internal ID, one-use doctor code behavior, invalid credentials during TOTP replay, revocation of legacy patient sessions during migration, escaped stored content and public sitemap exclusion. Vitest covered time zone and boundaries, clinic schema validation, cancellation cutoff, password hashing, TOTP and CSV escaping.
+
+## Google OAuth verification
+
+Playwright used an isolated Workers runtime and D1 database. A test-only provider fixture exchanged authorization codes, checked the PKCE verifier, and supplied signed ID tokens. The Worker verified the signatures and claims through the production verification path. The tests covered the English desktop and Hindi mobile sign-in UI, first login, returning by Google subject after an email change, logout, wrong state, missing browser cookie, replay, invalid issuer or audience, wrong nonce, expiry, an unverified email claim, and an invalid signature.
+
+The tests confirmed that retiring account linking cancels pending linking requests, retains normal OAuth requests, and preserves historical appointments for Google accounts already connected to a patient record. They also confirmed that an email match alone does not grant access to a legacy account. Both languages expose Google as the only patient sign-in option. The doctor routes remain outside the sitemap and send noindex headers, the dashboard and APIs require a doctor session, and setup closes after successful enrollment. A live Google login requires the Cloud Console configuration and credentials from [Google Sign-In setup](GOOGLE_SIGN_IN.md).
+
+## Web Push verification
+
+Windows Brave live testing found the browser push transport disabled despite site permission being Allowed. Enabling **Use Google services for push messaging** and relaunching produced a real D1 subscription (API 200), an accepted encrypted test delivery (provider 201), browser receipt, and a service-worker notification with the expected generic title, body and dashboard URL. Pre/post hashes confirmed preservation of `.dev.vars`, users including doctor credentials/TOTP, appointments and clinic content. New regression checks exercise the native AbortError and translated recovery guidance before any registration API request, followed by successful enable in English and Hindi.
+
+The subscription-fix regression run found a separate navigation overflow at 1366 px with enlarged text during the public doctor-profile checks (1399 px document width). This layout issue is outside the push fix; notification checks passed before that failure. TypeScript, 11 unit tests and the production build passed.
+
+The Workers/D1 workflow verified guest and authenticated appointment triggers, multiple doctor endpoints, duplicate suppression during booking retries, subscription ownership and removal, unauthorized access, and rejection of unsupported endpoint hosts. Its test push provider verified actual VAPID signatures and decrypted aes128gcm payloads. HTTP 410 removed expired subscriptions; HTTP 503 did not interrupt booking. Both accepted and declined patient alerts were verified, including Hindi payloads. English and Hindi dashboard controls covered permission request, denied permission, enable, disable, test results, and mobile and desktop overflow checks. A signed-out appointment deep link survived password and TOTP authentication and opened only its authorized request.
+
+Service-worker unit tests verified localized notification text, icons, safe click navigation and rejection of external targets in an isolated worker context. These tests simulate the browser permission and push provider interfaces. They do not demonstrate physical OS display or closed-tab delivery. Real Windows Chrome/Edge, Android and iOS home-screen delivery remain manual checks with configured VAPID secrets. See [Push setup and live-device checklist](PUSH_NOTIFICATIONS.md).
+
+## Contact page verification
+
+The doctor workflow saved both contact numbers through **Website content**, checked persistence in D1, and verified the public HTML and contact metadata. Tests covered international number validation in English and Hindi, clearing a number to hide its card, the Clinic Hours link, and the two-column desktop and stacked mobile layouts. They compared the homepage and Contact page styles, labels, and link targets at both viewport sizes and verified that both pages reflect saved edits. Keyboard activation and intercepted navigation verified the `tel:` and `wa.me` destinations using reserved fictional numbers. The Contact page passed axe checks at 320 px with enlarged text and high contrast, which also carried over to the homepage section.
+
+## Responsive and accessibility coverage
+
+The doctor workflow loaded a legacy single profile into the first slot, edited both profiles independently through the dashboard, rejected a third profile, and checked the saved names, photos and details on the homepage and Our Doctors page in both languages at mobile and desktop widths. Both profiles use the common booking link.
+
+The homepage and Services page displayed the same four translated services at 390 px and 1366 px. The tests verified the one- and two-column layouts, consistent desktop card heights, localized catalog metadata, and booking links that contain only the standard booking path. The doctor workflow edited a seeded description and verified the updated public HTML. The service migration was also applied to an empty local database and to a saved demo catalog in the isolated test Worker.
+
+Playwright checked English and Hindi home pages and the booking entry at 320 × 568, 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1366 × 768 and 1920 × 1080. It checked the doctor appointments view at 390 × 844. Edge, Firefox and WebKit on Windows passed smoke checks for the English and Hindi mobile home, booking and theme controls. These runs cover the WebKit engine on Windows. Safari on Apple hardware remains a launch check.
+
+Automated axe analysis reported zero violations for the tested English homepage. Browser checks covered keyboard skip navigation, text size, light, dark and high-contrast themes, and guided-tour controls. The booking test verified the tour targets on all three steps before completing a guest request. Migration 0006 updated the saved default bilingual help FAQ while preserving custom FAQ text and clinic settings. Real-device installation and push delivery depend on platform capabilities and remain launch checks.
+
+## Lighthouse
+
+Lighthouse 13.9.0 audited the English homepage on Windows against the production build served by local Wrangler. The isolated audit server had a matching `PUBLIC_ORIGIN` and `INDEX_PUBLIC=yes` to exercise public indexing configuration. The main development environment keeps indexing disabled.
+
+| Preset | Performance | Accessibility | Best practices | SEO | Largest contentful paint | Total blocking time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 98 | 100 | 100 | 100 | 2.0 s | 120 ms |
+| Desktop | 100 | 100 | 100 | 100 | 0.4 s | 10 ms |
+
+These are local measurements for one page. Repeat them after adding verified content and deploying to the target Worker. The hosted CPU budget, production Turnstile flow, real-device Web Push and Google indexing were outside the local verification environment.
+
+## Screenshots
+
+- Home [desktop](../screenshots/home-desktop.png) and [mobile](../screenshots/home-mobile.png)
+- Booking [desktop](../screenshots/booking-desktop.png) and [mobile](../screenshots/booking-mobile.png)
+- Doctor portal [desktop](../screenshots/doctor-desktop.png) and [mobile](../screenshots/doctor-mobile.png)
+

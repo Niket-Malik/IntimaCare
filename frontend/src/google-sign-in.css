@@ -1,0 +1,23 @@
+@font-face {
+  font-family:"Google Sans Variable";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("@fontsource-variable/google-sans/files/google-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+2000-206F;
+}
+@font-face {
+  font-family:"Google Sans Variable";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+  src:url("@fontsource-variable/google-sans/files/google-sans-devanagari-wght-normal.woff2") format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+A8E0-A8FF,U+11B00-11B09;
+}
+.google-sign-in {
+  justify-self:start;display:inline-flex;align-items:center;gap:10px;
+  min-height:44px;max-width:100%;padding:0 12px;border:1px solid #747775;border-radius:4px;
+  background:#fff;color:#1f1f1f;font:500 .875rem/1.43 "Google Sans Variable",Arial,sans-serif;
+}
+.google-sign-in img{width:18px;height:18px}
+.google-sign-in:hover:not(:disabled){background:#f8faff}

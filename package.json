@@ -1,0 +1,51 @@
+{
+  "name": "intimacare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "wrangler dev --var LOCAL_DEV:yes",
+    "start": "npm run build && npm run dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0",
+    "@fontsource-variable/google-sans": "^5.3.5",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/noto-sans-devanagari": "^5",
+    "@fontsource-variable/playfair-display": "^5",
+    "@fullcalendar/core": "^6.1.20",
+    "@fullcalendar/daygrid": "^6.1.20",
+    "@fullcalendar/react": "^6.1.20",
+    "@fullcalendar/timegrid": "^6.1.20",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "driver.js": "^1.4",
+    "hono": "^4.12",
+    "i18next": "^27.2.13",
+    "jose": "^6.3.1",
+    "lucide-react": "^0.575",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4",
+    "@cloudflare/workers-types": "^4",
+    "@playwright/test": "^1.58",
+    "@tailwindcss/vite": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261210.1",
+    "tailwindcss": "^4",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4",
+    "wrangler": "^4"
+  }
+}

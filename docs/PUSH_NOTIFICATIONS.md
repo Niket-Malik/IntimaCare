@@ -1,0 +1,88 @@
+# Doctor and patient Web Push
+
+The doctor dashboard includes **Enable Notifications**, per-device subscription and browser permission status, **Disable device notifications**, and **Send Test Notification**. Each device signs in with the same doctor account and subscribes separately.
+
+New pending requests create delivery records for all subscribed doctor endpoints in the same D1 transaction as the appointment. The Worker starts sending immediately after the booking response is prepared. Guest and signed-in patient requests follow the same path. Accepting or declining a request creates delivery records for that patient's subscribed devices. Push service acceptance and operating-system display are separate outcomes.
+
+Payloads are encrypted with aes128gcm through the MIT-licensed `@block65/webcrypto-web-push` package. VAPID signs outgoing requests. Notifications contain generic text, language and an internal appointment reference. They omit patient names, phone numbers and medical information.
+
+## Generate VAPID keys
+
+Run once from a private terminal.
+
+```powershell
+node scripts/vapid.mjs
+```
+
+Copy the printed values into the ignored local `.dev.vars` file. Keep the same key pair across restarts.
+
+```dotenv
+VAPID_PUBLIC=<printed VAPID_PUBLIC>
+VAPID_PRIVATE=<printed VAPID_PRIVATE>
+VAPID_SUBJECT=mailto:your-clinic-contact@example.com
+```
+
+The subject must be your real monitored contact address or an HTTPS contact URL before launch. The example above is a placeholder.
+
+## Local setup
+
+1. Run `npm ci`, `npm run db:local`, and `npm start`.
+2. Open `http://localhost:8787/en/doctor-login` or `http://localhost:8787/hi/doctor-login`. Use the existing doctor credentials and TOTP.
+3. On Overview or Clinic tools, select Enable Notifications and allow permission. Confirm that the device is subscribed.
+4. Select Send Test Notification. An accepted result means the provider accepted the encrypted request. Check that the OS displays it.
+5. Submit a dummy guest booking from a different browser or private window. Confirm the notification opens that request, then accept or decline it.
+6. Sign out, click another notification, complete password and TOTP, and confirm the requested appointment opens.
+7. Subscribe a dummy patient device, make a request, and verify acceptance and rejection updates. The patient's appointment history also shows decisions.
+
+Localhost and 127.0.0.1 have separate cookies, permissions and subscriptions. Use one hostname consistently. Provider delivery still needs an internet connection. Existing patient subscriptions saved before encryption keys were stored must be enabled again in the patient portal.
+
+## Production setup
+
+Back up the database, apply migration 0005, and configure the secrets on the intended Cloudflare Worker.
+
+```powershell
+npx wrangler secret put VAPID_PUBLIC
+npx wrangler secret put VAPID_PRIVATE
+npx wrangler secret put VAPID_SUBJECT
+npx wrangler d1 migrations apply DB --remote
+npm run deploy
+```
+
+Set PUBLIC_ORIGIN to the exact HTTPS clinic origin and keep LOCAL_DEV unset. Keep VAPID_PRIVATE in the clinic's recovery vault with its original key pair. Rotating the public key requires each device to subscribe again. Deploy code and migrations in a maintenance window.
+
+The Doctor Dashboard and appointment APIs require a doctor session. Notification links use an opaque appointment reference in the URL fragment. The browser carries the fragment through the sign-in redirect, and successful password plus TOTP sign-in opens the referenced appointment. Each appointment is loaded through the authorized API before displaying its details.
+
+## Devices and permissions
+
+- Windows Chrome and Edge and Android browsers can subscribe when their PushManager API is available. Installation is optional on supported desktop and Android browsers.
+- On compatible iPhone and iPad versions, use Share, Add to Home Screen, open the installed app, sign in, then select Enable Notifications.
+- If permission is blocked, enable it in browser or OS settings and return to the dashboard. Subscribe independently on every device.
+- The device must allow notifications and background browser activity. Focus modes, battery restrictions, browser shutdown and network conditions can delay or suppress delivery.
+
+[Apple home-screen Web Push](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) · [Browser notification permissions](https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API)
+
+## Delivery failures and duplicate protection
+
+### Permission allowed but registration fails
+
+Browser permission and a push-service subscription are separate. In Brave, open `brave://settings/privacy`, enable **Use Google services for push messaging**, and use **Relaunch**. Return to the doctor dashboard and select Enable Notifications. A native `AbortError: Registration failed - push service error` happens before `PUT /api/push`; changing D1 or regenerating VAPID keys cannot repair a disabled browser transport. If the setting is already enabled, check internet connectivity and the browser's push service status. IntimaCare displays translated guidance for native push registration failures separately from API errors.
+
+[Brave's push messaging setting](https://support.brave.app/hc/en-us/articles/360017989132-How-do-I-change-my-Privacy-Settings)
+
+Local verification on Windows Brave confirmed this failure with the transport disabled. After enabling it and relaunching, the existing key pair registered successfully: the API returned 200, D1 stored one subscription, the provider accepted the test with HTTP 201, Brave recorded receipt, and `ServiceWorkerRegistration.getNotifications()` returned the expected test notification. The `.dev.vars` file, doctor account and TOTP data, appointments, and clinic content matched their pre-test hashes.
+
+A unique event and endpoint pair prevents duplicate delivery records. A guarded update claims a pending record before sending. HTTP 404 or 410 removes an expired endpoint. Other HTTP errors and network timeouts mark the delivery failed. Automatic resending is deliberately avoided after an uncertain network outcome because the provider may already have accepted it. Booking and decision responses succeed independently of push transport failures. Test notifications report provider acceptance, and dashboard history remains available.
+
+For operational inspection, a Cloudflare operator can query aggregate delivery state without patient details.
+
+```powershell
+npx wrangler d1 execute DB --remote --command "SELECT kind,state,COUNT(*) AS total FROM push_deliveries GROUP BY kind,state"
+```
+
+A sending record can remain after a Worker interruption. The request remains in the doctor's dashboard. A push service acceptance response does not guarantee a displayed alert. This free-plan implementation makes immediate best-effort attempts and cannot promise instant delivery during outages or quota exhaustion.
+
+## Verification performed and remaining live checks
+
+Automated tests register and remove subscriptions, check browser permission handling, decrypt actual outgoing Web Push payloads and validate VAPID signatures in the test provider, verify guest and authenticated triggers and duplicate suppression, remove an expired endpoint, and test the doctor notification target through password and TOTP. Service-worker tests exercise push and notification-click events without an open tab context.
+
+Live OS delivery with all website tabs closed still requires manual verification with real VAPID configuration on Windows Chrome and Edge, Android, and a compatible iOS home-screen installation. Also verify denied permission recovery, multiple physical devices, background browser settings and notifications after a service worker update.
