@@ -24,6 +24,38 @@ for(const [width,height] of sizes)test('responsive '+width+' × '+height,async({
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   if(width===390||width===1366)await page.screenshot({path:'screenshots/booking-'+(width===390?'mobile':'desktop')+'.png'})
 })
+test('header stays usable at every text size in English and Hindi',async({page})=>{
+  for(const lang of ['en','hi']){
+    await page.goto('/'+lang)
+    await page.evaluate(()=>document.fonts.ready)
+    for(const size of ['normal','large','largest']){
+      await page.getByRole('button',{name:lang==='en'?'Help & accessibility':'मदद और सुगम्यता',exact:true}).click()
+      await page.getByRole('combobox',{name:lang==='en'?'Text size':'अक्षरों का आकार',exact:true}).selectOption(size)
+      await page.keyboard.press('Escape')
+      for(const width of [320,390,768,901,1024,1280,1366,1920]){
+        await page.setViewportSize({width,height:900})
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth),lang+' '+size+' '+width).toBeLessThanOrEqual(width)
+        const account=page.locator('header .account')
+        await expect(account).toBeVisible()
+        await expect(account).toHaveText(lang==='en'?'Login':'लॉग इन करें')
+        const bounds=(await account.boundingBox())!
+        expect(bounds.height).toBeGreaterThanOrEqual(44)
+        expect(bounds.x).toBeGreaterThanOrEqual(0)
+        expect(bounds.x+bounds.width).toBeLessThanOrEqual(width)
+      }
+    }
+    await page.setViewportSize({width:390,height:900})
+    const toggle=page.locator('.menu-toggle')
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded','true')
+    const links=page.locator('#main-menu a')
+    await expect(links).toHaveCount(6)
+    for(const link of await links.all())await expect(link).toBeVisible()
+    await toggle.click()
+    await expect(toggle).toHaveAttribute('aria-expanded','false')
+  }
+})
+
 test('guest books from the interface and opens a private link',async({page})=>{
   async function checkTour(target:string){
     await page.getByRole('button',{name:'Help & accessibility'}).click()

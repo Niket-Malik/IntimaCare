@@ -30,11 +30,12 @@ img{display:block;max-width:100%;height:auto}
 .skip-link{position:fixed;z-index:120;top:8px;left:8px;padding:.6rem 1rem;background:var(--surface);transform:translateY(-170%)}
 .skip-link:focus{transform:none}
 .site-header{position:relative;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.header-row{min-height:83px;display:flex;align-items:center;justify-content:space-between;gap:clamp(.6rem,2vw,1.9rem)}
+.header-row{min-height:83px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(.6rem,2vw,1.9rem);padding-block:.6rem}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;font-family:"Playfair Display Variable",Georgia,serif;font-size:1.58rem;letter-spacing:-.045em;font-weight:750;color:var(--forest)}
 .brand>span:last-child>span{color:var(--green);font-weight:600}
 .brand-icon{display:inline-grid;width:40px;height:40px;place-items:center;border-radius:12px;background:#234b35;color:#fff}
 .main-nav,.header-actions,.languages{display:flex;align-items:center;gap:clamp(.4rem,1.35vw,1.3rem)}
+.header-actions{margin-left:auto}
 .main-nav a{display:grid;place-items:center;min-height:44px;text-decoration:none;font-size:.88rem;font-weight:560;white-space:nowrap;color:var(--ink)}
 .main-nav a:hover,.main-nav a[aria-current=page]{color:var(--forest);text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:9px}
 .languages{gap:0;border:1px solid var(--line);border-radius:9px;padding:2px}

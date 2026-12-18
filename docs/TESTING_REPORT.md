@@ -7,7 +7,7 @@ Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and is
 | Local D1 migration | Applied successfully. |
 | TypeScript | Passed with no type errors. |
 | Vitest | 11 tests passed. |
-| Playwright | Latest subscription-fix run: 15 passed, 1 failed on unrelated enlarged-text navigation overflow; push checks passed. |
+| Playwright | Header-fix regression run: all 17 tests passed using Chromium. |
 | Vite production build | Built successfully. |
 | Wrangler deployment dry run | Bundled the Worker and static assets successfully. |
 | npm audit | 0 known dependency vulnerabilities at verification time. |
@@ -29,7 +29,7 @@ The tests confirmed that retiring account linking cancels pending linking reques
 
 Windows Brave live testing found the browser push transport disabled despite site permission being Allowed. Enabling **Use Google services for push messaging** and relaunching produced a real D1 subscription (API 200), an accepted encrypted test delivery (provider 201), browser receipt, and a service-worker notification with the expected generic title, body and dashboard URL. Pre/post hashes confirmed preservation of `.dev.vars`, users including doctor credentials/TOTP, appointments and clinic content. New regression checks exercise the native AbortError and translated recovery guidance before any registration API request, followed by successful enable in English and Hindi.
 
-The subscription-fix regression run found a separate navigation overflow at 1366 px with enlarged text during the public doctor-profile checks (1399 px document width). This layout issue is outside the push fix; notification checks passed before that failure. TypeScript, 11 unit tests and the production build passed.
+The earlier 1366 px enlarged-text navigation overflow is resolved by allowing the header groups to wrap and keeping the action group aligned to the right. A dedicated regression test checks English and Hindi at normal, large and largest text sizes across 320, 390, 768, 901, 1024, 1280, 1366 and 1920 px. It verifies readable login labels, 44 px touch targets, no horizontal page overflow and the mobile menu. The full 17-test browser suite, TypeScript, 11 unit tests and production build passed.
 
 The Workers/D1 workflow verified guest and authenticated appointment triggers, multiple doctor endpoints, duplicate suppression during booking retries, subscription ownership and removal, unauthorized access, and rejection of unsupported endpoint hosts. Its test push provider verified actual VAPID signatures and decrypted aes128gcm payloads. HTTP 410 removed expired subscriptions; HTTP 503 did not interrupt booking. Both accepted and declined patient alerts were verified, including Hindi payloads. English and Hindi dashboard controls covered permission request, denied permission, enable, disable, test results, and mobile and desktop overflow checks. A signed-out appointment deep link survived password and TOTP authentication and opened only its authorized request.
 
