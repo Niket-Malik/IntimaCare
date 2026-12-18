@@ -21,7 +21,8 @@ and remaining launch requirements. Google OAuth and Turnstile are configured
 as Worker secrets. Google consent is in testing mode. The Pages project is
 connected with production auto-deploy off, previews disabled and fail-open
 disabled. An approved manual review deployment is live with
-`GATEWAY_ENABLED=yes`, `BOOKING_ENABLED=no` and `INDEX_PUBLIC=no`.
+`GATEWAY_ENABLED=yes` and `INDEX_PUBLIC=no`. The owner subsequently approved
+enabling public booking for manual testing with `BOOKING_ENABLED=yes`.
 Review the support email and consent publishing status before public launch.
 
 Live checks verified English and Hindi rendering on desktop and mobile,
@@ -62,9 +63,9 @@ custom domain, workers.dev URL or preview URL. Verify those settings on Cloudfla
 after any approved deployment. Local tests cannot prove live edge routing.
 
 `GATEWAY_ENABLED=no` closes the Pages gateway. The approved review configuration
-sets it to `yes`, while the production backend retains `BOOKING_ENABLED=no` and
-`INDEX_PUBLIC=no`. Enabling real
-bookings and indexing requires explicit launch approval. Existing local behavior
+sets it to `yes`. The owner approved `BOOKING_ENABLED=yes` for manual testing,
+while `INDEX_PUBLIC=no` remains in effect. Enabling indexing requires explicit
+approval. Existing local behavior
 is unchanged when these deployment-only controls are absent.
 
 The gateway build and automated tests do not copy or modify local records,

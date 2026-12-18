@@ -41,7 +41,7 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
   assert.deepEqual(backendConfig.routes,[])
   assert.equal(backendConfig.vars.GATEWAY_ONLY,'yes')
   assert.equal(backendConfig.vars.INDEX_PUBLIC,'no')
-  assert.equal(backendConfig.vars.BOOKING_ENABLED,'no')
+  assert.equal(backendConfig.vars.BOOKING_ENABLED,'yes')
   assert.equal(backendConfig.assets.run_worker_first,true)
   assert.deepEqual((await readdir('pages/dist')).sort(),['_routes.json','_worker.js'])
   const blocked=spawnSync(process.execPath,['scripts/approved-pages-build.mjs'],{

@@ -10,7 +10,7 @@
   "vars": {
     "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
     "GATEWAY_ONLY": "yes",
-    "BOOKING_ENABLED": "no",
+    "BOOKING_ENABLED": "yes",
     "INDEX_PUBLIC": "no"
   },
   "assets": {"directory":"./dist","binding":"ASSETS","html_handling":"none","run_worker_first":true},
