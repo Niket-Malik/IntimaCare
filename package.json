@@ -4,11 +4,14 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "build:pages:approved": "node scripts/approved-pages-build.mjs",
     "dev": "wrangler dev --var LOCAL_DEV:yes",
     "start": "npm run build && npm run dev",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:gateway": "npm run build:pages && node --test tests/gateway/production.test.mjs",
     "db:local": "wrangler d1 migrations apply DB --local",
     "deploy": "npm run build && wrangler deploy"
   },

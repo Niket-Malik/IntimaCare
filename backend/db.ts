@@ -1,7 +1,7 @@
 import { clinicSchema } from '../shared/validation'
 import { initialClinic } from '../shared/clinic'
 export type Env = {
-  DB: D1Database; ASSETS: Fetcher; LOCAL_DEV?: string; PUBLIC_ORIGIN?: string; INDEX_PUBLIC?: string;
+  DB: D1Database; ASSETS: Fetcher; LOCAL_DEV?: string; PUBLIC_ORIGIN?: string; INDEX_PUBLIC?: string; GATEWAY_ONLY?: string; BOOKING_ENABLED?: string;
   TURNSTILE_SECRET?: string; TURNSTILE_SITE_KEY?: string; BOOTSTRAP_KEY?: string;
   GOOGLE_CLIENT_ID?: string; GOOGLE_CLIENT_SECRET?: string;
   TOTP_KEY?: string; PASSWORD_PEPPER?: string; GOOGLE_VERIFICATION?: string; VAPID_PUBLIC?:string; VAPID_PRIVATE?:string; VAPID_SUBJECT?:string

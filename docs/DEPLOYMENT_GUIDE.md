@@ -1,5 +1,10 @@
 # Deploy to Cloudflare Workers
 
+For the approved `intimacare-clinic.pages.dev` architecture, use the separate
+[Pages gateway plan](PAGES_GATEWAY.md). The Workers-only instructions below are
+an alternative; do not apply them to the Pages production backend. The Pages
+plan keeps that backend private and has separate production configuration.
+
 ## Create a test deployment
 
 1. Create a Cloudflare account on the Free plan and confirm that you can use a Workers subdomain. Create a private GitHub repository for this project if you want a remote. Push reviewed source files and preserve the ignore rules.

@@ -101,6 +101,7 @@ api.post('/setup',async c=>{
 })
 
 async function book(c:Ctx,walkIn=false){
+  if(!walkIn&&c.env.BOOKING_ENABLED==='no')return failure(c,'unavailable',503)
   if(!walkIn&&!await limit(c,'booking',12))return failure(c,'rate',429)
   const parsed=bookingSchema.safeParse(await c.req.json())
   if(!parsed.success)return failure(c,'invalid')

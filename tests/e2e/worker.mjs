@@ -35,8 +35,14 @@ await build({
   format:'esm',platform:'browser',jsx:'automatic',conditions:['workerd','worker','browser'],
   loader:{'.css':'empty','.png':'dataurl'},define:{'process.env.NODE_ENV':'"production"'},
 })
+await build({entryPoints:['pages/gateway.ts'],bundle:true,outfile:outdir+'/gateway.mjs',format:'esm',platform:'browser'})
 const simulator=new Miniflare(convertV4MiniflareOptions({
-  host:'127.0.0.1',port:8792,modules:true,scriptPath:outdir+'/index.mjs',
+  host:'127.0.0.1',port:8792,workers:[{
+    name:'gateway',modules:true,scriptPath:outdir+'/gateway.mjs',
+    bindings:{PUBLIC_ORIGIN:origin,GATEWAY_ENABLED:'yes',LOCAL_DEV:'yes'},
+    serviceBindings:{BACKEND:'backend'},
+  },{
+  name:'backend',modules:true,scriptPath:outdir+'/index.mjs',
   compatibilityDate:'2026-02-01',d1Databases:{DB:'intimacare-e2e'},
   bindings:{LOCAL_DEV:'yes',BOOTSTRAP_KEY:key,GOOGLE_CLIENT_ID:clientId,GOOGLE_CLIENT_SECRET:clientSecret,VAPID_PUBLIC:vapidPublic.toString('base64url'),VAPID_PRIVATE:pushJwk.d,VAPID_SUBJECT:'mailto:test@example.test'},
   assets:{directory:'dist',binding:'ASSETS',routerConfig:{has_user_worker:true,invoke_user_worker_ahead_of_assets:true},assetConfig:{html_handling:'none'}},
@@ -75,10 +81,11 @@ const simulator=new Miniflare(convertV4MiniflareOptions({
       .sign(variant==='wrongSignature'?otherKey:pair.privateKey)
     return Response.json({id_token:signed})
   },
+  }],
 }))
 
 try{
-  const database=await simulator.getD1Database('DB')
+  const database=await simulator.getD1Database('DB','backend')
   async function apply(file){
     const sql=await readFile('migrations/'+file,'utf8')
     await database.batch(unstable_splitSqlQuery(sql).map(statement=>database.prepare(statement)))

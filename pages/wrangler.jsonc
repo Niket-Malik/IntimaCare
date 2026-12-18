@@ -1,0 +1,21 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "intimacare-clinic",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-02-01",
+  "send_metrics": false,
+  "vars": {
+    "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
+    "GATEWAY_ENABLED": "no"
+  },
+  "services": [{"binding":"BACKEND","service":"intimacare-backend"}],
+  "env": {
+    "preview": {
+      "vars": {
+        "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
+        "GATEWAY_ENABLED": "no"
+      },
+      "services": []
+    }
+  }
+}

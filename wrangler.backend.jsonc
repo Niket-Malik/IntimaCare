@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "intimacare-backend",
+  "main": "backend/index.tsx",
+  "compatibility_date": "2026-02-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "send_metrics": false,
+  "vars": {
+    "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
+    "GATEWAY_ONLY": "yes",
+    "BOOKING_ENABLED": "no",
+    "INDEX_PUBLIC": "no"
+  },
+  "assets": {"directory":"./dist","binding":"ASSETS","html_handling":"none","run_worker_first":true},
+  "d1_databases": [{"binding":"DB","database_name":"intimacare","database_id":"00000000-0000-0000-0000-000000000000","migrations_dir":"migrations"}],
+  "observability": {"enabled":false}
+}

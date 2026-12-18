@@ -5,7 +5,7 @@ import { tr, type Word } from '../frontend/src/words'
 import { initialClinic, pair, publicRoutes, type Bootstrap, type Lang } from '../shared/clinic'
 import { api } from './api'
 import { clinic, doctorConfigured } from './db'
-import { currentUser, type App } from './security'
+import { currentUser, local, type App } from './security'
 
 const app=new Hono<App>()
 const escapable: Record<string,string>={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
@@ -16,6 +16,9 @@ const privatePage=(page:string)=>privateRoutes.includes(page)
 const publicPage=(page:string)=>(publicRoutes as readonly string[]).includes(page)
 
 app.use('*',async(c,next)=>{
+  if(c.env.GATEWAY_ONLY==='yes'&&!local(c)&&new URL(c.req.url).origin!==c.env.PUBLIC_ORIGIN){
+    return c.text('Not found',404,{'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'})
+  }
   c.header('X-Content-Type-Options','nosniff')
   c.header('Referrer-Policy','no-referrer')
   c.header('Permissions-Policy','camera=(), microphone=(), geolocation=()')

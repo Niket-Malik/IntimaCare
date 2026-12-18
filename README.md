@@ -32,6 +32,7 @@ Scope exclusions include live availability, public appointment identifiers, resc
 - [Google Sign-In configuration](docs/GOOGLE_SIGN_IN.md)
 - [Doctor and patient push notifications](docs/PUSH_NOTIFICATIONS.md)
 - [Cloudflare deployment](docs/DEPLOYMENT_GUIDE.md)
+- [Pages gateway preparation and approval controls](docs/PAGES_GATEWAY.md)
 - [Doctor guide](docs/DOCTOR_USER_GUIDE.md) and [patient guide](docs/PATIENT_USER_GUIDE.md)
 - [SEO and Google setup](docs/SEO_SETUP_GUIDE.md)
 - [Security and privacy](docs/SECURITY_GUIDE.md)
