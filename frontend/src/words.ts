@@ -92,7 +92,7 @@ tourSkip|Skip tour|गाइड छोड़ें
 finish|Finish|पूरा करें
 close|Close|बंद करें
 tourHome|Select Book Appointment to start a request. You can book as a guest.|अपॉइंटमेंट बुक करें चुनें। बिना खाते के भी बुक कर सकते हैं।
-tourNav|Choose English or Hindi here.|यहाँ अंग्रेज़ी या हिन्दी चुनें।
+tourNav|Open the menu to choose English or Hindi.|अंग्रेज़ी या हिन्दी चुनने के लिए मेनू खोलें।
 tourHelp|Open Help any time to adjust text size and colors or start a guided tour.|अक्षरों का आकार और रंग बदलने या वेबसाइट गाइड चलाने के लिए मदद खोलें।
 guideName|Enter your full name here.|यहाँ अपना पूरा नाम लिखें।
 guideMobile|Enter a mobile number the clinic can use to reach you.|वह मोबाइल नंबर भरें जिस पर क्लिनिक आपसे संपर्क कर सके।
@@ -168,6 +168,13 @@ pending|Awaiting review|समीक्षा बाकी है
 accepted|Accepted|स्वीकृत
 declined|Declined|अस्वीकृत
 cancelled|Cancelled|रद्द
+pushWorkerUnavailable|Notification service worker is not ready. Reload the page while online and try again.|सूचनाओं का सर्विस वर्कर तैयार नहीं है। इंटरनेट चालू रखकर पेज फिर लोड करें और कोशिश करें।
+pushAppPermissionRequired|Notifications are blocked for the installed app. On Android, check App info → Notifications for IntimaCare and its browser, allow notifications, then reopen the app and try again.|इंस्टॉल ऐप की सूचनाएँ बंद हैं। Android में IntimaCare और उसके ब्राउज़र के App info → Notifications में अनुमति दें। फिर ऐप दोबारा खोलकर कोशिश करें।
+pushPermissionDismissed|Notification permission was not granted. You can enable it later.|सूचनाओं की अनुमति नहीं दी गई। आप इसे बाद में चालू कर सकते हैं।
+pushServerError|Could not save notification settings on the server. Please try again.|सर्वर पर सूचना सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।
+pushAccountConflict|This browser is subscribed to another account. Use a separate browser profile for this account.|यह ब्राउज़र दूसरे खाते की सूचनाओं से जुड़ा है। इस खाते के लिए अलग ब्राउज़र प्रोफ़ाइल इस्तेमाल करें।
+pushEnabled|Device notifications enabled.|डिवाइस नोटिफिकेशन चालू हो गए हैं।
+pushDisabled|Device notifications disabled.|डिवाइस नोटिफिकेशन बंद हो गए हैं।
 pushEnable|Enable device notifications|डिवाइस सूचनाएँ चालू करें
 pushDisable|Disable device notifications|डिवाइस सूचनाएँ बंद करें
 pushFallback|Appointment updates are available here. Device notifications require a supported browser and clinic configuration.|अपॉइंटमेंट की जानकारी यहाँ मिलेगी। डिवाइस सूचनाओं के लिए समर्थित ब्राउज़र और क्लिनिक की सेटिंग चाहिए।
@@ -250,5 +257,17 @@ const rows=text.split('\n').map(line=>line.split('|'))
 const resources={en:{translation:Object.fromEntries(rows.map(([key,en])=>[key,en]))},hi:{translation:Object.fromEntries(rows.map(([key,,hi])=>[key,hi]))}}
 const i18n=createInstance()
 void i18n.init({resources,lng:'en',fallbackLng:'en',initAsync:false,interpolation:{escapeValue:false}})
-export const tr=(lang:Lang,key:Word)=>i18n.getFixedT(lang)(key)
+// These bundled labels are immutable and have no runtime interpolation options.
+// Keep each language separate so SSR requests and language switches cannot mix labels.
+const translators={en:i18n.getFixedT('en'),hi:i18n.getFixedT('hi')}
+const translations={en:new Map<Word,string>(),hi:new Map<Word,string>()}
+export const tr=(lang:Lang,key:Word)=>{
+  const cache=translations[lang]
+  const cached=cache.get(key)
+  if(cached!==undefined)return cached
+  const translated=translators[lang](key)
+  // Unknown keys retain i18next's fallback behavior without growing the cache.
+  if(Object.hasOwn(resources.en.translation,key))cache.set(key,translated)
+  return translated
+}
 export const errorWord=(error:string):Word=>error==='schedule'?'scheduleError':Object.hasOwn(resources.en.translation,error)?error as Word:'unavailable'

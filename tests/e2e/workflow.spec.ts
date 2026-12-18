@@ -81,7 +81,7 @@ test('doctor and patient workflow with authorization and atomic conflict checks'
       expect((await registerPush(doctor,device,lang)).ok()).toBeTruthy()
     }
     expect((await registerPush(patient,'patient-device')).ok()).toBeTruthy()
-    expect((await registerPush(patient,'doctor-en')).status()).toBe(403)
+    expect((await registerPush(patient,'doctor-en')).status()).toBe(409)
     const first=booking('=Test Guest','9876500001'), second=booking(p.name,p.mobile)
     expect((await guest.post('/api/book',{data:first})).status()).toBe(201)
     expect((await guest.post('/api/book',{data:first})).status()).toBe(201)

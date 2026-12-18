@@ -2,6 +2,18 @@
 
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
+## Patient notifications and transient messages — 2026-12-18
+
+The production build and TypeScript checks passed. All 19 unit tests, all 34 Chromium browser tests and the Pages production-origin gateway integration test passed. Tests used an isolated Worker, D1 database, generated test VAPID keys and a simulated push provider. No production writes or deployment ran.
+
+Twelve patient-notification browser checks cover confirmed D1 registration and removal, denied/dismissed permission, native push transport failure, invalid or mismatched keys, network/server failure, missing configuration, unsupported APIs, service-worker startup timeout, retry after a failed status lookup, existing endpoint preservation and prevention of duplicate registration requests. They also verify translated Hindi and English results, loading before confirmed success, toast close and five-second dismissal, 320–1366px widths, reduced motion and zero axe violations in the tested toast regions across light, dark and high-contrast themes. English and Hindi 360px screenshots were visually reviewed.
+
+The standalone Android-mode check simulates the Android user agent and installed-app display mode. It verifies app-specific blocked-permission guidance and subscription/permission refresh after the app resumes. The full workflow also verifies actual D1 endpoint ownership protection, VAPID-signed encrypted payloads through the test provider, and the existing doctor notification controls after the toast conversion.
+
+The first combined run reached the existing OAuth IP rate limit because the new suite shared its test client address with the authentication suite. The new suite now uses a separate documentation-only client address in the isolated runtime; the production limit remains unchanged. The final full run passed.
+
+The user confirmed that browser notifications work and the error occurs only in the installed Android app. Physical Android/PWA subscription, OS delivery and the original device's network error have not been independently reproduced in this session. A screenshot cannot establish that original cause. The verified defects were generic outage text for permission denial, automatic registration of any browser endpoint during Account loading, and stale state after a suspended app resumes. See [patient subscription behavior and troubleshooting](PUSH_NOTIFICATIONS.md#patient-account-subscription-checks). A production release and physical installed-app retest remain pending approval.
+
 | Check | Result |
 | --- | --- |
 | Local D1 migration | Applied successfully. |

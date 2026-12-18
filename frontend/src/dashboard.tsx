@@ -8,6 +8,7 @@ import { DateTime } from './private'
 import { Confirm, Field, formData, Notice } from './ui'
 import { tr, type Word } from './words'
 import DoctorNotifications from './doctor-notifications'
+import {StatusToast} from './toasts'
 import { appointmentTarget } from '../../shared/push-navigation'
 
 const Calendar=lazy(()=>import('./calendar'))
@@ -43,7 +44,7 @@ function SettingsEditor({data,kind}:{data:Bootstrap;kind:'website'|'schedule'}){
       return
     }
     setContactErrors([])
-    setBusy(true)
+    setMessage('');setBusy(true)
     try {await api('doctor/content',parsed.data,'PUT');setMessage('saved')}
     catch(cause){setMessage((cause as Error).message)}
     finally{setBusy(false)}
@@ -112,7 +113,7 @@ function SettingsEditor({data,kind}:{data:Bootstrap;kind:'website'|'schedule'}){
         <button type="button" className="button outline" disabled={form.holidays.length>=100} onClick={()=>change('holidays',[...form.holidays,{date:clinicNow().date,label:empty()}])}>{t('add')}</button>
       </fieldset>
     </>}
-    {message==='saved'?<p className="notice" role="status">{t('saved')}</p>:<Notice lang={lang} error={message}/>}
+    {message==='saved'?<StatusToast message="saved"/>:<Notice lang={lang} error={message}/>}
     <button className="button primary" disabled={busy}>{t(busy?'sending':'save')}</button>
   </form>
 }
@@ -144,7 +145,7 @@ function Tools({data}:{data:Bootstrap}){
   }
   return <div className="stack"><Notice lang={lang} error={error}/>
     <section className="card stack"><h2>{t('backup')}</h2><p>{t('backupInfo')}</p></section>
-    <section className="card stack"><h2>{t('retention')}</h2><p>{t('retentionText')}</p><Field label={t('to')}><input type="date" value={before} onChange={e=>setBefore(e.target.value)}/></Field>{before&&<Confirm lang={lang} title={t('purge')} action={()=>void purge()}>{t('purge')}</Confirm>}{saved&&<p role="status">{t('saved')}</p>}</section>
+    <section className="card stack"><h2>{t('retention')}</h2><p>{t('retentionText')}</p><Field label={t('to')}><input type="date" value={before} onChange={e=>setBefore(e.target.value)}/></Field>{before&&<Confirm lang={lang} title={t('purge')} action={()=>void purge()}>{t('purge')}</Confirm>}{saved&&<StatusToast message="saved"/>}</section>
   </div>
 }
 const auditLabels: Record<string,{en:string;hi:string}>={

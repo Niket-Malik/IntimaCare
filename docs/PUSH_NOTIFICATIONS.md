@@ -63,6 +63,20 @@ The Doctor Dashboard and appointment APIs require a doctor session. Notification
 
 ## Delivery failures and duplicate protection
 
+### Patient Account subscription checks
+
+The Account page requests permission only from the Enable button, waits up to 12 seconds for the service worker, checks the configured public key and any existing subscription key, and registers the subscription through authenticated `PUT /api/push`. It reads `POST /api/push/status` again before showing success. A browser subscription by itself does not mean this patient is subscribed in D1. Loading appointment history no longer attempts to register a push subscription, so a push failure cannot block history. Permission and D1 registration are checked again when the app returns to the foreground, so a suspended installed app does not keep relying on its initial subscription state.
+
+A subscription endpoint belongs to one account. A doctor and patient sharing the same browser profile cannot claim each other's endpoint. The API returns `409 pushAccountConflict`, including an ownership race during insertion, and leaves the existing subscription intact. Use a separate browser profile or browser for the second account. Keys and existing account records must not be reset to work around this conflict.
+
+Denied or dismissed permissions, unsupported browsers, missing configuration, worker startup timeout, invalid or mismatched keys, browser push-service failure, connectivity failure and server storage failure have separate Hindi and English guidance. An unsuccessful registration does not display success. New browser registrations are unsubscribed if storage fails; existing registrations are preserved. A failed initial status lookup can be retried from Enable without disabling booking or account history.
+
+Operation results use a shared toast below the sticky header with success, error or information styling, a labelled close button and a five-second timeout. Loading indicators and field validation remain in place. Device permission and subscription status remain visible in Notifications after the toast closes.
+
+The user reported that the browser succeeds and only the installed Android app fails. The screenshot's generic message alone cannot identify its original network or native browser error. The previous patient implementation explicitly converted a dismissed/denied permission into `unavailable`, attempted to register any existing browser subscription on every Account-page load, and did not refresh a suspended app's subscription state. These code paths are corrected and covered by isolated tests. Account HTML is fetched from the network, API responses are not cached by the service worker, and fingerprinted assets are cached; a still-open app nevertheless keeps its running JavaScript until reopened. No caches, registrations or keys are purged by this fix.
+
+If the installed app reports blocked permission, check Android App info → Notifications for IntimaCare and its browser, then reopen the app and select Enable. The app displays this guidance specifically for denied registration in Android standalone mode. [Chrome's WebAPK documentation](https://web.dev/articles/webapks) explains runtime permission requests and shared browser-profile storage. Standalone-mode browser tests simulate app lifecycle and permission behavior; they do not establish the production device's exact failure or constitute a physical Android/PWA retest.
+
 ### Permission allowed but registration fails
 
 Browser permission and a push-service subscription are separate. In Brave, open `brave://settings/privacy`, enable **Use Google services for push messaging**, and use **Relaunch**. Return to the doctor dashboard and select Enable Notifications. A native `AbortError: Registration failed - push service error` happens before `PUT /api/push`; changing D1 or regenerating VAPID keys cannot repair a disabled browser transport. If the setting is already enabled, check internet connectivity and the browser's push service status. IntimaCare displays translated guidance for native push registration failures separately from API errors.

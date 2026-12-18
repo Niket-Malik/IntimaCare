@@ -4,10 +4,12 @@ export function pushError(cause:unknown):string{
   const error=cause as Error
   switch(error?.name){
     case 'AbortError': return 'pushServiceUnavailable'
+    case 'NotSupportedError': return 'pushUnsupported'
     case 'InvalidCharacterError':
     case 'InvalidAccessError': return 'pushKeyInvalid'
     case 'InvalidStateError': return 'pushStateInvalid'
     case 'NotAllowedError': return 'pushPermissionRequired'
-    default: return error?.message||'unavailable'
+    case 'SecurityError': return 'pushPermissionRequired'
+    default: return error?.message==='unavailable'?'pushServerError':error?.message||'pushServerError'
   }
 }

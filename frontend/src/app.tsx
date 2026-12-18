@@ -4,6 +4,7 @@ import { publicRoutes, type Bootstrap, type Viewer } from '../../shared/clinic'
 import { api, preference } from './client'
 import { Footer, Logo, Public, url } from './public'
 import { tr, type Word } from './words'
+import {ToastViewport} from './toasts'
 
 const Help = lazy(()=>import('./help'))
 const Private = lazy(()=>import('./private'))
@@ -62,6 +63,26 @@ export function App({data}:{data:Bootstrap}){
     return ()=>{observer.disconnect();document.documentElement.style.removeProperty('--header-height')}
   },[])
   const hasContactNumbers=!!(data.clinic.primaryContact||data.clinic.secondaryContact)
+  useEffect(()=>{
+    const row=header.current?.querySelector<HTMLElement>('.header-row')
+    const brand=row?.querySelector<HTMLElement>('.brand'),actions=row?.querySelector<HTMLElement>('.header-actions'),nav=row?.querySelector<HTMLElement>('.main-nav')
+    if(!row||!brand||!actions||!nav)return
+    const links=Array.from(nav.children) as HTMLElement[]
+    // Measure the real translated labels and controls, including text-size changes.
+    const measure=()=>{
+      const gap=parseFloat(getComputedStyle(row).columnGap)||0
+      const linkGap=parseFloat(getComputedStyle(nav).columnGap)||0
+      const required=links.reduce((width,link)=>width+link.getBoundingClientRect().width,0)+linkGap*(links.length-1)
+      const available=row.clientWidth-brand.getBoundingClientRect().width-actions.getBoundingClientRect().width-2*gap
+      const layout=matchMedia('(min-width:768px)').matches&&required+1<=available?'first':'second'
+      if(row.dataset.navRow!==layout)row.dataset.navRow=layout
+    }
+    const observer=new ResizeObserver(measure)
+    for(const element of [row,brand,actions,nav,...links])observer.observe(element)
+    document.fonts.addEventListener('loadingdone',measure)
+    measure()
+    return ()=>{observer.disconnect();document.fonts.removeEventListener('loadingdone',measure)}
+  },[lang])
   const [bookingStep,setBookingStep]=useState<Word>('step1')
   const helpButton=useRef<HTMLButtonElement>(null)
   useEffect(()=>{
@@ -96,7 +117,7 @@ export function App({data}:{data:Bootstrap}){
     const contactSteps:[string,Word][]=hasContactNumbers?
       [['#primaryContact','guideContact'],['#secondaryContact','guideContact']]:[['#contact-heading','contactNumbersPending']]
     const targets:[string,Word][]=page==='book'?(bookingSteps[bookingStep]??[]):page==='contact'?contactSteps:
-      [['#hero-book','tourHome'],['#language','tourNav'],['#help-button','tourHelp']]
+      [['#hero-book','tourHome'],['.menu-toggle','tourNav'],['#help-button','tourHelp']]
     if(!targets.some(([selector])=>document.querySelector(selector)))targets.push(['#help-button','tourHelp'])
     driver({
       showProgress:true,allowClose:true,allowKeyboardControl:true,animate:!matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -118,12 +139,12 @@ export function App({data}:{data:Bootstrap}){
       <Logo lang={lang}/>
       <nav className="main-nav" aria-label={t('menu')} id="main-menu">{headerRoutes.map(route=><a aria-current={(route==='home'?'':route)===page?'page':undefined} key={route} href={url(lang,route==='home'?'':route)}>{t(route)}</a>)}</nav>
       <div className="header-actions">
-        <div id="language" className="languages"><a href={url('en',page)+fragment} hrefLang="en" lang="en" aria-label="English" aria-current={lang==='en'?'true':undefined}>EN</a><a href={url('hi',page)+fragment} hrefLang="hi" lang="hi" aria-current={lang==='hi'?'true':undefined}>हिन्दी</a></div>
         <a className="button outline account" href={url(lang,signedIn?'portal':'login')} title={viewer?.name} aria-label={viewer?.name}><UserRound size={20} aria-hidden="true"/><span>{accountLabel}</span></a>
 
         <button className="icon-button menu-toggle" aria-controls="mobile-menu" aria-expanded={menu} aria-label={t('menu')} onClick={()=>setMenu(!menu)}>{menu?<X size={24}/>:<Menu size={24}/>}</button>
       </div>
     </div></header>
+    <ToastViewport lang={lang}/>
     <dialog ref={drawer} className="mobile-drawer" aria-labelledby="drawer-title" onCancel={event=>{event.preventDefault();closeMenu()}} onClick={event=>{if(event.target===event.currentTarget)closeMenu()}}>
       <div className="drawer-heading"><h2 id="drawer-title">{t('menu')}</h2><button autoFocus className="icon-button" aria-label={t('close')} onClick={()=>closeMenu()}><X size={24} aria-hidden="true"/></button></div>
       <nav id="mobile-menu" aria-label={t('menu')} onClick={event=>{
@@ -132,7 +153,7 @@ export function App({data}:{data:Bootstrap}){
       }}>
         {drawerRoutes.map(route=>{const Icon=({home:House,doctor:Stethoscope,services:HeartPulse,hours:Clock,contact:Phone,book:CalendarDays,faq:FAQIcon})[route];return <a key={route} href={url(lang,route==='home'?'':route)} aria-current={(route==='home'?'':route)===page?'page':undefined}><Icon size={22} aria-hidden="true"/><span>{t(route)}</span></a>})}
         {viewer?.role!=='doctor'&&<div className="patient-shortcuts">{(['history','notifications'] as const).map(section=>{const Icon=section==='history'?History:Bell;return <a key={section} href={url(lang,signedIn?'portal':'login')+'#'+section}><Icon size={22} aria-hidden="true"/><span>{t(section==='history'?'historyShortcut':'notificationsShortcut')}</span></a>})}</div>}
-        <div className="languages"><a href={url('en',page)+fragment} hrefLang="en" lang="en" aria-current={lang==='en'?'true':undefined}>English</a><a href={url('hi',page)+fragment} hrefLang="hi" lang="hi" aria-current={lang==='hi'?'true':undefined}>हिन्दी</a></div>
+        <div id="language" className="languages"><a href={url('en',page)+fragment} hrefLang="en" lang="en" aria-current={lang==='en'?'true':undefined}>English</a><a href={url('hi',page)+fragment} hrefLang="hi" lang="hi" aria-current={lang==='hi'?'true':undefined}>हिन्दी</a></div>
       </nav>
     </dialog>
     <main id="main" tabIndex={-1}><Suspense fallback={<div className="wrap section" role="status"><div className="skeleton"/><p>{t('sending')}</p></div>}>{view}</Suspense></main>

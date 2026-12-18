@@ -294,9 +294,10 @@ api.put('/push',async c=>{
   if(!v.success)return failure(c,'invalid')
   if(!await limit(c,'push',12,600_000,user.id))return failure(c,'rate',429)
   const owner=await db(c.env.DB,'SELECT user_id FROM push_subscriptions WHERE endpoint=?',v.data.endpoint).first<string>('user_id')
-  if(owner&&owner!==user.id)return failure(c,'unauthorized',403)
-  await db(c.env.DB,`INSERT INTO push_subscriptions VALUES(?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET
+  if(owner&&owner!==user.id)return failure(c,'pushAccountConflict',409)
+  const stored=await db(c.env.DB,`INSERT INTO push_subscriptions VALUES(?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET
     subscription=excluded.subscription,lang=excluded.lang,created_at=excluded.created_at WHERE user_id=excluded.user_id`,v.data.endpoint,user.id,JSON.stringify(v.data),v.data.lang,Date.now()).run()
+  if(!stored.meta.changes)return failure(c,'pushAccountConflict',409)
   return c.json({ok:true})
 })
 api.post('/push/disable',async c=>{

@@ -3,9 +3,12 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { AlertCircle, Eye, EyeOff, X } from 'lucide-react'
 import { tr, errorWord } from './words'
 import type { Lang } from '../../shared/clinic'
+import {notify} from './toasts'
 
 export function Notice({lang,error}:{lang:Lang;error:string}) {
-  if(!error)return null
+  const inline=['invalid','mismatch','captcha','schedule','consentChanged'].includes(error)
+  useEffect(()=>{if(error&&!inline)notify(errorWord(error),'error')},[error,inline])
+  if(!error||!inline)return null
   return <p className="notice error" role="alert"><AlertCircle size={19}/>{tr(lang,errorWord(error))}</p>
 }
 export function Field({label,children}:{label:string;children:ReactNode}) {

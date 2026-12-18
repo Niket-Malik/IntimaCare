@@ -42,6 +42,15 @@ test('header stays usable at every text size in English and Hindi',async({page})
         expect(bounds.height).toBeGreaterThanOrEqual(44)
         expect(bounds.x).toBeGreaterThanOrEqual(0)
         expect(bounds.x+bounds.width).toBeLessThanOrEqual(width)
+        if(width>=768){
+          const nav=page.locator('#main-menu')
+          await expect(nav).toBeVisible()
+          for(const link of await nav.locator('a').all()){
+            const box=(await link.boundingBox())!
+            expect(box.x).toBeGreaterThanOrEqual(0)
+            expect(box.x+box.width).toBeLessThanOrEqual(width)
+          }
+        }
       }
     }
     await page.setViewportSize({width:390,height:900})
@@ -196,5 +205,56 @@ test('phone header is a single sticky row with language controls only in the dra
     await expect(page.locator('.mobile-drawer .languages')).toBeVisible()
     await page.keyboard.press('Escape')
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
+test('shared header has no navigation gap when resizing across the bottom-nav breakpoint',async({page})=>{
+  const widths=[1920,1600,1440,1280,1100,1024,950,901,900,850,800,769,768,767,766,740,640,480,390,360,320,767,768,800,900,1024]
+  for(const lang of ['en','hi']){
+    await page.goto('/'+lang)
+    await page.evaluate(()=>document.fonts.ready)
+    for(const width of widths){
+      await page.setViewportSize({width,height:800})
+      await page.evaluate(()=>scrollTo(0,350))
+      const header=page.locator('.site-header'),nav=page.locator('#main-menu'),bottom=page.locator('.mobile-nav')
+      expect(Math.abs((await header.boundingBox())!.y)).toBeLessThan(1)
+      await expect(page.locator('header .brand')).toBeVisible()
+      await expect(page.locator('header .account')).toBeVisible()
+      await expect(page.locator('header .menu-toggle')).toBeVisible()
+      if(width>=768){
+        await expect(bottom).not.toBeVisible()
+        await expect(nav).toBeVisible()
+        await expect(page.locator('header .languages')).toHaveCount(0)
+        const brand=(await page.locator('header .brand').boundingBox())!,actions=(await page.locator('.header-actions').boundingBox())!,navigation=(await nav.boundingBox())!
+        expect(brand.x+brand.width).toBeLessThanOrEqual(actions.x)
+        expect(actions.x+actions.width).toBeCloseTo((await page.locator('.header-row').boundingBox())!.x+(await page.locator('.header-row').boundingBox())!.width,0)
+        if(await page.locator('.header-row').getAttribute('data-nav-row')==='first'){
+          expect(navigation.x).toBeGreaterThan(brand.x+brand.width)
+          expect(navigation.x+navigation.width).toBeLessThan(actions.x)
+          expect(navigation.y).toBeLessThan(actions.y+actions.height)
+          expect(navigation.x+navigation.width/2).toBeCloseTo((brand.x+brand.width+actions.x)/2,0)
+        }else{
+          expect(navigation.y).toBeGreaterThanOrEqual(Math.max(brand.y+brand.height,actions.y+actions.height))
+          const links=await nav.locator('a').evaluateAll(items=>items.map(item=>item.getBoundingClientRect().toJSON()))
+          const firstRow=links.filter(item=>Math.abs(item.y-links[0].y)<1)
+          expect((firstRow[0].x+firstRow.at(-1)!.right)/2).toBeCloseTo(width/2,0)
+        }
+        if(width===1920)await expect(page.locator('.header-row')).toHaveAttribute('data-nav-row','first')
+        if(width===800)await expect(page.locator('.header-row')).toHaveAttribute('data-nav-row','second')
+        for(const link of await nav.locator('a').all())await expect(link).toBeVisible()
+      }else{
+        await expect(bottom).toBeVisible()
+        await expect(nav).not.toBeVisible()
+        await expect(page.locator('header .languages')).not.toBeVisible()
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth),lang+' '+width).toBeLessThanOrEqual(width)
+    }
+    for(const route of ['doctor','services','hours','contact','faq','privacy']){
+      await page.setViewportSize({width:800,height:800})
+      await page.goto('/'+lang+'/'+route)
+      await expect(page.locator('#main-menu')).toBeVisible()
+      await page.evaluate(()=>scrollTo(0,400))
+      expect(Math.abs((await page.locator('.site-header').boundingBox())!.y)).toBeLessThan(1)
+    }
   }
 })

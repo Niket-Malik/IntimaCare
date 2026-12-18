@@ -8,7 +8,7 @@ import { Captcha, Confirm, Field, formData, Notice, Password } from './ui'
 import { tr, type Word } from './words'
 import GoogleSignIn from './google-sign-in'
 import { appointmentTarget } from '../../shared/push-navigation'
-import { pushError } from './push-errors'
+import PatientNotifications from './patient-notifications'
 
 export function DateTime({data,date,start,change}:{data:Bootstrap;date:string;start:string;change:(date:string,start:string)=>void}){
   const t=(key:Word)=>tr(data.lang,key), times=options(data.clinic,date)
@@ -133,8 +133,6 @@ function Patient({data}:{data:Bootstrap}){
   const [items,setItems]=useState<Appointment[]>([])
   const [error,setError]=useState('')
   const [loading,setLoading]=useState(true)
-  const [push,setPush]=useState(false)
-  const [capable,setCapable]=useState(false)
   const proof=useRef('')
   useEffect(()=>{
     let active=true
@@ -153,15 +151,6 @@ function Patient({data}:{data:Bootstrap}){
         if(!active)return
         setViewer(result.viewer)
         setItems((await api<{items:Appointment[]}>('history')).items)
-        if(data.pushKey&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window){
-          setCapable(true)
-          const registration=await navigator.serviceWorker.ready
-          const subscription=await registration.pushManager.getSubscription()
-          if(subscription&&Notification.permission==='granted'){
-            await api('push',{...subscription.toJSON(),lang},'PUT')
-          }
-          setPush(!!subscription)
-        }
       }catch(cause){if(active)setError((cause as Error).message)}
       finally{if(active)setLoading(false)}
     }
@@ -192,27 +181,6 @@ function Patient({data}:{data:Bootstrap}){
       setItems(old=>old.map(a=>a.id===item.id?{...a,state:'cancelled',updated_at:Date.now()}:a))
     }catch(cause){setError((cause as Error).message)}
   }
-  async function togglePush(){
-    setError('')
-    try {
-      if(!push&&await Notification.requestPermission()!=='granted')throw new Error('unavailable')
-      const registration=await navigator.serviceWorker.ready
-      const current=await registration.pushManager.getSubscription()
-      if(push&&current){
-        await api('push/disable',{endpoint:current.endpoint})
-        await current.unsubscribe()
-        setPush(false)
-      }else{
-        const key=Uint8Array.from(atob(data.pushKey!.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
-        const subscription=current??await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
-        try{await api('push',{...subscription.toJSON(),lang},'PUT')}
-        catch(cause){if(!current)await subscription.unsubscribe();throw cause}
-        const status=await navigator.serviceWorker.ready
-        status.active?.postMessage({type:'language',lang})
-        setPush(true)
-      }
-    }catch(cause){setError(pushError(cause))}
-  }
   async function signOut(){
     try{await api('logout',{});location.assign(url(lang))}
     catch(cause){setError((cause as Error).message)}
@@ -226,7 +194,7 @@ function Patient({data}:{data:Bootstrap}){
     </div>}
     {!guest&&viewer&&<section className="card stack"><h2 id='notifications' tabIndex={-1}>{t('notifications')}</h2><p>{t('pushOptional')}</p>
       {items.slice().sort((a,b)=>b.updated_at-a.updated_at).slice(0,5).map(item=><p key={item.id}>{t('update')} · {item.date} · {t(item.state)}</p>)}
-      {capable?<button className="button outline" onClick={()=>void togglePush()}>{t(push?'pushDisable':'pushEnable')}</button>:<p>{t('pushFallback')}</p>}
+      <PatientNotifications data={data}/>
     </section>}
   </section>
 }

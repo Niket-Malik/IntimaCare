@@ -4,6 +4,7 @@ import { api } from './client'
 import { Notice } from './ui'
 import { tr, type Word } from './words'
 import { pushError } from './push-errors'
+import {StatusToast} from './toasts'
 
 export default function DoctorNotifications({data}:{data:Bootstrap}){
   const t=(word:Word)=>tr(data.lang,word)
@@ -90,6 +91,7 @@ export default function DoctorNotifications({data}:{data:Bootstrap}){
     </div>
     <p>{t('pushInstallHelp')}</p>
     <Notice lang={data.lang} error={error}/>
-    {message&&<p role="status">{t(message as Word)}</p>}
+    {busy&&<p role="status">{t('sending')}</p>}
+    <StatusToast message={message as Word|''} kind={message==='pushTestFailed'?'error':'info'}/>
   </section>
 }
