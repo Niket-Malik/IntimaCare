@@ -78,7 +78,7 @@ export async function checkDoctorProfiles(editor:Page,doctor:APIRequestContext,o
             }
             await expect(profile.getByRole('img',{name:value.name[lang]})).toHaveAttribute('src',value.photo)
           }
-          await expect(visitor.locator('#main-menu a[href="/'+lang+'/doctor"]')).toHaveText(lang==='en'?'Our Doctors':'हमारे डॉक्टर')
+          await expect(visitor.locator('#main-menu > a[href="/'+lang+'/doctor"]')).toHaveText(lang==='en'?'Our Doctors':'हमारे डॉक्टर')
           const [left,right]=await Promise.all([profiles.nth(0).boundingBox(),profiles.nth(1).boundingBox()])
           if(width>767){expect(left!.y).toBe(right!.y);expect(left!.x).toBeLessThan(right!.x)}
           else {expect(left!.x).toBe(right!.x);expect(left!.y).toBeLessThan(right!.y)}

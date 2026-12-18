@@ -49,6 +49,21 @@ test('doctor and patient workflow with authorization and atomic conflict checks'
     expect((await doctor.post('/api/login',{data:login})).status()).toBe(401)
     expect((await doctor.post('/api/login',{data:{...login,code:await totp(secret,counter)}})).status()).toBe(401)
     expect((await doctor.post('/api/login',{data:{...login,code:await totp(secret,counter+1)}})).ok()).toBeTruthy()
+    const stickyContext=await browser.newContext({storageState:await doctor.storageState()})
+    const stickyPage=await stickyContext.newPage()
+    for(const lang of ['en','hi'])for(const [width,height] of [[1024,600],[1440,900],[1920,540]]){
+      await stickyPage.setViewportSize({width,height})
+      await stickyPage.goto('/'+lang+'/dashboard')
+      await expect(stickyPage.locator('.dash-nav')).toBeVisible()
+      await stickyPage.evaluate(()=>window.scrollTo(0,250))
+      const header=(await stickyPage.locator('.site-header').boundingBox())!
+      const sidebar=(await stickyPage.locator('.dash>aside').boundingBox())!
+      expect(Math.abs(header.y)).toBeLessThan(1)
+      expect(sidebar.y).toBeGreaterThanOrEqual(header.height)
+      expect(sidebar.y+sidebar.height).toBeLessThanOrEqual(height)
+      expect(await stickyPage.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    }
+    await stickyContext.close()
     expect((await guest.get('/api/doctor/appointments')).status()).toBe(403)
     expect((await guest.get('/en/dashboard',{maxRedirects:0})).headers()['x-robots-tag']).toContain('noindex')
     expect((await guest.post('/api/book',{data:booking('Blocked Test','9876500001'),headers:{Origin:'https://unrelated.example'}})).status()).toBe(403)

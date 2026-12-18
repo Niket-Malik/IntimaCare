@@ -13,7 +13,7 @@ for(const [width,height] of sizes)test('responsive '+width+' × '+height,async({
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     await expect(page.locator('#hero-book')).toBeVisible()
     await expect(page.locator('header .account')).toBeVisible()
-    await expect(page.locator('header .account')).toHaveText(lang==='en'?'Login':'लॉग इन करें')
+    await expect(page.locator('header .account')).toHaveText(lang==='en'?'Login':'लॉग इन')
     if((width===390||width===1366)&&lang==='en'){
       await mkdir('screenshots',{recursive:true})
       await page.screenshot({path:'screenshots/home-'+(width===390?'mobile':'desktop')+'.png'})
@@ -37,7 +37,7 @@ test('header stays usable at every text size in English and Hindi',async({page})
         expect(await page.evaluate(()=>document.documentElement.scrollWidth),lang+' '+size+' '+width).toBeLessThanOrEqual(width)
         const account=page.locator('header .account')
         await expect(account).toBeVisible()
-        await expect(account).toHaveText(lang==='en'?'Login':'लॉग इन करें')
+        await expect(account).toHaveText(lang==='en'?'Login':'लॉग इन')
         const bounds=(await account.boundingBox())!
         expect(bounds.height).toBeGreaterThanOrEqual(44)
         expect(bounds.x).toBeGreaterThanOrEqual(0)
@@ -48,10 +48,10 @@ test('header stays usable at every text size in English and Hindi',async({page})
     const toggle=page.locator('.menu-toggle')
     await toggle.click()
     await expect(toggle).toHaveAttribute('aria-expanded','true')
-    const links=page.locator('#main-menu a')
-    await expect(links).toHaveCount(6)
+    const links=page.locator('#mobile-menu > a')
+    await expect(links).toHaveCount(7)
     for(const link of await links.all())await expect(link).toBeVisible()
-    await toggle.click()
+    await page.locator('.mobile-drawer .icon-button').click()
     await expect(toggle).toHaveAttribute('aria-expanded','false')
   }
 })
@@ -116,3 +116,85 @@ test('offline navigation uses the fallback and never confirms a booking',async({
 })
 
 
+
+test('mobile navigation and sticky desktop header',async({page})=>{
+  for(const lang of ['en','hi'])for(const width of [320,390,768,1024,1440]){
+    await page.setViewportSize({width,height:600})
+    await page.goto('/'+lang)
+    if(width<768){
+      const links=page.locator('.mobile-nav a')
+      await expect(links).toHaveCount(5)
+      expect(await links.evaluateAll(items=>items.map(a=>new URL((a as HTMLAnchorElement).href).pathname))).toEqual(['','doctor','services','contact','book'].map(path=>'/'+lang+(path?'/'+path:'')))
+      for(const link of await links.all())await expect(link).toBeVisible()
+      await page.locator('.menu-toggle').click()
+      await expect(page.locator('.mobile-drawer')).toBeVisible()
+      await expect(page.locator('#mobile-menu>a[href="/'+lang+'/hours"]')).toBeVisible()
+      await expect(page.locator('#mobile-menu>a[href="/'+lang+'/faq"]')).toBeVisible()
+    }
+    if(width>900){
+      await page.evaluate(()=>window.scrollTo(0,700))
+      expect(Math.abs((await page.locator('.site-header').boundingBox())!.y)).toBeLessThan(1)
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
+test('mobile drawer supports Back, focus, scrolling and vertical links',async({page})=>{
+  for(const lang of ['en','hi'])for(const [width,height] of [[320,568],[360,640],[412,915],[844,390],[768,1024],[1024,600],[1440,900],[1920,1080]]){
+    await page.setViewportSize({width,height})
+    await page.goto('/'+lang)
+    await page.locator('.menu-toggle').click()
+    const drawer=page.locator('.mobile-drawer')
+    await expect(drawer).toBeVisible()
+    await expect(drawer.locator('.icon-button')).toBeFocused()
+    expect(await page.locator('#main-menu>a').evaluateAll(links=>links.map(a=>new URL((a as HTMLAnchorElement).href).pathname))).toEqual(['','doctor','services','hours','contact','book'].map(path=>'/'+lang+(path?'/'+path:'')))
+    await expect(page.locator('.header-book')).toHaveCount(0)
+    expect(await page.evaluate(()=>document.documentElement.style.overflow)).toBe('hidden')
+    const dimensions=await drawer.evaluate(node=>({width:node.clientWidth,scroll:node.scrollWidth,height:node.clientHeight}))
+    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.width)
+    expect(dimensions.height).toBeLessThanOrEqual(height)
+    const boxes=await page.locator('#mobile-menu > a').evaluateAll(links=>links.map(link=>{const r=link.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}}))
+    boxes.forEach((box,i)=>{expect(box.height).toBeGreaterThanOrEqual(48);if(i)expect(box.top).toBeGreaterThanOrEqual(boxes[i-1].bottom)})
+    await expect(drawer.getByText(lang==='en'?'Help & accessibility':'मदद और सुगम्यता',{exact:true})).toHaveCount(0)
+    await page.goBack()
+    await expect(drawer).not.toBeVisible()
+    await expect(page.locator('.menu-toggle')).toBeFocused()
+    expect(await page.evaluate(()=>document.documentElement.style.overflow)).not.toBe('hidden')
+    await page.locator('.menu-toggle').click()
+    await page.keyboard.press('Escape')
+    await expect(drawer).not.toBeVisible()
+    await page.locator('.menu-toggle').click()
+    await page.locator('#mobile-menu > a[href="/'+lang+'/hours"]').click()
+    await expect(page).toHaveURL(new RegExp('/'+lang+'/hours$'))
+    await expect(drawer).not.toBeVisible()
+  }
+})
+
+test('phone header is a single sticky row with language controls only in the drawer',async({page})=>{
+  for(const lang of ['en','hi'])for(const width of [320,360,390,412,480]){
+    await page.setViewportSize({width,height:740})
+    await page.goto('/'+lang)
+    await page.evaluate(()=>document.fonts.ready)
+    const brand=page.locator('header .brand'),account=page.locator('header .account'),toggle=page.locator('.menu-toggle')
+    await expect(account).toHaveText(lang==='en'?'Login':'लॉग इन')
+    await expect(page.locator('header .languages')).not.toBeVisible()
+    const [b,a,m]=await Promise.all([brand.boundingBox(),account.boundingBox(),toggle.boundingBox()])
+    expect(b!.x+b!.width).toBeLessThanOrEqual(a!.x)
+    expect(a!.x+a!.width).toBeLessThanOrEqual(m!.x)
+    expect(Math.abs(a!.y-m!.y)).toBeLessThan(2)
+    expect(m!.width).toBeGreaterThanOrEqual(44)
+    expect(a!.height).toBeGreaterThanOrEqual(44)
+    for(const scroll of [600,300,0]){
+      await page.evaluate(y=>window.scrollTo(0,y),scroll)
+      expect(Math.abs((await page.locator('.site-header').boundingBox())!.y)).toBeLessThan(1)
+    }
+    await page.locator('#hero-book').focus()
+    const header=(await page.locator('.site-header').boundingBox())!
+    const booking=(await page.locator('#hero-book').boundingBox())!
+    expect(booking.y).toBeGreaterThanOrEqual(header.y+header.height)
+    await toggle.click()
+    await expect(page.locator('.mobile-drawer .languages')).toBeVisible()
+    await page.keyboard.press('Escape')
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})

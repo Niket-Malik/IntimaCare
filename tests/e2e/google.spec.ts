@@ -11,7 +11,7 @@ test('Google button signs in a patient in Hindi on mobile',async({page})=>{
     await route.fulfill({status:302,headers:{location:callback.href}})
   })
   await page.goto('/hi/login')
-  await expect(page.locator('header .account')).toHaveText('लॉग इन करें')
+  await expect(page.locator('header .account')).toHaveText('लॉग इन')
   await expect(page.locator('header .account')).toHaveAttribute('href','/hi/login')
   await expect(page.locator('form input[type=password]')).toHaveCount(0)
   await expect(page.locator('main form button')).toHaveCount(1)
@@ -22,12 +22,12 @@ test('Google button signs in a patient in Hindi on mobile',async({page})=>{
   await button.click()
   await expect(page).toHaveURL(/\/hi\/portal$/)
   await expect(page.getByRole('heading',{name:/Google Browser Patient/})).toBeVisible()
-  await expect(page.locator('header .account')).toHaveText('मेरा खाता')
+  await expect(page.locator('header .account')).toHaveText('Google')
   await expect(page.locator('header .account')).toHaveAttribute('href','/hi/portal')
   for(const lang of ['en','hi']){
     await page.goto('/'+lang)
     const account=page.locator('header .account')
-    await expect(account).toHaveText(lang==='en'?'My Account':'मेरा खाता')
+    await expect(account).toHaveText('Google')
     for(const width of [320,390,768,1024,1366]){
       await page.setViewportSize({width,height:844})
       await expect(account).toBeVisible()
@@ -38,7 +38,7 @@ test('Google button signs in a patient in Hindi on mobile',async({page})=>{
   await page.goto('/hi/portal')
   await page.getByRole('button',{name:'लॉग आउट करें'}).click()
   await expect(page).toHaveURL(/\/hi$/)
-  await expect(page.locator('header .account')).toHaveText('लॉग इन करें')
+  await expect(page.locator('header .account')).toHaveText('लॉग इन')
   await page.setViewportSize({width:1366,height:768})
   await page.goto('/en/login')
   await expect(page.locator('header .account')).toHaveText('Login')
@@ -91,4 +91,32 @@ test('OAuth rejects missing browser binding, wrong state, replay and invalid ID 
       expect((await (await context.get('/api/me')).json()).viewer).toBeNull()
     }
   }finally{await Promise.all([context.dispose(),stranger.dispose()])}
+})
+
+test('patient menu shortcuts retain the selected section through Google sign-in',async({page})=>{
+  await page.setViewportSize({width:390,height:844})
+  await page.route('https://accounts.google.com/o/oauth2/v2/auth?*',async route=>{
+    await route.fulfill({status:302,headers:{location:googleCallback(route.request().url(),{sub:'shortcut-patient',email:'shortcuts@example.test',name:'Shortcut Patient'}).href}})
+  })
+  for(const lang of ['en','hi'])for(const section of ['history','notifications']){
+    await page.goto('/'+lang)
+    await page.locator('.menu-toggle').click()
+    const shortcut=page.locator('.patient-shortcuts a[href$="#'+section+'"]')
+    await expect(shortcut).toHaveText(section==='history'?(lang==='en'?'Appointment History':'अपॉइंटमेंट हिस्ट्री'):(lang==='en'?'Notifications':'नोटिफिकेशन'))
+    await shortcut.focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(new RegExp('/'+lang+'/login#'+section+'$'))
+    await page.locator('.google-sign-in').click()
+    await expect(page).toHaveURL(new RegExp('/'+lang+'/portal#'+section+'$'))
+    await expect(page.locator('#'+section)).toBeFocused()
+    await expect(page.getByText(lang==='en'?'Device notifications are optional. You can book an appointment without enabling them.':'डिवाइस नोटिफिकेशन वैकल्पिक हैं। इन्हें चालू किए बिना भी आप अपॉइंटमेंट बुक कर सकते हैं।')).toBeVisible()
+    await page.goto('/'+lang)
+    await expect(page.locator('header .account')).toHaveText('Shortcut')
+    await page.locator('.menu-toggle').click()
+    await page.locator('.patient-shortcuts a[href$="#'+section+'"] ').click()
+    await expect(page).toHaveURL(new RegExp('/'+lang+'/portal#'+section+'$'))
+    await expect(page.locator('#'+section)).toBeFocused()
+    await page.getByRole('button',{name:lang==='en'?'Sign out':'लॉग आउट करें',exact:true}).click()
+    await expect(page).toHaveURL(new RegExp('/'+lang+'$'))
+  }
 })

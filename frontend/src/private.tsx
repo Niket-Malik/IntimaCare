@@ -148,7 +148,7 @@ function Patient({data}:{data:Bootstrap}){
           return
         }
         const result=await api<{viewer:Viewer|null}>('me')
-        if(!result.viewer){location.replace(url(lang,'login'));return}
+        if(!result.viewer){location.replace(url(lang,'login')+(['#history','#notifications'].includes(location.hash)?location.hash:''));return}
         if(result.viewer.role==='doctor'){location.replace(url(lang,'dashboard'));return}
         if(!active)return
         setViewer(result.viewer)
@@ -168,6 +168,23 @@ function Patient({data}:{data:Bootstrap}){
     void load()
     return ()=>{active=false}
   },[guest,lang,data.pushKey])
+  useEffect(()=>{
+    if(guest||loading||!viewer)return
+    const reveal=()=>{
+      let target=location.hash
+      try{
+        const saved=sessionStorage.getItem('intimacare-account-section')
+        if(!target&&saved)target=saved
+        sessionStorage.removeItem('intimacare-account-section')
+      }catch{}
+      if(!['#history','#notifications'].includes(target))return
+      const heading=document.getElementById(target.slice(1))
+      if(heading){history.replaceState(null,'',target);heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'})}
+    }
+    reveal()
+    window.addEventListener('hashchange',reveal)
+    return ()=>window.removeEventListener('hashchange',reveal)
+  },[guest,loading,viewer])
   async function cancel(item:Appointment){
     setError('')
     try{
@@ -203,11 +220,11 @@ function Patient({data}:{data:Bootstrap}){
   return <section className="wrap section patient-page"><h1>{guest?t('guest'):viewer?t('welcome')+', '+viewer.name:t('portal')}</h1>
     {!guest&&viewer&&<div className="actions"><BookLink lang={lang}/><a className="button outline" href={url(lang,'contact')}>{t('contactClinic')}</a><button className="button outline" onClick={()=>void signOut()}>{t('logout')}</button></div>}
     <Notice lang={lang} error={error}/>
-    {loading?<p role="status" className="skeleton">{t('sending')}</p>:<div className="stack"><h2>{guest?t('guest'):t('history')}</h2>
+    {loading?<p role="status" className="skeleton">{t('sending')}</p>:<div className="stack"><h2 id={guest?undefined:'history'} tabIndex={-1}>{guest?t('guest'):t('history')}</h2>
       {!items.length&&!error&&<p className="card">{t('noBookings')}</p>}
       {items.map(item=><article className="card appointment" key={item.id}><div><strong>{item.date} · {hhmm(item.start)}</strong><p>{item.name}</p></div><span className={'badge '+item.state}>{t(item.state)}</span>{canCancel(item,clinic.cancelHours)&&<Confirm lang={lang} title={t('cancelConfirm')} action={()=>void cancel(item)}>{t('cancel')}</Confirm>}</article>)}
     </div>}
-    {!guest&&viewer&&<section className="card stack"><h2>{t('notifications')}</h2>
+    {!guest&&viewer&&<section className="card stack"><h2 id='notifications' tabIndex={-1}>{t('notifications')}</h2><p>{t('pushOptional')}</p>
       {items.slice().sort((a,b)=>b.updated_at-a.updated_at).slice(0,5).map(item=><p key={item.id}>{t('update')} · {item.date} · {t(item.state)}</p>)}
       {capable?<button className="button outline" onClick={()=>void togglePush()}>{t(push?'pushDisable':'pushEnable')}</button>:<p>{t('pushFallback')}</p>}
     </section>}

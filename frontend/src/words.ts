@@ -14,7 +14,7 @@ faq|FAQs|आम सवाल
 privacy|Privacy & Terms|गोपनीयता और शर्तें
 book|Book Appointment|अपॉइंटमेंट बुक करें
 login|Sign in|लॉग इन करें
-navLogin|Login|लॉग इन करें
+navLogin|Login|लॉग इन
 navAccount|My Account|मेरा खाता
 doctor-login|Doctor sign in|डॉक्टर लॉग इन
 googleContinue|Continue with Google|Google से जारी रखें
@@ -136,6 +136,9 @@ authSetup|Add this key to your authenticator as a time-based account. Enter the 
 recoveryCodes|Save these single-use recovery codes in a secure place.|एक बार इस्तेमाल होने वाले इन कोड को सुरक्षित जगह रखें।
 logout|Sign out|लॉग आउट करें
 welcome|Welcome|स्वागत है
+historyShortcut|Appointment History|अपॉइंटमेंट हिस्ट्री
+notificationsShortcut|Notifications|नोटिफिकेशन
+pushOptional|Device notifications are optional. You can book an appointment without enabling them.|डिवाइस नोटिफिकेशन वैकल्पिक हैं। इन्हें चालू किए बिना भी आप अपॉइंटमेंट बुक कर सकते हैं।
 history|Appointment history|अपॉइंटमेंट इतिहास
 notifications|Notifications|सूचनाएँ
 pushDoctorEnable|Enable Notifications|सूचनाएँ चालू करें

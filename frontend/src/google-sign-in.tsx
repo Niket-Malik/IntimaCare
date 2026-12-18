@@ -13,6 +13,10 @@ export default function GoogleSignIn({data:{lang}}:{data:Bootstrap}){
   const [busy,setBusy]=useState(false)
   useEffect(()=>{
     const address=new URL(location.href)
+    try{
+      if(['#history','#notifications'].includes(address.hash))sessionStorage.setItem('intimacare-account-section',address.hash)
+      else if(!address.searchParams.has('google'))sessionStorage.removeItem('intimacare-account-section')
+    }catch{}
     const result=address.searchParams.get('google')
     if(!result||!callbackErrors.has(result))return
     setError(result)
