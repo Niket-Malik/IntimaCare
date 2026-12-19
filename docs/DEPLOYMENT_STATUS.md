@@ -1,5 +1,12 @@
 # Deployment and remaining work
 
+## Google Branding privacy release — preparation
+
+The owner explicitly narrowed this task to branding and approved publishing the Google Sign-In disclosure. Backup restoration, destination discovery and rotation are excluded; the latest non-fixed backup wording supersedes the previous fixed-expiry requirement for this branding task. Existing unrelated privacy text and other legal sections are retained. No patient/appointment records, OAuth credentials or database schema are changed. Pending local retention/completion work is excluded from this release.
+
+Fresh read-only Google checks confirmed the existing account has project Owner (Legacy) and Search Console Settings says “You are a verified owner” for the exact Pages URL property. The account identities matched privately; no identifiers, IAM grants or Search Console ownership changes were made. Google Console actions/results will be recorded after they occur.
+
+
 Updated 19 December 2026 from the owner-approved application release, read-only live checks, earlier backup receipts/Search Console evidence and explicit owner test confirmations. Earlier preparation notes and baseline deployment identifiers are historical.
 
 ## Current application release: approved Terms — 19 December 2026

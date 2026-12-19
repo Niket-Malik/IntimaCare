@@ -1,3 +1,4 @@
+import {withGooglePrivacy} from '../shared/google-privacy'
 import { clinicSchema } from '../shared/validation'
 import { approvedLegacyTerms } from '../shared/terms'
 import { initialClinic } from '../shared/clinic'
@@ -28,7 +29,7 @@ export async function clinicSnapshot(d: D1Database) {
   // Upgrade the old JSON catalog in memory; persist through the existing validated editor.
   // Existing titles/descriptions remain intact. Categorized catalogs are never reseeded.
   const legacy=Array.isArray(stored.services)&&stored.services.every((service:{category?:string})=>service.category===undefined)
-  const legal=approvedLegacyTerms(stored.legal??initialClinic.legal)
+  const legal=withGooglePrivacy(approvedLegacyTerms(stored.legal??initialClinic.legal))
   const services=legacy?[...stored.services.map((service:object)=>({...service,category:'men'})),...suggestedServices]:stored.services??initialClinic.services
   return {settings:clinicSchema.parse({...initialClinic,primaryContact:undefined,...stored,doctorProfiles,services,legal,...(legacy?{why:consultationWhy}:{})}),revision:row.updated_at}
 }

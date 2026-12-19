@@ -54,3 +54,5 @@ The current release corrects service Add buttons to use independent category lim
 Google OAuth check (19 December 2026): approved Homepage/Privacy/Terms URLs were saved and persisted in Branding after the Terms rollout. Audience remains External / Testing; Publish app is now enabled but was not clicked. Verification Center currently exempts the Testing app, not a published brand. See [observed results and remaining approval](docs/OAUTH_AUDIENCE_REVIEW.md).
 
 Approved English/Hindi Terms were committed/pushed and deployed from `2ffa66a`; live mobile/desktop text and Privacy links passed. Existing Privacy Policy and stored records are unchanged. [Terms release evidence](docs/TERMS_OF_USE.md).
+
+Google Branding privacy release: approved bilingual Google-data disclosure and verified Contact-page links are prepared without database writes; latest status/evidence is in [OAuth review](docs/OAUTH_AUDIENCE_REVIEW.md). Backup restore/rotation is outside this release; no fixed backup-expiry promise is made.

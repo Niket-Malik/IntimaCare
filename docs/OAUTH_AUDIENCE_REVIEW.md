@@ -1,5 +1,12 @@
 # Google OAuth audience review — 19 December 2026
 
+## Google Branding privacy release — preparation
+
+The owner explicitly narrowed this task to branding and approved publishing the Google Sign-In disclosure. Backup restoration, destination discovery and rotation are excluded; the latest non-fixed backup wording supersedes the previous fixed-expiry requirement for this branding task. Existing unrelated privacy text and other legal sections are retained. No patient/appointment records, OAuth credentials or database schema are changed. Pending local retention/completion work is excluded from this release.
+
+Fresh read-only Google checks confirmed the existing account has project Owner (Legacy) and Search Console Settings says “You are a verified owner” for the exact Pages URL property. The account identities matched privately; no identifiers, IAM grants or Search Console ownership changes were made. Google Console actions/results will be recorded after they occur.
+
+
 ## Current result
 
 **External / Testing; three approved Branding URLs saved and persisted; Publish app enabled but not clicked.** Approved bilingual Terms are deployed and verified in both languages. Verification Center currently says no verification is required because of Testing; post-publication requirements remain unverified. Detailed completed actions are recorded at the end of this report.
@@ -72,3 +79,7 @@ Read-only live Chromium checks passed for English/Hindi Terms at 360 and 1366 px
 Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (`https://intimacare-clinic.pages.dev/en/privacy`) and Terms (`https://intimacare-clinic.pages.dev/en/privacy#policy-1`) URLs were saved in Google Auth Platform Branding after live verification. Google displayed “Branding changes saved!”; reopening Branding showed all three persisted values and a disabled Save button. This confirms configuration acceptance, not legal approval or verified/published branding. Audience remains External / Testing; Publish app is now enabled. Verification Center says verification is not required because the app is in Testing. No Publish, Verify Branding, review submission, scope/client/credential/callback change was performed. Exact post-publication requirements have not been exposed or bypassed.
 
 Next OAuth action requires separate owner approval to use Publish app and inspect any ensuing Google requirements; stop before any verification submission, scope change or additional unapproved action. Google’s current documentation distinguishes publication from brand verification, requires domain ownership/accurate public branding for brand review, and notes the identity-only scope exception in Testing. The existing basic-scope declaration gap remains recorded; scopes were not changed. Direct equality to the non-exported live client secret binding remains unverified. Existing owner-confirmed login/device checks remain owner evidence.
+
+## Basic scope declaration — 19 December 2026
+
+The existing Google identity scopes were declared in Data Access using the Console’s equivalent userinfo.email/userinfo.profile entries plus openid. Google confirmed “Data access changes saved!”; only these three non-sensitive identity entries appeared and sensitive/restricted lists remained empty. Runtime scopes/client/credentials are unchanged.

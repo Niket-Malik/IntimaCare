@@ -1,5 +1,12 @@
 # Testing report
 
+## Google Branding privacy release — preparation
+
+The owner explicitly narrowed this task to branding and approved publishing the Google Sign-In disclosure. Backup restoration, destination discovery and rotation are excluded; the latest non-fixed backup wording supersedes the previous fixed-expiry requirement for this branding task. Existing unrelated privacy text and other legal sections are retained. No patient/appointment records, OAuth credentials or database schema are changed. Pending local retention/completion work is excluded from this release.
+
+Fresh read-only Google checks confirmed the existing account has project Owner (Legacy) and Search Console Settings says “You are a verified owner” for the exact Pages URL property. The account identities matched privately; no identifiers, IAM grants or Search Console ownership changes were made. Google Console actions/results will be recorded after they occur.
+
+
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
 ## Approved bilingual Terms — local and production verification complete
@@ -154,3 +161,7 @@ Fresh release checks passed typecheck, 26 unit tests, build, gateway integration
 Read-only live Chromium checks passed for English/Hindi Terms at 360 and 1366 px: HTTP 200, complete approved text, four subsections, same-language Privacy Policy links/anchor navigation and no horizontal overflow. The Privacy Policy matched its pre-release live baseline exactly. Both doctor-login language routes retain noindex. Before/after hashes matched for users, appointments, content, migration history, recovery and push subscriptions; runtime bindings and ten secret-binding names were preserved. Automatic Pages production deployments remain disabled; booking/indexing remain enabled and local mode unset. No production booking, patient login, content save or SQL write was performed.
 
 Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (`https://intimacare-clinic.pages.dev/en/privacy`) and Terms (`https://intimacare-clinic.pages.dev/en/privacy#policy-1`) URLs were saved in Google Auth Platform Branding after live verification. Google displayed “Branding changes saved!”; reopening Branding showed all three persisted values and a disabled Save button. This confirms configuration acceptance, not legal approval or verified/published branding. Audience remains External / Testing; Publish app is now enabled. Verification Center says verification is not required because the app is in Testing. No Publish, Verify Branding, review submission, scope/client/credential/callback change was performed. Exact post-publication requirements have not been exposed or bypassed.
+
+## Fresh privacy-release checks
+
+Typecheck, 28 unit tests, production frontend build, gateway integration and all 56 Chromium browser tests passed (final full run: 3.5 minutes). Four new disclosure cases cover English/Hindi at 360 and 1366 px, complete text, preserved existing policy, Contact-page links, no horizontal overflow and zero scoped axe violations. An earlier run had four Terms-test selector failures because the Privacy section now contains multiple headings; the selector was scoped to h2 and the final full suite passed. Unit tests verify append-only/idempotent policy adaptation, existing legal content and consent version preservation, schema limits and SELECT-only database access. These are isolated tests, not production bookings or physical-device retests.

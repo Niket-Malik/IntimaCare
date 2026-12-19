@@ -1,5 +1,12 @@
 # Configure Google Sign-In
 
+## Google Branding privacy release — preparation
+
+The owner explicitly narrowed this task to branding and approved publishing the Google Sign-In disclosure. Backup restoration, destination discovery and rotation are excluded; the latest non-fixed backup wording supersedes the previous fixed-expiry requirement for this branding task. Existing unrelated privacy text and other legal sections are retained. No patient/appointment records, OAuth credentials or database schema are changed. Pending local retention/completion work is excluded from this release.
+
+Fresh read-only Google checks confirmed the existing account has project Owner (Legacy) and Search Console Settings says “You are a verified owner” for the exact Pages URL property. The account identities matched privately; no identifiers, IAM grants or Search Console ownership changes were made. Google Console actions/results will be recorded after they occur.
+
+
 Google Sign-In is for patients. The doctor continues to use the separate Doctor sign in page and TOTP. Guest appointments use the existing booking form.
 
 ## Existing deployment audience review — 19 December 2026
@@ -65,3 +72,7 @@ The Worker uses OAuth authorization code flow with PKCE S256, expiring single-us
 The initial local-only Terms approval was followed by explicit rollout and Branding-URL-save approval. Those actions are now complete; Publish and verification submission remain excluded. See [Terms implementation](TERMS_OF_USE.md).
 
 See [current OAuth action record](OAUTH_AUDIENCE_REVIEW.md) for persisted URLs, Testing state and exact remaining approval.
+
+## Basic scope declaration — 19 December 2026
+
+The existing Google identity scopes were declared in Data Access using the Console’s equivalent userinfo.email/userinfo.profile entries plus openid. Google confirmed “Data access changes saved!”; only these three non-sensitive identity entries appeared and sensitive/restricted lists remained empty. Runtime scopes/client/credentials are unchanged.
