@@ -1,6 +1,6 @@
 # Categorized consultation services
 
-The owner has approved pushing and deploying this catalog update with the local-only Demo notice change. This document describes the source in this release; actual deployment success and commit identity must be verified against Cloudflare. Earlier production checks remain historical evidence.
+The owner-approved application source `9313367` was pushed and deployed on 19 December 2026 together with the local-only Demo notice change. Live bilingual category checks passed at mobile, tablet and desktop widths. See [deployment status](DEPLOYMENT_STATUS.md) for the verified runtime rollout; subsequent documentation-only commits do not alter the application bundles.
 
 ## Content and presentation
 

@@ -3,7 +3,7 @@
 Latest known evidence and limitations: [deployment status](DEPLOYMENT_STATUS.md).
 Completed owner device/auth checks must not be requested again just to refresh this checklist.
 
-Current source release: categorized services and local-only Demo notice suppression are implemented and owner-approved for push/deployment. Run release checks and verify the deployed commit after release; do not mark live checks complete from approval alone. See [services](SERVICE_CATEGORIES.md) and [local development](LOCAL_DEVELOPMENT.md).
+Current application release: categorized services and local-only Demo notice suppression were pushed and deployed from `9313367`, then verified live in both languages at mobile, tablet and desktop widths. Local release checks passed (21 unit / 35 browser tests, typecheck, build, gateway). Release metadata and preserved-record checks are recorded in deployment status. See [services](SERVICE_CATEGORIES.md) and [local development](LOCAL_DEVELOPMENT.md).
 
 - [x] Deploy the existing Pages gateway/private Worker with the production D1 binding and approved clinic import.
 - [x] Publish the responsive header and patient notification/toast fixes; GitHub release checks passed.

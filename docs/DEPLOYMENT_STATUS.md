@@ -1,6 +1,6 @@
 # Deployment and remaining work
 
-Updated 18 December 2026 from release checks, local backup receipts, Search Console UI and explicit owner test confirmations. This documentation update does not perform a new cloud inspection or authorize a release. Earlier preparation notes are historical; this page records the latest known status.
+Updated 19 December 2026 from the owner-approved application release, read-only live checks, earlier backup receipts/Search Console evidence and explicit owner test confirmations. Earlier preparation notes and baseline deployment identifiers are historical.
 
 ## Owner manual verification update — 18 December 2026
 
@@ -15,18 +15,18 @@ The six items below are **Complete — manually verified by the owner** in the l
 | Android/PWA installation, offline behavior and completed device checks, including Android push | Complete — owner manually verified | Explicit latest owner confirmation, plus earlier notification delivery/navigation confirmations. Unspecified browsers, iOS and other unreported scenarios are not claimed as tested. |
 | Current Cloudflare usage and billing | Complete — owner manually verified | Explicit latest owner confirmation. Earlier read-only account observations are historical; no new billing query, amount or future cost guarantee is asserted. |
 
-## Approved source release
+## Released application update — 19 December 2026
 
 The current release includes Men/Women/Couples service tabs shared by homepage and Services, a category-wise bilingual Website Content editor, preservation of existing Men content, eight editable suggested topics and updated Why Choose copy. Existing content JSON is adapted without SQL writes and is persisted on the next authorized editor save; no database schema migration is required. The default Demo notice is suppressed only for `LOCAL_DEV=yes` on localhost/127.0.0.1. Production/custom notices and existing booking/indexing settings remain unchanged.
 
-This source/documentation release is owner-authorized for push and deployment. Commit/deployment identities and live success must be established from GitHub/Cloudflare after execution; the `893d645` entries below are the last independently verified baseline before this release. See [services](SERVICE_CATEGORIES.md), [local notice behavior](LOCAL_DEVELOPMENT.md) and [testing](TESTING_REPORT.md).
+Application source commit `9313367d314865c71261d9eea1edeee305a3cf1f` was pushed and deployed successfully on 19 December 2026. The first Pages rollout was `c5b6da1d-009c-4e26-9104-e2bdae592837`; backend version `770d5c8e-0586-4c7f-abe3-8ca159dc56bc` serves the new application. A subsequent documentation-only commit can have a newer Git/Pages SHA without changing those application bundles. The `893d645` entries in the pre-release baseline remain historical. Read-only live checks passed for both languages on homepage/Services at 360, 768 and 1366 px, all category cards and default Men selection, matching assets, all 14 indexable public URLs and private-route safeguards. Before/after private record hashes matched for users, appointments, content, migration history and recovery records. Booking/indexing remain enabled, local mode remains unset, existing secret bindings and the D1 binding were retained, and automatic deployments remain disabled. No production booking, indexing request or data migration was performed. See [services](SERVICE_CATEGORIES.md), [local notice behavior](LOCAL_DEVELOPMENT.md) and [testing](TESTING_REPORT.md).
 
 ## Completed
 
 | Item | Evidence and scope |
 | --- | --- |
-| Live website | `https://intimacare-clinic.pages.dev`, GitHub `Niket-Malik/IntimaCare`, production source commit `893d645823c1e81280ab814df70ec2963bd48aa0`. GitHub Verify passed type checking, unit tests, build, gateway integration and browser tests for that commit. |
-| Pages gateway and private backend | Pages deployment `42cd7ef3-9e7c-41ca-acc0-1c3ab2ee151b`; backend version `395e3730-e21c-4d01-86f6-300103e043f2`. Existing D1 binding retained; backend workers.dev and previews disabled; automatic production deployments remain disabled. Verified during the indexing release. |
+| Live website | `https://intimacare-clinic.pages.dev`, GitHub `Niket-Malik/IntimaCare`, application source commit `9313367d314865c71261d9eea1edeee305a3cf1f` deployed and verified live. Local release checks passed type checking, 21 unit tests, build, gateway integration and 35 browser tests. GitHub CI is tracked separately; documentation-only follow-ups may have a newer source SHA. |
+| Pages gateway and private backend | First categorized-services Pages rollout `c5b6da1d-009c-4e26-9104-e2bdae592837`; backend version `770d5c8e-0586-4c7f-abe3-8ca159dc56bc`. Existing D1 binding retained; private backend/preview safeguards and disabled automatic production deployments remain in place. For the latest documentation-only gateway deployment SHA, consult Cloudflare. |
 | Responsive navigation and status toasts | Released in `4780693`; bilingual resizing, enlarged text, sticky header, dashboard sidebar and patient notification regressions passed. |
 | Doctor login and TOTP | Owner confirmed successful live password/TOTP login and dashboard access. Do not request a repeat test merely to refresh this report. |
 | Patient Google login | Owner confirmed first-time account creation and returning access to the same account. Do not delete that account or repeat sign-in unnecessarily. This does not prove the OAuth consent screen is published to all users. |
@@ -55,7 +55,7 @@ The owner requested completion in one batch. Local documentation includes an [op
 
 CPU optimization and Search Console investigation remain owner-deferred. Actual Google indexing and OAuth audience/publishing status remain unresolved. The latest owner-confirmed privacy, clinic content, recovery, Android/PWA/device and billing checks are complete within their stated scope. Unreported device scenarios and ongoing monitoring are separate from those completed checks. Owner-confirmed doctor, Google login and Android/Windows push checks remain complete.
 
-The owner has now approved pushing the documentation together with the categorized-services and local-only Demo notice changes and deploying the reviewed release. Prior documentation-only work did not deploy anything. The owner has manually verified the privacy details. The optional reference template is not the clinic's approved policy; any future public text/consent-version change still requires separate approval. This handover is not legal sign-off or a promise of zero future charges.
+The owner-approved application release has been pushed, deployed and checked as recorded above. Final release documentation is synchronized separately without changing application code. Earlier documentation-only work did not deploy anything. The owner has manually verified the privacy details. The optional reference template is not the clinic's approved policy; any future public text/consent-version change still requires separate approval. This handover is not legal sign-off or a promise of zero future charges.
 
 ## Pre-release deployed-state baseline
 

@@ -2,7 +2,7 @@
 
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
-## Categorized services and local Demo notice — approved release
+## Categorized services and local Demo notice — released 19 December 2026
 
 TypeScript, all 21 unit tests, the Vite production build, the Pages gateway integration test and all 35 Chromium browser tests passed. The build retained its existing non-fatal third-party Zod annotation warnings. New compatibility tests preserve legacy Men titles/descriptions and unrelated clinic settings, reject invalid categories and ensure saved edits/removals are not reseeded.
 
@@ -13,6 +13,12 @@ The isolated doctor workflow edited English/Hindi summaries in Men, Women and Co
 The existing D1 content JSON stores the category; no SQL schema migration is required. Legacy content is adapted on read and persisted through the next authorized editor save. Suggested topics and the Why Choose copy remain editable for clinic review. The owner subsequently approved this release for push/deployment; earlier local verification did not deploy. See [catalog behavior and review list](SERVICE_CATEGORIES.md).
 
 The local-only Demo suppression was additionally verified on the running local site in English and Hindi for home, Clinic Hours and booking (six page checks after client rendering). The production-origin gateway test explicitly asserts that both original default notices remain intact without local mode. Typecheck and that integration test passed. The database and notice defaults were not changed.
+
+## Release verification — application source 9313367
+
+Fresh release checks again passed typecheck, 21 unit tests, 35 Chromium browser tests, production build and gateway integration. Production dependency audit reported zero advisories. The approved source was pushed and deployed to the existing private backend (version `770d5c8e-0586-4c7f-abe3-8ca159dc56bc`) and Pages gateway (first feature rollout `c5b6da1d-009c-4e26-9104-e2bdae592837`).
+
+Read-only live Chromium checks passed English/Hindi homepage and Services at 360, 768 and 1366 px: Men selected initially, four cards in each category, correct booking-link destinations and no horizontal overflow. Live assets match the local build. All 14 public sitemap URLs returned 200 without noindex; private routes retained noindex/no-store and unauthenticated protected APIs returned 403. Worker booking/indexing settings remain yes, local mode is unset, the D1 and secret bindings remain present and automatic deployments remain off. Before/after private hashes matched for user, appointment, content, migration and recovery records; no private values were logged. No production booking, account login retest, notification submission or indexing request was performed. Existing user-verified flows remain user evidence. GitHub CI is a separate check; its final status should be read from the workflow for the release commit rather than inferred from local checks.
 
 ## Latest owner manual verification — 18 December 2026
 
