@@ -1,6 +1,17 @@
 # Deployment and remaining work
 
-## Current Google outcome — manual-review final submission paused
+## Current Google outcome — manual review submitted
+
+On 19 December 2026 the owner personally completed the mandatory Verification Questionnaire acknowledgements and instructed the operator to continue. The operator inspected the enabled Submit for verification action and submitted it without changing the owner's answers or declarations. Google then displayed **Your branding is currently under review**.
+
+View verification progress confirmed that the Trust and Safety team has received the form and that homepage requirements are currently under review. Google says it will contact the configured email if needed, indicates the first email within 3–5 days and an overall review that can take up to 4–6 weeks. These are Google's displayed estimates, not guarantees. The panel says the last approved consent screen is still in use.
+
+The OAuth app remains External / In production. This is an accepted review submission, not completed brand verification or published branding. Publish branding is not currently enabled; it can be completed only after Google makes it available. No new document, credentials, scopes, IAM owner, Search Console owner, production deployment or patient/appointment data change was made during this submission step. The existing privacy release and its passing checks remain unchanged.
+
+**Next step:** wait for Google's review/contact email; respond only with verified information and obtain owner input for any newly requested legal statement, document or access grant. Do not create duplicate submissions, cancel review or edit Branding while review is active. The earlier pause and automated ownership finding below are historical and superseded by this successful manual-review submission.
+
+
+## Previous Google outcome — manual-review final submission paused (historical)
 
 The OAuth app remains **External / In production**. The approved bilingual Privacy disclosure is live; the existing clinic icon and Homepage/Privacy/Terms URLs are saved. Exactly the existing three non-sensitive identity scope declarations are saved; runtime scopes and credentials are unchanged. The same existing account was observed as project Owner (Legacy) and verified owner of the exact Search Console URL-prefix property. No IAM/Search Console grants were added.
 

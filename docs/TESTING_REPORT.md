@@ -173,3 +173,7 @@ Source `cc9acfd934b0eca3f7b60c8c68ec20ad6c9a597f` was pushed to GitHub main and 
 The existing approved 192px clinic icon was uploaded and saved in Branding; Google confirmed “Branding changes saved!” and showed Current App logo. Homepage, Privacy and anchored Terms URLs remained correct. Project Owner and Search Console verified-owner identity association were confirmed read-only. Only the existing three basic identity scope declarations were saved. Branding evaluation/result is recorded separately when actually observed; uploading/saving is not verification approval.
 
 Google automated evaluation was submitted but returned an ownership issue. Final manual-review submission remains paused at the mandatory all-requirements compliance acknowledgement; no branding approval/publication is claimed. GitHub Verify run 17 for application source cc9acfd succeeded. No further application code changed after the final passing suite.
+
+## Final Google submission — 19 December 2026
+
+Following the owner’s personal completion of the acknowledgements, Submit for verification was executed. Google confirmed the Trust and Safety team received the form, branding is under review and homepage requirements are being reviewed. Publish branding was not enabled. No application code or production deployment changed; the prior typecheck/28-unit/56-browser/build/gateway and application GitHub CI results remain historical release evidence, not freshly rerun tests. No new record, credential or scope changes occurred.

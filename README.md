@@ -51,7 +51,7 @@ See the [operations handover and unpublished bilingual privacy draft](docs/OPERA
 
 The current release corrects service Add buttons to use independent category limits (12 each), validates required bilingual titles/summaries, and updates signed-in booking confirmation to use Appointment History and optional notification settings. Guest private-link confirmation is preserved. See [release status](docs/DEPLOYMENT_STATUS.md).
 
-Google OAuth is External / In production. The approved bilingual Google Sign-In Privacy disclosure is deployed and verified, existing identity scopes and logo are saved, and automated Branding evaluation was submitted. Google flagged ownership despite the verified same-account Search Console property; final manual-review submission is paused at a new required compliance acknowledgement. See [current evidence](docs/OAUTH_AUDIENCE_REVIEW.md).
+Google OAuth is External / In production. The approved bilingual Google Sign-In Privacy disclosure is deployed and verified, existing identity scopes and logo are saved, and automated Branding evaluation was submitted. After the owner personally completed the required acknowledgements, the manual-review form was submitted. Google confirmed receipt; branding/homepage requirements are under review and Publish branding is not yet enabled. See [current evidence](docs/OAUTH_AUDIENCE_REVIEW.md).
 
 Approved English/Hindi Terms were committed/pushed and deployed from `2ffa66a`; live mobile/desktop text and Privacy links passed. Existing Privacy Policy and stored records are unchanged. [Terms release evidence](docs/TERMS_OF_USE.md).
 
