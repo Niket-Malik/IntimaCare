@@ -31,7 +31,7 @@ are configured on the private Worker. The owner confirmed production doctor
 password/TOTP login, first/returning Google login, booking/Turnstile and real-device
 push checks. The installed Android patient notification fix is also owner-verified.
 Read-only Console review on 19 December 2026 found the matched production-configured
-client External / Testing, blocked from publishing until Branding is completed.
+client External / Testing; approved Branding links are now saved, and Publish app is enabled but was not clicked.
 No credential/client change, login test or migration was performed. See
 [OAuth audience evidence and identification limits](OAUTH_AUDIENCE_REVIEW.md).
 
@@ -126,3 +126,5 @@ Cloudflare references
 - [D1 import and export](https://developers.cloudflare.com/d1/best-practices/import-export-data/)
 - [D1 limits](https://developers.cloudflare.com/d1/platform/limits/)
 - [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)
+
+Latest approved Terms/Google update (19 December 2026): bilingual Terms were deployed from `2ffa66a` and checked live; existing Privacy Policy and D1 records are unchanged. Only the three approved Branding URLs were saved/reopened. Audience remains External / Testing; Publish app is enabled, and publication/review/scopes still require separate approval. See [current evidence](OAUTH_AUDIENCE_REVIEW.md).

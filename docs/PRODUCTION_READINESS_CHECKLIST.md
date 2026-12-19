@@ -3,7 +3,7 @@
 Latest known evidence and limitations: [deployment status](DEPLOYMENT_STATUS.md).
 Completed owner device/auth checks must not be requested again just to refresh this checklist.
 
-The current deployed application release (`b0e01ea`) includes the category-wise Add-button correction, bilingual required-field validation and signed-in confirmation/history/notification links. Guest confirmation and production booking/indexing flags are preserved. Local verification recorded 24 unit tests and 48 browser tests; deployment and matching live assets were subsequently verified. Production records and existing flags were unchanged.
+The previous deployed application release (`b0e01ea`) includes the category-wise Add-button correction, bilingual required-field validation and signed-in confirmation/history/notification links. Guest confirmation and production booking/indexing flags are preserved. Local verification recorded 24 unit tests and 48 browser tests; deployment and matching live assets were subsequently verified. Production records and existing flags were unchanged.
 
 Earlier application release: categorized services and local-only Demo notice suppression were pushed and deployed from `9313367`, then verified live in both languages at mobile, tablet and desktop widths. Local release checks passed (21 unit / 35 browser tests, typecheck, build, gateway). Release metadata and preserved-record checks are recorded in deployment status. See [services](SERVICE_CATEGORIES.md) and [local development](LOCAL_DEVELOPMENT.md).
 
@@ -19,7 +19,9 @@ Earlier application release: categorized services and local-only Demo notice sup
 - [x] Both doctor profiles, photos, experience and specialization details — manually verified complete by the owner on 18 December 2026; no independent certification of professional claims or image rights.
 - [x] Privacy clinic identity/contact, data-retention duration and under-18 policy — manually verified complete by the owner on 18 December 2026. No independent legal sign-off or consent-version change is claimed.
 - [x] Inspect Google Audience on 19 December 2026: matched production-configured client shows External / Testing; evidence and live-binding identification limitation recorded in [OAuth audience review](OAUTH_AUDIENCE_REVIEW.md).
-- [ ] Obtain owner approval for missing Branding URLs/basic-scope declaration review, then satisfy Google publishing/brand requirements. No Google setting or review submission has been changed.
+- [x] Deploy approved bilingual Terms and verify both languages/mobile/desktop; preserve Privacy Policy and production records.
+- [x] Save/reopen the three approved Branding URLs; observe External / Testing and enabled Publish app.
+- [ ] Obtain separate approval for Publish app and any Google review submission/scope action; satisfy requirements actually presented. No Publish or verification was submitted.
 - [x] Backup/recovery, including off-device backup and recovery-key restoration — manually verified complete by the owner on 18 December 2026. Future quota behavior and production capacity remain ongoing monitoring concerns.
 - [ ] Review access, rate limits, suppression of sensitive logs and data retention with a security reviewer.
 - [x] Record the owner's manual confirmation of off-device and recovery-key restoration. Codex did not repeat this private restoration. Backup frequency and recovery targets are operational parameters, not measured guarantees in this report.
@@ -30,6 +32,6 @@ Earlier application release: categorized services and local-only Demo notice sup
 - [x] Current Cloudflare usage and billing — manually verified complete by the owner on 18 December 2026. Earlier read-only plan/usage observations remain historical; CPU optimization is separately deferred and future cost/reliability is not guaranteed.
 - [ ] Decide whether free-tier reliability is adequate before admitting real patient data.
 
-Local operational handover and bilingual privacy draft: [operations handover](OPERATIONS_HANDOVER.md). Owner privacy details, clinic content, recovery restoration, Android/PWA/device checks and billing are now complete based on the latest manual confirmation. No production change or independent Codex retest was performed.
+Local operational handover and bilingual privacy draft: [operations handover](OPERATIONS_HANDOVER.md). Owner privacy details, clinic content, recovery restoration, Android/PWA/device checks and billing are now complete based on the latest manual confirmation. Those owner manual checks were not independently repeated. The separately approved Terms rollout is recorded below.
 
-Local Terms status: owner-approved English/Hindi copy and Privacy Policy links are implemented in source, with no change to the policy or stored data. Deployment and only the checked Branding URL save have now been separately approved; actual outcomes must be verified. OAuth Publish, verification submission, scopes and any persisted legal-version/database change remain unapproved. See [Terms scope](TERMS_OF_USE.md).
+Terms release is complete from `2ffa66a`; live bilingual content/links and unchanged Privacy Policy/records are verified. The three Branding URLs are saved; publication remains separately approval-gated. See [release evidence](TERMS_OF_USE.md).

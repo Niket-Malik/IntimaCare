@@ -1,6 +1,10 @@
 # Google OAuth audience review — 19 December 2026
 
-## Result
+## Current result
+
+**External / Testing; three approved Branding URLs saved and persisted; Publish app enabled but not clicked.** Approved bilingual Terms are deployed and verified in both languages. Verification Center currently says no verification is required because of Testing; post-publication requirements remain unverified. Detailed completed actions are recorded at the end of this report.
+
+## Initial read-only result (historical)
 
 **Observed Audience: External / Testing. Publication: blocked pending Branding completion and owner approval.** No Google setting was changed, no verification was submitted and no patient login was tested. No deployment or production data change was made. Existing owner-confirmed first-time/returning Google login remains complete; it is not proof of published status.
 
@@ -13,7 +17,7 @@ Repository OAuth setup instructions, production callback derivation and scope co
 
 The combined client label, private identifier match and exact production URLs identify the production-configured client examined in this review. The deployed Worker secret value was not exported or re-read, so exact equality to the current live secret binding was not independently proved. No login-start request was used for discovery: that endpoint writes an OAuth attempt to D1. No client secret was revealed, copied, downloaded or changed. Do not publish project IDs, project numbers, client IDs, private contact addresses or credentials in this report.
 
-## Read-only Console observations
+## Initial read-only Console observations (historical)
 
 | Area | Observed state |
 | --- | --- |
@@ -31,7 +35,7 @@ The combined client label, private identifier match and exact production URLs id
 
 Public GET checks returned HTTP 200 for English/Hindi home and privacy pages. The privacy page includes existing privacy and terms sections (`policy-0`, `policy-1`). Reachability is not a legal-completeness or Google-approval judgment. Existing owner privacy decisions remain user-verified.
 
-## Proposed corrections — not applied
+## Initial proposed corrections (historical; URL save completed below)
 
 Ask the owner to approve these precise external changes before editing Google configuration:
 
@@ -47,7 +51,7 @@ Preserve the existing client, origin, callback, secret values and site. Do not c
 - Google's [OAuth app state overview](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview) documents an exception for basic identity-only scopes: successful access can occur while an External app is in Testing. Therefore neither successful owner login nor the generic Console test-user text proves publication or the full audience restrictions for this specific flow.
 - Google's [brand verification guidance](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification) distinguishes publishing from brand verification and describes homepage, privacy and domain ownership checks. Review the live requirements after configuration is complete; no approval or review duration is guaranteed here.
 
-## Remaining steps
+## Initial remaining steps (superseded below)
 
 Owner approval of the exact Branding URLs and scope-declaration review is required. Then complete only those approved settings, inspect the resulting Google requirements and obtain any required action-time publishing/submission approval. If Google requests ownership verification or manual review, the owner/Google must complete it. No patient sign-in retest or app deployment is authorized by this documentation update. No commit or push was performed.
 
@@ -58,3 +62,13 @@ Read-only browser review confirmed that `/en/privacy#policy-1` was the actual Te
 ## Approved next action — Terms rollout, then Branding URL save
 
 The owner subsequently approved committing/pushing and deploying the approved bilingual Terms source, followed by live English/Hindi verification. Only after that verification may the operator save the previously checked Homepage, Privacy and Terms URLs in Branding. This is not approval to change OAuth scopes, click Publish, submit Google verification or modify clinic/patient database data. Actual rollout/save results and new requirements must be recorded from observed outcomes.
+
+## Completed approved rollout and Branding save — 19 December 2026
+
+Application source `2ffa66a98dd5771151db53d4fbb1a35f2faec6da` was committed/pushed and deployed to the existing private Worker (version `8ed341a1-dd05-43f9-b2ea-07a70bc8c69b`) and Pages gateway (deployment `1469654d-7a86-4294-be39-650872a800ec`).
+
+Read-only live Chromium checks passed for English/Hindi Terms at 360 and 1366 px: HTTP 200, complete approved text, four subsections, same-language Privacy Policy links/anchor navigation and no horizontal overflow. The Privacy Policy matched its pre-release live baseline exactly. Both doctor-login language routes retain noindex. Before/after hashes matched for users, appointments, content, migration history, recovery and push subscriptions; runtime bindings and ten secret-binding names were preserved. Automatic Pages production deployments remain disabled; booking/indexing remain enabled and local mode unset. No production booking, patient login, content save or SQL write was performed.
+
+Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (`https://intimacare-clinic.pages.dev/en/privacy`) and Terms (`https://intimacare-clinic.pages.dev/en/privacy#policy-1`) URLs were saved in Google Auth Platform Branding after live verification. Google displayed “Branding changes saved!”; reopening Branding showed all three persisted values and a disabled Save button. This confirms configuration acceptance, not legal approval or verified/published branding. Audience remains External / Testing; Publish app is now enabled. Verification Center says verification is not required because the app is in Testing. No Publish, Verify Branding, review submission, scope/client/credential/callback change was performed. Exact post-publication requirements have not been exposed or bypassed.
+
+Next OAuth action requires separate owner approval to use Publish app and inspect any ensuing Google requirements; stop before any verification submission, scope change or additional unapproved action. Google’s current documentation distinguishes publication from brand verification, requires domain ownership/accurate public branding for brand review, and notes the identity-only scope exception in Testing. The existing basic-scope declaration gap remains recorded; scopes were not changed. Direct equality to the non-exported live client secret binding remains unverified. Existing owner-confirmed login/device checks remain owner evidence.

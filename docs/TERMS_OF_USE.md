@@ -1,4 +1,4 @@
-# Approved bilingual Terms of Use — local implementation
+# Approved bilingual Terms of Use — deployed implementation
 
 On 19 December 2026 the owner approved the English/Hindi plain-language Terms draft for the existing Terms section. The clinic confirmed that guests can view/cancel through their private link and that clinic contact details are published. That initial approval was limited to local source/documentation. The owner subsequently approved committing/pushing and deploying these Terms, then saving only the previously reviewed Homepage/Privacy/Terms URLs after live verification. Production content/database writes, OAuth scopes, Publish and verification submissions remain excluded.
 
@@ -23,8 +23,16 @@ The owner has now separately approved production deployment of this read-only Te
 
 Unit coverage checks legacy upgrade without mutation or SQL writes, unchanged Privacy Policy/other legal sections/consent version, custom language preservation and schema length limits. Local browser coverage checks the complete approved English/Hindi text, all four subsections, the actual clickable Privacy Policy targets, anchor navigation, mobile/desktop overflow and scoped accessibility. See [testing report](TESTING_REPORT.md) for actual completed results.
 
-The production rollout and Branding URL save are now owner-authorized in that order, with actual success to be verified separately. The OAuth app remains in its previously observed Testing state until rechecked; see [OAuth review](OAUTH_AUDIENCE_REVIEW.md). No claim is made that Google has accepted the proposed Terms URL or approved the Terms content.
+The approved production rollout and Branding URL save are completed as recorded below. The OAuth app remains Testing after recheck; see [OAuth review](OAUTH_AUDIENCE_REVIEW.md). No Google legal-content or brand approval is claimed.
 
 Completed local checks: typecheck, 26 unit tests, production build, gateway integration and 52 browser tests passed. After the final link-style change, rebuild and all four targeted Terms cases passed again. This is isolated/local evidence, not by themselves a production rollout or Google review result.
 
 Files for this Terms task: `shared/terms.ts`, `shared/clinic.ts`, `backend/db.ts`, `frontend/src/public.tsx`, `frontend/src/style.css`, `tests/unit/terms.test.ts`, `tests/e2e/terms.spec.ts`, this guide, `docs/TESTING_REPORT.md`, `README.md`, `docs/DEPLOYMENT_STATUS.md`, `docs/PRODUCTION_READINESS_CHECKLIST.md`, `docs/GOOGLE_SIGN_IN.md` and `docs/OAUTH_AUDIENCE_REVIEW.md`. Other pending OAuth-review documentation edits were preserved.
+
+## Production result — 19 December 2026
+
+Application source `2ffa66a98dd5771151db53d4fbb1a35f2faec6da` was committed/pushed and deployed to the existing private Worker (version `8ed341a1-dd05-43f9-b2ea-07a70bc8c69b`) and Pages gateway (deployment `1469654d-7a86-4294-be39-650872a800ec`).
+
+Read-only live Chromium checks passed for English/Hindi Terms at 360 and 1366 px: HTTP 200, complete approved text, four subsections, same-language Privacy Policy links/anchor navigation and no horizontal overflow. The Privacy Policy matched its pre-release live baseline exactly. Both doctor-login language routes retain noindex. Before/after hashes matched for users, appointments, content, migration history, recovery and push subscriptions; runtime bindings and ten secret-binding names were preserved. Automatic Pages production deployments remain disabled; booking/indexing remain enabled and local mode unset. No production booking, patient login, content save or SQL write was performed.
+
+Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (`https://intimacare-clinic.pages.dev/en/privacy`) and Terms (`https://intimacare-clinic.pages.dev/en/privacy#policy-1`) URLs were saved in Google Auth Platform Branding after live verification. Google displayed “Branding changes saved!”; reopening Branding showed all three persisted values and a disabled Save button. This confirms configuration acceptance, not legal approval or verified/published branding. Audience remains External / Testing; Publish app is now enabled. Verification Center says verification is not required because the app is in Testing. No Publish, Verify Branding, review submission, scope/client/credential/callback change was performed. Exact post-publication requirements have not been exposed or bypassed.

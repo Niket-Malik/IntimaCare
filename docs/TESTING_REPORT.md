@@ -2,9 +2,9 @@
 
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
-## Approved bilingual Terms — rollout authorized, results pending
+## Approved bilingual Terms — local and production verification complete
 
-The owner approved the previously drafted English/Hindi Terms for the existing `policy-1` section and confirmed guest-link view/cancellation and published clinic contacts. Copy is centralized in `shared/terms.ts`; four readable subsections and same-language underlined Privacy Policy links are rendered by the shared public page. Existing Privacy Policy, other legal sections, section IDs and consent version are unchanged. A read-only adapter replaces only known old one-line/draft Terms per language; custom Terms remain intact and no SQL write is issued. No live policy save, appointment/credential change, Google setting, push or deployment was performed. OAuth/docs changes already pending from the previous review were preserved.
+The owner approved the previously drafted English/Hindi Terms for the existing `policy-1` section and confirmed guest-link view/cancellation and published clinic contacts. Copy is centralized in `shared/terms.ts`; four readable subsections and same-language underlined Privacy Policy links are rendered by the shared public page. Existing Privacy Policy, other legal sections, section IDs and consent version are unchanged. A read-only adapter replaces only known old one-line/draft Terms per language; custom Terms remain intact and no SQL write is issued. The initial local implementation performed no live save or deployment; the subsequently approved rollout is recorded below. OAuth/docs changes already pending from the previous review were preserved.
 
 Fresh verification passed: typecheck, 26 unit tests, production build, gateway integration and all 52 Chromium browser tests. The four new Terms cases covered English/Hindi at 360 and 1366 px, full approved text/subheadings, unchanged Privacy Policy, bootstrap content, exact same-language links and anchor navigation, zero scoped axe violations and no horizontal overflow. Unit tests verified preservation of other legal content/consent version/revision, read-only SQL usage, custom-language preservation, idempotence and length validation. Local desktop/mobile previews were visually reviewed. After the final Terms-only underline/class adjustment, the frontend rebuild and all four targeted Terms browser cases passed, including the visible underline assertion. All runtime testing used isolated synthetic data, not the clinic database.
 
@@ -144,3 +144,13 @@ These are local measurements for one page. Repeat them after adding verified con
 - Booking [desktop](../screenshots/booking-desktop.png) and [mobile](../screenshots/booking-mobile.png)
 - Doctor portal [desktop](../screenshots/doctor-desktop.png) and [mobile](../screenshots/doctor-mobile.png)
 
+
+## Terms production release — 19 December 2026
+
+Application source `2ffa66a98dd5771151db53d4fbb1a35f2faec6da` was committed/pushed and deployed to the existing private Worker (version `8ed341a1-dd05-43f9-b2ea-07a70bc8c69b`) and Pages gateway (deployment `1469654d-7a86-4294-be39-650872a800ec`).
+
+Fresh release checks passed typecheck, 26 unit tests, build, gateway integration and all 52 browser tests (3.3 minutes). The full suite was repeated after the final link styling; no code change followed. GitHub Verify run 15 for `2ffa66a` also completed successfully, confirmed through the GitHub connector; this is separate from the local results.
+
+Read-only live Chromium checks passed for English/Hindi Terms at 360 and 1366 px: HTTP 200, complete approved text, four subsections, same-language Privacy Policy links/anchor navigation and no horizontal overflow. The Privacy Policy matched its pre-release live baseline exactly. Both doctor-login language routes retain noindex. Before/after hashes matched for users, appointments, content, migration history, recovery and push subscriptions; runtime bindings and ten secret-binding names were preserved. Automatic Pages production deployments remain disabled; booking/indexing remain enabled and local mode unset. No production booking, patient login, content save or SQL write was performed.
+
+Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (`https://intimacare-clinic.pages.dev/en/privacy`) and Terms (`https://intimacare-clinic.pages.dev/en/privacy#policy-1`) URLs were saved in Google Auth Platform Branding after live verification. Google displayed “Branding changes saved!”; reopening Branding showed all three persisted values and a disabled Save button. This confirms configuration acceptance, not legal approval or verified/published branding. Audience remains External / Testing; Publish app is now enabled. Verification Center says verification is not required because the app is in Testing. No Publish, Verify Branding, review submission, scope/client/credential/callback change was performed. Exact post-publication requirements have not been exposed or bypassed.

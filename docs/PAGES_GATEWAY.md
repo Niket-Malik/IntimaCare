@@ -30,7 +30,7 @@ Doctor password/TOTP, first/returning Google login and Android/Windows push
 delivery/navigation were confirmed by the owner. The installed Android patient
 notification fix was deployed and confirmed working. Booking/Turnstile checks
 were reported complete previously. These tests do not establish the current
-Google OAuth publication. The 19 December 2026 read-only [audience review](OAUTH_AUDIENCE_REVIEW.md) found the matched production-configured client External / Testing; publishing is blocked pending Branding completion and owner approval. No Google settings changed.
+Google OAuth publication. The 19 December 2026 read-only [audience review](OAUTH_AUDIENCE_REVIEW.md) found the matched production-configured client External / Testing; Branding links are now saved and publication awaits separate approval. Only the three approved Branding URLs changed; no Publish or review submission occurred.
 
 ## Categorized-services / local-notice release
 
@@ -192,3 +192,5 @@ fail-closed settings require live verification after deployment approval.
 · [Pages Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/)
 · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
+
+Latest approved Terms/Google update (19 December 2026): bilingual Terms were deployed from `2ffa66a` and checked live; existing Privacy Policy and D1 records are unchanged. Only the three approved Branding URLs were saved/reopened. Audience remains External / Testing; Publish app is enabled, and publication/review/scopes still require separate approval. See [current evidence](OAUTH_AUDIENCE_REVIEW.md).

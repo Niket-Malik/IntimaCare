@@ -4,9 +4,9 @@ Google Sign-In is for patients. The doctor continues to use the separate Doctor 
 
 ## Existing deployment audience review — 19 December 2026
 
-The inspected production-configured Web client is External / **Testing**. Publish app is disabled and Google directs the operator to complete Branding. Homepage, privacy-policy and terms links are blank; support/developer contacts and the current Pages authorized domain are configured. Observed client origin and redirect URI match the production site. The private local client reference matched in memory; the live Worker secret value was not exported, so direct equality to that binding remains unverified. See [full evidence and proposed corrections](OAUTH_AUDIENCE_REVIEW.md).
+The inspected production-configured Web client remains External / **Testing**. Approved Homepage/Privacy/Terms URLs have been saved and persisted in Branding after live bilingual Terms verification. Publish app is now enabled but was not clicked. Verification Center says verification is not required because of Testing; this is not proof of published-brand approval. Exact production origin/callback and existing credentials were preserved. See [full evidence and identification limits](OAUTH_AUDIENCE_REVIEW.md).
 
-No Console setting, client/callback/credential, live site, login flow or database record was changed. No login test, publish/review submission, commit, push or deployment was performed. Owner approval is needed before completing Branding and reviewing basic-scope declarations, then rechecking Audience/Verification Center. Current identity-only scopes can permit sign-in during Testing; successful login is not publishing evidence. The setup commands below are reference instructions, not actions to repeat on the existing deployment.
+Only the three explicitly approved Branding URLs changed; no scope/client/callback/credential, login test or database write occurred. The Terms source was committed/pushed/deployed under separate owner approval. Publishing and verification submissions still require separate approval. Setup commands below are reference instructions, not steps to repeat on the existing deployment.
 
 ## Localhost
 
@@ -62,6 +62,6 @@ Patients who already signed in with a linked Google identity can keep using that
 
 The Worker uses OAuth authorization code flow with PKCE S256, expiring single-use state bound to an HttpOnly browser cookie, and an OIDC nonce. It exchanges the code at Google’s token endpoint and verifies the ID token against Google’s signing keys, issuer, audience, authorized party when present, expiry, issuance time, nonce, and verified-email claim. Returning patients are matched by the verified Google subject. Google access tokens and ID tokens are kept out of app sessions and persistent storage. [Google ID token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
 
-The owner subsequently approved expanded bilingual Terms for the local existing Terms section only. This does not approve saving Google Branding URLs, publishing the app or deploying the Terms. See [Terms implementation boundaries](TERMS_OF_USE.md); current production/Google status is not inferred from local content approval.
+The initial local-only Terms approval was followed by explicit rollout and Branding-URL-save approval. Those actions are now complete; Publish and verification submission remain excluded. See [Terms implementation](TERMS_OF_USE.md).
 
-Subsequent approval permits the Terms source rollout and, after live verification, saving only the checked Homepage, Privacy and Terms Branding URLs. Scope changes, Publish and verification submission remain excluded. See [current OAuth action record](OAUTH_AUDIENCE_REVIEW.md) for observed results.
+See [current OAuth action record](OAUTH_AUDIENCE_REVIEW.md) for persisted URLs, Testing state and exact remaining approval.
