@@ -1,3 +1,4 @@
+import {googlePrivacy} from './google-privacy'
 import type { Clinic, DoctorProfile } from './validation'
 import { approvedTerms } from './terms'
 import { consultationWhy, suggestedServices } from './service-categories'
@@ -57,7 +58,7 @@ export const initialClinic: Clinic = {
     {title:pair('How do I change language or get help?','भाषा कैसे बदलूँ या मदद कैसे लूँ?'),detail:pair('Use the English and हिन्दी links at the top. Use Help for the guided tour and display options.','ऊपर English और हिन्दी लिंक इस्तेमाल करें। वेबसाइट गाइड और स्क्रीन सेटिंग के लिए मदद खोलें।')}
   ],
   legal:[
-    {title:pair('Privacy policy','गोपनीयता नीति'),detail:pair('Draft for clinic review. We use your name and contact details to manage your appointment request. Ask the clinic about retention, correction and deletion.','क्लिनिक की समीक्षा के लिए मसौदा। आपका नाम और संपर्क जानकारी अपॉइंटमेंट अनुरोध सँभालने के लिए इस्तेमाल होती है। जानकारी रखने, सुधारने या हटाने के बारे में क्लिनिक से पूछें।')},
+    {title:pair('Privacy policy','गोपनीयता नीति'),detail:pair('Draft for clinic review. We use your name and contact details to manage your appointment request. Ask the clinic about retention, correction and deletion.\n\n'+googlePrivacy.en,'क्लिनिक की समीक्षा के लिए मसौदा। आपका नाम और संपर्क जानकारी अपॉइंटमेंट अनुरोध सँभालने के लिए इस्तेमाल होती है। जानकारी रखने, सुधारने या हटाने के बारे में क्लिनिक से पूछें।\n\n'+googlePrivacy.hi)},
     {title:pair('Terms of use','उपयोग की शर्तें'),detail:approvedTerms},
     {title:pair('Patient data consent','मरीज़ की जानकारी के लिए सहमति'),detail:pair('Draft for clinic review. By consenting, you let the clinic use your contact information to review and manage your request.','क्लिनिक की समीक्षा के लिए मसौदा। सहमति देकर आप अनुरोध सँभालने के लिए क्लिनिक को अपनी संपर्क जानकारी इस्तेमाल करने देते हैं।')},
     {title:pair('Medical disclaimer','चिकित्सा अस्वीकरण'),detail:pair('Draft for clinic review. Consult a qualified healthcare professional for medical advice.','क्लिनिक की समीक्षा के लिए मसौदा। चिकित्सा सलाह के लिए योग्य स्वास्थ्य विशेषज्ञ से बात करें।')},
