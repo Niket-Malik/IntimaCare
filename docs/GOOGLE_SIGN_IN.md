@@ -1,6 +1,19 @@
 # Configure Google Sign-In
 
-## Google Branding privacy release — preparation
+## Current Google outcome — manual-review final submission paused
+
+The OAuth app remains **External / In production**. The approved bilingual Privacy disclosure is live; the existing clinic icon and Homepage/Privacy/Terms URLs are saved. Exactly the existing three non-sensitive identity scope declarations are saved; runtime scopes and credentials are unchanged. The same existing account was observed as project Owner (Legacy) and verified owner of the exact Search Console URL-prefix property. No IAM/Search Console grants were added.
+
+The authorized Verify branding evaluation was submitted. Google returned one issue: the homepage website is not registered to the operator, with instructions to verify ownership and wait 24 hours before retrying. The existing same-account verified-owner evidence was supplied in the authorized additional-review form without credentials or other private identifiers. The appeal reason selected was The finding is incorrect. No claim was made to own the shared pages.dev parent domain.
+
+After Confirm, Google opened a mandatory Verification Questionnaire, including the acknowledgement that the operator has read the submission requirements and the application meets all requirements. This blanket compliance attestation was not independently established by the configuration/code checks. Under the owner's instruction not to submit unverified statements, the acknowledgement was left unchecked and the final Submit for verification action was not taken. No additional-review case acceptance or published-brand approval is claimed. The other acknowledgement concerns CASA only if restricted scopes are requested; this application requests no such scopes and no paid assessment was initiated.
+
+**Remaining:** the responsible owner must review/affirm the required compliance declaration before the manual-review submission can finish, or follow Google's ownership-propagation advice and retry the automated check after its stated wait. Do not add owners, change domains, broaden scopes or toggle audience as a workaround. Publish branding was not enabled; it remains dependent on Google's successful review. No mandatory legal identity document was requested at the inspected step. Never describe a saved logo, submitted automated evaluation or filled appeal form as an approved/published brand.
+
+The final full local checks passed typecheck, 28 unit tests, build, gateway integration and 56 browser cases. GitHub Verify run 17 for application source cc9acfd completed successfully. Production before/after record hashes and bindings matched. Backup discovery/restoration/rotation and pending completion/retention code were excluded from this release.
+
+
+## Google Branding privacy release — deployed
 
 The owner explicitly narrowed this task to branding and approved publishing the Google Sign-In disclosure. Backup restoration, destination discovery and rotation are excluded; the latest non-fixed backup wording supersedes the previous fixed-expiry requirement for this branding task. Existing unrelated privacy text and other legal sections are retained. No patient/appointment records, OAuth credentials or database schema are changed. Pending local retention/completion work is excluded from this release.
 

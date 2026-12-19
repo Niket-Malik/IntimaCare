@@ -1,6 +1,19 @@
 # Deployment and remaining work
 
-## Google Branding privacy release — preparation
+## Current Google outcome — manual-review final submission paused
+
+The OAuth app remains **External / In production**. The approved bilingual Privacy disclosure is live; the existing clinic icon and Homepage/Privacy/Terms URLs are saved. Exactly the existing three non-sensitive identity scope declarations are saved; runtime scopes and credentials are unchanged. The same existing account was observed as project Owner (Legacy) and verified owner of the exact Search Console URL-prefix property. No IAM/Search Console grants were added.
+
+The authorized Verify branding evaluation was submitted. Google returned one issue: the homepage website is not registered to the operator, with instructions to verify ownership and wait 24 hours before retrying. The existing same-account verified-owner evidence was supplied in the authorized additional-review form without credentials or other private identifiers. The appeal reason selected was The finding is incorrect. No claim was made to own the shared pages.dev parent domain.
+
+After Confirm, Google opened a mandatory Verification Questionnaire, including the acknowledgement that the operator has read the submission requirements and the application meets all requirements. This blanket compliance attestation was not independently established by the configuration/code checks. Under the owner's instruction not to submit unverified statements, the acknowledgement was left unchecked and the final Submit for verification action was not taken. No additional-review case acceptance or published-brand approval is claimed. The other acknowledgement concerns CASA only if restricted scopes are requested; this application requests no such scopes and no paid assessment was initiated.
+
+**Remaining:** the responsible owner must review/affirm the required compliance declaration before the manual-review submission can finish, or follow Google's ownership-propagation advice and retry the automated check after its stated wait. Do not add owners, change domains, broaden scopes or toggle audience as a workaround. Publish branding was not enabled; it remains dependent on Google's successful review. No mandatory legal identity document was requested at the inspected step. Never describe a saved logo, submitted automated evaluation or filled appeal form as an approved/published brand.
+
+The final full local checks passed typecheck, 28 unit tests, build, gateway integration and 56 browser cases. GitHub Verify run 17 for application source cc9acfd completed successfully. Production before/after record hashes and bindings matched. Backup discovery/restoration/rotation and pending completion/retention code were excluded from this release.
+
+
+## Google Branding privacy release — deployed
 
 The owner explicitly narrowed this task to branding and approved publishing the Google Sign-In disclosure. Backup restoration, destination discovery and rotation are excluded; the latest non-fixed backup wording supersedes the previous fixed-expiry requirement for this branding task. Existing unrelated privacy text and other legal sections are retained. No patient/appointment records, OAuth credentials or database schema are changed. Pending local retention/completion work is excluded from this release.
 
@@ -83,3 +96,17 @@ The owner-approved application release has been pushed, deployed and checked as 
 ## Pre-release deployed-state baseline
 
 The preceding read-only Cloudflare browser inspection confirmed production Pages main at commit `893d645` (deployment `42cd7ef3`) and production Worker `BOOKING_ENABLED=yes`, `INDEX_PUBLIC=yes`, `GATEWAY_ONLY=yes` and the correct public origin. All 14 public URLs returned HTTP 200 without noindex and matched the 14-URL sitemap; private booking/login routes retained noindex. The old `229b4e6` release labelled booking/indexing disabled is historical, not current production. That read-only baseline inspection made no deployment or settings change. The subsequently authorized services/local-notice release is described separately above.
+
+## Production privacy rollout — 19 December 2026
+
+Source `cc9acfd934b0eca3f7b60c8c68ec20ad6c9a597f` was pushed to GitHub main and deployed to private Worker version `a0bbbd25-4dc3-49b1-9c81-b3dfc5cfd5f1` and Pages deployment `ac7ba569-9622-4f90-a87b-4e7763b9335f`. Live English/Hindi Privacy sections at 360/1366 px returned 200 and matched the complete approved disclosure appended to the previous live policy. Existing Terms/other legal sections and consent version matched the pre-release baseline; Contact links navigated to the same-language existing page with no overflow. Public home pages remained indexable and doctor-login pages noindex. Before/after production hashes matched for users, appointments, content, migrations, recovery and push subscriptions; runtime bindings/ten secret names and disabled automatic Pages deployment were preserved. No schema migration, booking, login retest or production content/data save was submitted.
+
+The existing approved 192px clinic icon was uploaded and saved in Branding; Google confirmed “Branding changes saved!” and showed Current App logo. Homepage, Privacy and anchored Terms URLs remained correct. Project Owner and Search Console verified-owner identity association were confirmed read-only. Only the existing three basic identity scope declarations were saved. Branding evaluation/result is recorded separately when actually observed; uploading/saving is not verification approval.
+
+## Google evaluation submitted — 19 December 2026
+
+After successful production Privacy verification, the saved Branding page’s Information and summary control opened Verification status. Its Verify branding action was submitted under owner authorization. Google immediately displayed “Verification in progress…”. This is evidence of submission, not approval or published branding. No new legal statement, identity document, IAM grant, paid service or credential change was requested/submitted. Result and Publish branding outcome must be recorded from subsequent observed status.
+
+## Automated branding result and additional review
+
+Google returned one automated issue: “The website of your home page URL \"https://intimacare-clinic.pages.dev/en\" is not registered to you.” The UI instructed verifying ownership and waiting 24 hours before retrying. This conflicts with the fresh same-account Search Console verified-owner and project Owner evidence recorded above; no ownership grant/change was made. The authorized additional-review path (“I believe the issues found are incorrect”) was selected, and Proceed opened Prepare for verification. Manual review submission is not claimed until its final confirmation/result is observed. Google displayed an indicative 2–3 business-day review estimate, not a guaranteed completion time.
