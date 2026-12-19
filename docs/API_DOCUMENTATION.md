@@ -25,3 +25,5 @@ JSON routes are relative to `/api`. Send `Content-Type: application/json` and th
 | /doctor/push/test | POST | Send a rate-limited encrypted test to the doctor's subscribed device. |
 
 `/doctor/*` requires the Doctor role. Input definitions live in `shared/validation.ts`, `backend/api.ts` and `backend/push.ts`.
+
+Website Content service writes require non-empty, trimmed English/Hindi titles and short descriptions; detailed descriptions may be blank. Invalid service fields return `400 serviceFieldsInvalid` before any content write. The shared limit is 12 services per category (36 total). Legacy incomplete entries remain readable, without deletion. `/push/status` remains an ownership-scoped read operation; confirmation uses it only to check an existing endpoint and never registers one. No booking API or route was added.

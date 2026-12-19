@@ -9,6 +9,7 @@ import { registerPush, receivedPush, checkDoctorPushUI } from './push-checks'
 import { checkDoctorProfiles } from './doctor-profile-checks'
 import { serviceCategories } from '../../shared/service-categories'
 import { tr } from '../../frontend/src/words'
+import { checkServiceAdding } from './service-add-checks'
 
 const origin='http://127.0.0.1:8792'
 const random=()=>randomBytes(32).toString('hex')
@@ -221,6 +222,7 @@ test('doctor and patient workflow with authorization and atomic conflict checks'
         }
         expect((await doctor.put('/api/doctor/content',{data:content})).ok()).toBeTruthy()
       })
+      await test.step('Add validated services in every category and editor language',()=>checkServiceAdding(page,doctor,content))
     } finally {await browserContext.close()}
     const sitemap=await (await guest.get('/sitemap.xml')).text()
     expect(sitemap).toContain('/hi/services')

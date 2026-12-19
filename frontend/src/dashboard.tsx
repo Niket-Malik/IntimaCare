@@ -1,5 +1,5 @@
-import { serviceCategories } from '../../shared/service-categories'
-import { clinicSchema } from '../../shared/validation'
+import { serviceCategories, servicesPerCategory } from '../../shared/service-categories'
+import { clinicContentSchema, canAddService } from '../../shared/validation'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { Activity, CalendarDays, ClipboardList, Clock3, FileText, LayoutDashboard, Settings } from 'lucide-react'
 import { clinicNow, hhmm, pair, type Appointment, type Bootstrap, type Clinic, type Lang, type Viewer } from '../../shared/clinic'
@@ -22,25 +22,36 @@ const empty=()=>pair('','')
 const contactFields=['primaryContact','secondaryContact'] as const
 const wordFields=[['clinicName','clinicName'],['address','address'],['city','city'],['hero','heading'],['intro','intro'],['why','why'],['notice','notice'],['seo','seo']] as const
 const profileFields=[['name','doctorName'],['qualifications','qualification'],['registration','registration'],['experience','experience'],['specialty','specialty'],['biography','biography'],['approach','approach'],['achievements','achievement']] as const
-function Translation({label,value,change,multi}:{label:string;value:{en:string;hi:string};change:(v:{en:string;hi:string})=>void;multi?:boolean}){
-  return <div className="details-grid">{(['en','hi'] as const).map(code=><Field key={code} label={label+' · '+(code==='en'?'English':'हिन्दी')}>{multi?<textarea lang={code} value={value[code]} onChange={e=>change({...value,[code]:e.target.value})} maxLength={4000}/>:<input lang={code} value={value[code]} onChange={e=>change({...value,[code]:e.target.value})} maxLength={4000}/>}</Field>)}</div>
+function Translation({label,value,change,multi,requiredMessage,showErrors,idPrefix}:{label:string;value:{en:string;hi:string};change:(v:{en:string;hi:string})=>void;multi?:boolean;requiredMessage?:string;showErrors?:boolean;idPrefix?:string}){
+  return <div className="details-grid">{(['en','hi'] as const).map(code=>{
+    const id=idPrefix? idPrefix+'-'+code:undefined
+    const invalid=!!requiredMessage&&(!!showErrors||value[code].length>0)&&!value[code].trim()
+    const props={id,lang:code,value:value[code],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>change({...value,[code]:e.target.value}),maxLength:4000,'aria-required':requiredMessage?true:undefined,'aria-invalid':invalid||undefined,'aria-describedby':invalid&&id?id+'-error':undefined}
+    return <div key={code}><Field label={label+' · '+(code==='en'?'English':'हिन्दी')}>{multi?<textarea {...props}/>:<input {...props}/>}</Field>
+      {invalid&&<small className="contact-field-error" id={id? id+'-error':undefined} role="alert">{requiredMessage}</small>}
+    </div>
+  })}</div>
 }
 function SettingsEditor({data,kind}:{data:Bootstrap;kind:'website'|'schedule'}){
   const {lang}=data,t=(key:Word)=>tr(lang,key)
   const [form,setForm]=useState<Clinic|null>(null)
   const [message,setMessage]=useState('')
   const [contactErrors,setContactErrors]=useState<string[]>([])
+  const [showServiceErrors,setShowServiceErrors]=useState(false)
   const [busy,setBusy]=useState(false)
   useEffect(()=>{api<Clinic>('doctor/content').then(setForm).catch(e=>setMessage(e.message))},[])
   if(!form)return <><Notice lang={lang} error={message}/>{!message&&<p role="status">{t('sending')}</p>}</>
   function change<K extends keyof Clinic>(key:K,value:Clinic[K]){setForm(previous=>previous&&({...previous,[key]:value}))}
   async function save(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
-    const parsed=clinicSchema.safeParse(form)
+    const parsed=clinicContentSchema.safeParse(form)
     if(!parsed.success){
       const invalid=contactFields.filter(key=>parsed.error.issues.some(issue=>issue.path[0]===key))
       setContactErrors(invalid)
-      setMessage(invalid.length?'':'invalid')
+      const serviceIssue=parsed.error.issues.find(issue=>issue.path[0]==='services')
+      setShowServiceErrors(!!serviceIssue)
+      setMessage(invalid.length?'':serviceIssue?'serviceFieldsInvalid':'invalid')
+      if(serviceIssue&&serviceIssue.path.length===4)document.getElementById('service-'+serviceIssue.path.slice(1).join('-'))?.focus()
       if(invalid.length)document.getElementById('settings-'+invalid[0])?.focus()
       return
     }
@@ -77,15 +88,16 @@ function SettingsEditor({data,kind}:{data:Bootstrap;kind:'website'|'schedule'}){
       {wordFields.map(([key,label])=><Translation key={key} label={t(label)} value={form[key]} multi={['intro','why','notice','seo'].includes(key)} change={v=>change(key,v)}/>)}
       <div className="details-grid">{([['phone','phone'],['whatsapp','waNumber'],['email','email']] as const).map(([key,label])=><Field key={key} label={t(label)}><input type={key==='email'?'email':'tel'} value={form[key]} onChange={e=>change(key,e.target.value)}/></Field>)}
       <Field label={t('fee')}><input type="number" min="0" max="100000" value={form.fee??''} onChange={e=>change('fee',e.target.value===''?null:Number(e.target.value))}/></Field></div>
-      <fieldset className="stack"><legend>{t('services')}</legend><p>{t('serviceReview')}</p>
+      <fieldset className="stack"><legend>{t('services')}</legend><p>{t('serviceReview')}</p><p>{t('serviceRequiredHint')}</p>
         {serviceCategories.map(category=><fieldset className="stack service-editor-category" key={category}><legend>{t(category)}</legend>
           {form.services.map((entry,i)=>entry.category===category&&<div className="card stack" key={i}>
-            <Translation label={t('title')} value={entry.title} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,title:value}:item))}/>
-            <Translation label={t('summary')} value={entry.short} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,short:value}:item))}/>
+            <Translation label={t('title')} value={entry.title} requiredMessage={t('serviceFieldRequired')} showErrors={showServiceErrors} idPrefix={'service-'+i+'-title'} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,title:value}:item))}/>
+            <Translation label={t('summary')} value={entry.short} requiredMessage={t('serviceFieldRequired')} showErrors={showServiceErrors} idPrefix={'service-'+i+'-short'} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,short:value}:item))}/>
             <Translation label={t('description')} value={entry.detail} multi change={value=>change('services',form.services.map((item,index)=>index===i?{...item,detail:value}:item))}/>
             <button type="button" className="button outline" onClick={()=>change('services',form.services.filter((_,index)=>index!==i))}>{t('remove')}</button>
           </div>)}
-          <button type="button" className="button outline" disabled={form.services.length>=12} onClick={()=>change('services',[...form.services,{category,title:empty(),short:empty(),detail:empty()}])}>{t('add')}</button>
+          {form.services.filter(item=>item.category===category).length>=servicesPerCategory&&<p>{t('serviceCategoryLimit')} {servicesPerCategory}</p>}
+          <button type="button" className="button outline" disabled={busy||!canAddService(form.services,category)} onClick={()=>setForm(previous=>previous&&canAddService(previous.services,category)?{...previous,services:[...previous.services,{category,title:empty(),short:empty(),detail:empty()}]}:previous)}>{t('add')}</button>
         </fieldset>)}
       </fieldset>
       {(['faq','legal'] as const).map(key=><fieldset className="stack" key={key}><legend>{t(key==='legal'?'privacy':key)}</legend>

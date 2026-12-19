@@ -2,6 +2,12 @@
 
 Updated 19 December 2026 from the owner-approved application release, read-only live checks, earlier backup receipts/Search Console evidence and explicit owner test confirmations. Earlier preparation notes and baseline deployment identifiers are historical.
 
+## Current owner-approved release: service editing and patient confirmation
+
+The owner approved documentation updates, GitHub push and deployment for the category-wise service Add-button correction and signed-in booking confirmation. Add uses independent category limits (12 each, 36 total) and required trimmed English/Hindi titles and summaries; optional details remain supported. Signed-in confirmation does not mention guest private links, links to the existing Appointment History section, and reads device/account notification state to show a settings CTA or confirmed enabled message. Guest private-link flow is unchanged. No new route, SQL migration, booking-record change, subscription mutation, permission prompt or production data rewrite is required.
+
+Local verification recorded typecheck, 24 unit tests, 48 browser tests, production build and gateway integration passing. Earlier application/deployment identifiers below are historical baselines until the approved release is executed and verified against GitHub/Cloudflare. Existing manual confirmations remain user evidence; they were not repeated. This approval does not authorize a production booking or indexing request.
+
 ## Owner manual verification update — 18 December 2026
 
 The six items below are **Complete — manually verified by the owner** in the latest instruction. Codex recorded these confirmations without independently testing them, inspecting private recovery material or changing production. These confirmations supersede earlier pending/unverified labels for the same owner-tested scope. Exact policy values, device versions and recovery-key values were not supplied and are not invented here. This is not independent legal certification or proof of every possible device scenario.

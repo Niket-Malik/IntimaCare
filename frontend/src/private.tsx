@@ -8,7 +8,7 @@ import { Captcha, Confirm, Field, formData, Notice, Password } from './ui'
 import { tr, type Word } from './words'
 import GoogleSignIn from './google-sign-in'
 import { appointmentTarget } from '../../shared/push-navigation'
-import PatientNotifications from './patient-notifications'
+import PatientNotifications, {BookingNotificationStatus} from './patient-notifications'
 
 export function DateTime({data,date,start,change}:{data:Bootstrap;date:string;start:string;change:(date:string,start:string)=>void}){
   const t=(key:Word)=>tr(data.lang,key), times=options(data.clinic,date)
@@ -61,7 +61,7 @@ function Booking({data,guide}:{data:Bootstrap;guide:(word:Word)=>void}){
     } catch(cause){setError((cause as Error).message);setReset(n=>n+1)}
     finally{flight.current=false;setBusy(false)}
   }
-  if(step===3)return <section className="wrap section narrow"><div className="card form-card"><span className="icon-tile"><CheckCircle2 size={25}/></span><h1 ref={title} tabIndex={-1}>{t('received')}</h1><p>{t('pendingNote')}</p>{privateLink?<div className="stack"><Field label={t('guestLink')}><input readOnly value={privateLink} onFocus={e=>e.currentTarget.select()}/></Field><p>{t('guestWarning')}</p><div className="actions"><button className="button outline" onClick={()=>void navigator.clipboard.writeText(privateLink).then(()=>setCopied(true)).catch(()=>setError('offline'))}><Clipboard size={17}/>{t(copied?'copied':'copy')}</button><a className="button primary" href={privateLink}>{t('openLink')}</a></div><Notice lang={lang} error={error}/></div>:<a className="button primary" href={url(lang,'portal')}>{t('history')}</a>}</div></section>
+  if(step===3)return <section className="wrap section narrow"><div className="card form-card"><span className="icon-tile"><CheckCircle2 size={25}/></span><h1 ref={title} tabIndex={-1}>{t('received')}</h1><p>{t(privateLink?'pendingNote':'patientPendingNote')}</p>{privateLink?<div className="stack"><Field label={t('guestLink')}><input readOnly value={privateLink} onFocus={e=>e.currentTarget.select()}/></Field><p>{t('guestWarning')}</p><div className="actions"><button className="button outline" onClick={()=>void navigator.clipboard.writeText(privateLink).then(()=>setCopied(true)).catch(()=>setError('offline'))}><Clipboard size={17}/>{t(copied?'copied':'copy')}</button><a className="button primary" href={privateLink}>{t('openLink')}</a></div><Notice lang={lang} error={error}/></div>:<div className="stack"><a className="button primary" href={url(lang,'portal')+'#history'}>{t('history')}</a><BookingNotificationStatus data={data}/></div>}</div></section>
   return <section className="wrap section narrow"><h1>{t('book')}</h1>{clinic.notice[lang]&&<p className="notice">{clinic.notice[lang]}</p>}
     <ol className="progress-steps">{(['patientInfo','preference','review'] as const).map((k,i)=><li key={k} aria-current={i===step?'step':undefined}><span>{i<step?<Check size={16}/>:i+1}</span>{t(k)}</li>)}</ol>
     <form className="card form-card stack" onSubmit={advance}>

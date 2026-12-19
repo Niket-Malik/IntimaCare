@@ -3,6 +3,8 @@
 Latest known evidence and limitations: [deployment status](DEPLOYMENT_STATUS.md).
 Completed owner device/auth checks must not be requested again just to refresh this checklist.
 
+The current owner-approved release includes the category-wise Add-button correction, bilingual required-field validation and signed-in confirmation/history/notification links. Guest confirmation and production booking/indexing flags are preserved. Local verification recorded 24 unit tests and 48 browser tests; deployment success must be checked separately.
+
 Current application release: categorized services and local-only Demo notice suppression were pushed and deployed from `9313367`, then verified live in both languages at mobile, tablet and desktop widths. Local release checks passed (21 unit / 35 browser tests, typecheck, build, gateway). Release metadata and preserved-record checks are recorded in deployment status. See [services](SERVICE_CATEGORIES.md) and [local development](LOCAL_DEVELOPMENT.md).
 
 - [x] Deploy the existing Pages gateway/private Worker with the production D1 binding and approved clinic import.

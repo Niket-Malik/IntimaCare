@@ -1,4 +1,6 @@
 export const serviceCategories=['men','women','couples'] as const
+export const servicesPerCategory=12
+export const servicesTotal=servicesPerCategory*serviceCategories.length
 export type ServiceCategory=typeof serviceCategories[number]
 const pair=(en:string,hi:string)=>({en,hi})
 export const consultationWhy=pair(

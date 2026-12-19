@@ -15,3 +15,7 @@ On Home or Services, choose Men, Women or Couples to view consultation topics. M
 3. बिना खाते के बुक किया है तो निजी लिंक सुरक्षित रखें। उसे किसी से साझा न करें। Google खाते से बुक किया है तो **मेरा खाता** खोलकर अपॉइंटमेंट इतिहास देखें।
 4. उपलब्ध होने पर **अपॉइंटमेंट रद्द करें** चुनें। ऑनलाइन रद्द करने का समय निकल गया हो तो क्लिनिक से संपर्क करें। डिवाइस सूचनाएँ अपनी सुविधा से चालू करें।
 5. **मदद और सुगम्यता** से अक्षरों का आकार और रंग बदलें या वेबसाइट गाइड चलाएँ। किसी पुराने अपॉइंटमेंट में मदद चाहिए तो क्लिनिक से संपर्क करें।
+
+## Signed-in booking confirmation
+
+This update is included in the owner-approved release. Signed-in booking confirmation directs patients to Appointment History (`/en/portal#history` or `/hi/portal#history`) and does not mention or expose a guest private link. If this device is not subscribed, an optional quick-updates link opens the existing localized Notifications section (`#notifications`). Confirmed enabled devices show an enabled-state message instead. A failed status lookup is described as unknown and offers the Notifications section for review. This status check never requests permission or subscribes the device; enabling remains a separate user action in Account. Guest confirmation, private-link saving/opening and its existing text remain unchanged.

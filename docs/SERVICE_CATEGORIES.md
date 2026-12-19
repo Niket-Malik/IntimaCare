@@ -24,9 +24,15 @@ The existing four Men titles and all saved bilingual descriptions are preserved.
 
 The shared catalog contains the full bilingual descriptions. These are suggested discussion topics, without diagnostic, treatment, cure or outcome promises. The owner has approved this release of the suggested topics. The clinic can review and revise their suitability and both languages in Website Content, including the new Why Choose copy. No additional qualification, privacy or medical-result claim has been introduced. This note does not assert doctor approval of the proposed topics.
 
+## Add-button correction in the owner-approved release
+
+The previous button disabled on the total service count (12), which was already reached by the default 4+4+4 catalog. The correction uses the same shared per-category limit and validation as the server: 12 per category, 36 total. An Add button is enabled when its category is below its limit, its existing entries have valid English/Hindi titles and summaries, and a save is not in progress. One incomplete new entry blocks another Add in that category until completed or removed. Detailed descriptions may remain blank.
+
+Required service fields are trimmed, must not be whitespace-only, and retain the existing 4,000-character maximum per language. Client field errors are translated and associated with inputs; invalid saves are rejected server-side before any write. Existing incomplete legacy records remain readable without being removed; they must be completed before a new content save. No services are automatically deleted or replaced, and the existing request-size limit is unchanged.
+
 ## Existing D1 content storage
 
-Services remain in the existing `content.data` JSON record, with a validated `category` of `men`, `women` or `couples`. No new D1 tables, SQL schema migration, appointment fields, doctor accounts or booking selection are needed. The maximum catalog size remains 12.
+Services remain in the existing `content.data` JSON record, with a validated `category` of `men`, `women` or `couples`. No new D1 tables, SQL schema migration, appointment fields, doctor accounts or booking selection are needed. The Add-button correction allows up to 12 services per category (36 total); the previous released global limit of 12 caused all Add buttons to be disabled at the default catalog size.
 
 For legacy records whose services have no categories, the read adapter assigns Men to the existing entries without replacing their text, appends the shared suggested topics and supplies the requested Why Choose copy. This conversion does not write the database. The next authorized Website Content save persists the categorized services and copy using the existing validated/revision-guarded API. Once categorized, saved edits and deletions are respected and suggested topics are not automatically added again. New/empty development content uses the same shared defaults. The historical service SQL seed remains intact and is read through this compatibility path.
 

@@ -2,7 +2,7 @@
 
 ## Current release procedure
 
-The active site uses the existing [Pages gateway/private Worker](PAGES_GATEWAY.md). The owner authorized the categorized-services and local-only Demo notice release. Run checks, commit/push only reviewed safe source, deploy `wrangler.backend.jsonc` with existing variables/secrets retained, and publish the guarded Pages artifact for that exact commit. No new resource, paid plan, database import, SQL migration, credential rotation or booking/indexing change is needed. Keep `LOCAL_DEV` unset in production. See [service storage compatibility](SERVICE_CATEGORIES.md) and [development notice scope](LOCAL_DEVELOPMENT.md).
+The active site uses the existing [Pages gateway/private Worker](PAGES_GATEWAY.md). The owner authorized the service Add-button/bilingual-validation and signed-in confirmation release, including updated documentation. The earlier categorized-services and local-only Demo notice behavior is preserved. Run checks, commit/push only reviewed safe source, deploy `wrangler.backend.jsonc` with existing variables/secrets retained, and publish the guarded Pages artifact for that exact commit. No new resource, paid plan, database import, SQL migration, credential rotation or booking/indexing change is needed. Keep `LOCAL_DEV` unset in production. See [service storage compatibility](SERVICE_CATEGORIES.md) and [development notice scope](LOCAL_DEVELOPMENT.md).
 
 ## Owner verification update — 18 December 2026
 

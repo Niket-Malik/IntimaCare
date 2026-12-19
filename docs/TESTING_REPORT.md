@@ -2,6 +2,20 @@
 
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
+## Signed-in booking confirmation — approved release
+
+Signed-in confirmation now uses a separate English/Hindi message directing patients to Appointment History, without guest private-link wording. The history button opens the existing localized `portal#history` section. A read-only device/account notification check shows either the quick-updates CTA to `portal#notifications`, a confirmed enabled-state message, or an unknown-state message with a settings-review link if lookup fails. No route, booking API, appointment record format, subscription mutation or permission prompt is added. The existing Account notification controls remain unchanged. Guest confirmation copy, private-link field/copy/open actions and access flow remain unchanged.
+
+Verification passed: TypeScript, 24 unit tests, production build, gateway integration and all 48 Chromium browser tests. Thirteen new confirmation checks cover signed-in enabled/disabled states and guest flows in English/Hindi at 360 and 1366 px, history ownership/section focus, notification-section navigation, no horizontal overflow, no automatic permission/subscription call, permission without a saved subscription, and failed status lookup without a false enabled claim. Existing booking, delivery, authentication, service editing and two-profile regressions passed in the same isolated suite. Tests use synthetic local data and mocked browser push interfaces; they do not constitute production or physical-device retests. Those tests did not deploy or change production data. The owner subsequently authorized pushing and deploying this confirmation change together with the service Add-button fix.
+
+Changed for this confirmation task: `frontend/src/private.tsx`, `frontend/src/patient-notifications.tsx`, `frontend/src/words.ts`, `tests/e2e/booking-confirmation.spec.ts`, this report, `docs/PATIENT_USER_GUIDE.md` and `docs/PUSH_NOTIFICATIONS.md`.
+
+## Service Add-button correction — approved release
+
+Root cause: every category Add button compared the global service count with 12, already reached by the default Men/Women/Couples catalog. The fix applies one shared limit of 12 per category (36 total), blocks another draft in a category until its existing entries are valid, and validates trimmed English/Hindi titles and short descriptions on both client and server. Detailed descriptions remain optional. Existing incomplete records remain readable; the fix does not delete or replace any existing service.
+
+Verification passed: typecheck, 24 unit tests, production build, gateway integration and all 35 Chromium browser tests. The doctor workflow includes six add/save cases (three categories × two editor languages): Add enabled with the initial twelve total services; empty/whitespace required fields rejected without a browser API write; translated inline errors; Add re-enabled after valid fields; successful save with optional details empty; stored bilingual values and unchanged existing services; direct invalid server write rejected with HTTP 400; and the new service visible on homepage and Services. Each isolated case restores its fixture. Unit tests also cover per-category limits, overlength values and legacy-read compatibility. No production data, credentials or deployment settings were changed during that local verification. This correction is included in the subsequent owner-approved push/deployment.
+
 ## Categorized services and local Demo notice — released 19 December 2026
 
 TypeScript, all 21 unit tests, the Vite production build, the Pages gateway integration test and all 35 Chromium browser tests passed. The build retained its existing non-fatal third-party Zod annotation warnings. New compatibility tests preserve legacy Men titles/descriptions and unrelated clinic settings, reject invalid categories and ensure saved edits/removals are not reseeded.

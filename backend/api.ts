@@ -1,4 +1,4 @@
-import { bookingSchema, clinicSchema, email, mobile, name, password } from '../shared/validation'
+import { bookingSchema, clinicContentSchema, email, mobile, name, password } from '../shared/validation'
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
@@ -194,8 +194,8 @@ api.post('/history/:id/cancel',async c=>{
   return cancel(c,item,user.id)
 })
 api.put('/doctor/content',async c=>{
-  const v=clinicSchema.safeParse(await c.req.json())
-  if(!v.success)return failure(c,v.error.issues.some(issue=>issue.path[0]==='primaryContact'||issue.path[0]==='secondaryContact')?'contactNumberInvalid':'invalid')
+  const v=clinicContentSchema.safeParse(await c.req.json())
+  if(!v.success)return failure(c,v.error.issues.some(issue=>issue.path[0]==='primaryContact'||issue.path[0]==='secondaryContact')?'contactNumberInvalid':v.error.issues.some(issue=>issue.path[0]==='services')?'serviceFieldsInvalid':'invalid')
   const {settings:previous,revision}=await clinicSnapshot(c.env.DB)
   if(JSON.stringify(previous.legal)!==JSON.stringify(v.data.legal)&&previous.consentVersion===v.data.consentVersion) return failure(c,'consentChanged',409)
   const scheduleChanged=JSON.stringify([previous.schedule,previous.holidays,previous.duration,previous.cancelHours])!==JSON.stringify([v.data.schedule,v.data.holidays,v.data.duration,v.data.cancelHours])

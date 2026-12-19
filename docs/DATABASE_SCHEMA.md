@@ -20,3 +20,5 @@ D1 uses SQLite and the versioned migrations in `migrations`. Bindings and prepar
 Appointment dates and minute offsets represent Asia/Kolkata wall time. Event timestamps use Unix milliseconds. Pending requests can overlap. The two SQLite triggers reject conflicting accepted intervals on insert and update. The booking window derives from clinic hours without revealing database availability.
 
 Retention controls delete appointments older than the selected appointment date and clean up expired sessions, recovery tokens, rate counters and old audits. Clinic operators handle account deletion using a reviewed procedure and retain a backup only for the approved duration.
+
+Service Add/confirmation release: service limits are now 12 per category (36 total), enforced on validated JSON content saves. Required titles/summaries are bilingual; details are optional. Incomplete legacy entries remain readable. This requires no SQL migration, appointment field, subscription-table change or production content rewrite. Confirmation status reads the existing subscription table without changing it.

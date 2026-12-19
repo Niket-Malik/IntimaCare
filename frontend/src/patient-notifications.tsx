@@ -15,6 +15,36 @@ function notificationError(cause:unknown){
   const code=pushError(cause)
   return code==='pushPermissionRequired'&&/Android/i.test(navigator.userAgent)&&matchMedia('(display-mode: standalone)').matches?'pushAppPermissionRequired':code
 }
+// Confirmation only reads device/account state. Permission and subscription changes
+// remain exclusively behind the existing Account notification controls.
+export function BookingNotificationStatus({data}:{data:Bootstrap}){
+  const [state,setState]=useState<'checking'|'enabled'|'disabled'|'unknown'>('checking')
+  useEffect(()=>{
+    let active=true,checking=false
+    const refresh=async()=>{
+      if(checking)return
+      const available=isSecureContext&&'Notification' in window&&'PushManager' in window&&'serviceWorker' in navigator
+      if(!available||Notification.permission!=='granted'){setState('disabled');return}
+      checking=true;setState('checking')
+      try{
+        const device=await (await registration()).pushManager.getSubscription()
+        const result=device?await api<{subscribed:boolean}>('push/status',{endpoint:device.endpoint}):null
+        if(active)setState(result?.subscribed&&Notification.permission==='granted'?'enabled':'disabled')
+      }catch{if(active)setState('unknown')}
+      finally{checking=false}
+    }
+    const foreground=()=>{if(document.visibilityState==='visible')void refresh()}
+    void refresh()
+    window.addEventListener('focus',foreground)
+    document.addEventListener('visibilitychange',foreground)
+    return ()=>{active=false;window.removeEventListener('focus',foreground);document.removeEventListener('visibilitychange',foreground)}
+  },[data.lang])
+  const t=(key:Parameters<typeof tr>[1])=>tr(data.lang,key)
+  return <div className="stack" aria-busy={state==='checking'}>
+    <p role="status">{t(state==='checking'?'sending':state==='enabled'?'bookingNotificationsEnabled':state==='unknown'?'bookingNotificationsUnknown':'pushOptional')}</p>
+    {(state==='disabled'||state==='unknown')&&<a className="button outline" href={'/'+data.lang+'/portal#notifications'}>{t(state==='disabled'?'bookingEnableNotifications':'notificationsShortcut')}</a>}
+  </div>
+}
 export default function PatientNotifications({data}:{data:Bootstrap}){
   const t=(key:Parameters<typeof tr>[1])=>tr(data.lang,key)
   const [supported,setSupported]=useState(false),[configured,setConfigured]=useState<boolean|null>(null),[subscribed,setSubscribed]=useState(false)

@@ -14,6 +14,10 @@ couples|Couples|दंपति
 serviceCategories|Consultation categories|परामर्श की श्रेणियाँ
 serviceCategory|Category|श्रेणी
 serviceReview|Suggested consultation topics: review and edit the bilingual titles and descriptions before publishing. These are not promises of diagnosis, treatment or results.|सुझाए गए परामर्श विषय: प्रकाशित करने से पहले हिन्दी और अंग्रेज़ी नामों तथा विवरणों की समीक्षा करें। ये निदान, उपचार या परिणामों का वादा नहीं हैं।
+serviceRequiredHint|Titles and short descriptions are required in both English and Hindi. Detailed descriptions are optional. Complete the current entry before adding another in this category.|शीर्षक और छोटे विवरण अंग्रेज़ी तथा हिन्दी दोनों में भरें। विस्तृत विवरण वैकल्पिक हैं। इसी श्रेणी में अगली सेवा जोड़ने से पहले मौजूदा जानकारी पूरी करें।
+serviceFieldRequired|This field is required.|यह जानकारी भरना ज़रूरी है।
+serviceFieldsInvalid|Complete the required English and Hindi service fields and check the category limit.|सेवाओं की ज़रूरी अंग्रेज़ी और हिन्दी जानकारी पूरी करें और श्रेणी की सीमा जाँचें।
+serviceCategoryLimit|Maximum services per category:|हर श्रेणी में सेवाओं की अधिकतम संख्या:
 servicesEmpty|No consultation topics are published in this category yet.|इस श्रेणी में अभी परामर्श के विषय प्रकाशित नहीं हुए हैं।
 hours|Clinic Hours|क्लिनिक का समय
 contact|Contact|संपर्क
@@ -126,6 +130,10 @@ submit|Send appointment request|अपॉइंटमेंट अनुरो�
 sending|Please wait…|कृपया इंतज़ार करें…
 received|Your request was received|आपका अनुरोध मिल गया है
 pendingNote|The clinic will review your preference. Check your account or saved private link for the decision.|क्लिनिक आपकी पसंद देखेगा। फ़ैसला अपने खाते या निजी लिंक पर देखें।
+patientPendingNote|The clinic will review your appointment request. Check its status in Appointment History.|क्लिनिक आपके अपॉइंटमेंट अनुरोध की समीक्षा करेगा। उसका स्टेटस अपॉइंटमेंट हिस्ट्री में देखें।
+bookingEnableNotifications|Enable notifications for quick updates|जल्दी अपडेट पाने के लिए नोटिफिकेशन चालू करें
+bookingNotificationsEnabled|Notifications are enabled on this device. You can also check updates in Appointment History.|इस डिवाइस पर नोटिफिकेशन चालू हैं। अपडेट अपॉइंटमेंट हिस्ट्री में भी देख सकते हैं।
+bookingNotificationsUnknown|Could not check notification status on this device. Review it in your account’s Notifications section.|इस डिवाइस के नोटिफिकेशन का स्टेटस जाँचा नहीं जा सका। अपने खाते के नोटिफिकेशन सेक्शन में देखें।
 guestLink|Save your private link|अपना निजी लिंक सहेजें
 guestWarning|Anyone with the link can view or cancel your request. Keep it private.|जिसके पास यह लिंक है, वह अनुरोध देख या रद्द कर सकता है। इसे निजी रखें।
 copy|Copy link|लिंक कॉपी करें
