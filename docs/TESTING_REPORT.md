@@ -2,7 +2,11 @@
 
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
-## Signed-in booking confirmation — approved release
+## Release verification: service editor and confirmation
+
+Application source `b0e01ea` was pushed and deployed with backend version `3318c0ae-d717-48a2-9847-008f92ac6181` and first Pages rollout `c4addeca-6b57-4850-810d-8778f8ea8a7b`. Fresh local typecheck, 24 unit tests, 48 browser tests, build, gateway and dependency audit passed (zero reported production dependency advisories). Read-only live checks matched all nine JS/CSS bundles, including Dashboard/private chunks, to the tested build. All 14 public sitemap URLs returned 200 without noindex; private routes retained noindex/no-store and protected unauthenticated APIs returned 403. Record comparisons confirmed unchanged users, appointments, content, migrations, recovery and push subscriptions. Runtime bindings/secret names and disabled automatic deployments were preserved. No live booking, doctor content write, notification subscription change, login retest or indexing request was submitted. Flow tests are isolated automated evidence; existing owner device/auth checks remain user evidence. GitHub CI is tracked separately for each pushed commit. Documentation-only follow-up commits do not alter the application bundles.
+
+## Signed-in booking confirmation — released 19 December 2026
 
 Signed-in confirmation now uses a separate English/Hindi message directing patients to Appointment History, without guest private-link wording. The history button opens the existing localized `portal#history` section. A read-only device/account notification check shows either the quick-updates CTA to `portal#notifications`, a confirmed enabled-state message, or an unknown-state message with a settings-review link if lookup fails. No route, booking API, appointment record format, subscription mutation or permission prompt is added. The existing Account notification controls remain unchanged. Guest confirmation copy, private-link field/copy/open actions and access flow remain unchanged.
 
@@ -10,7 +14,7 @@ Verification passed: TypeScript, 24 unit tests, production build, gateway integr
 
 Changed for this confirmation task: `frontend/src/private.tsx`, `frontend/src/patient-notifications.tsx`, `frontend/src/words.ts`, `tests/e2e/booking-confirmation.spec.ts`, this report, `docs/PATIENT_USER_GUIDE.md` and `docs/PUSH_NOTIFICATIONS.md`.
 
-## Service Add-button correction — approved release
+## Service Add-button correction — released 19 December 2026
 
 Root cause: every category Add button compared the global service count with 12, already reached by the default Men/Women/Couples catalog. The fix applies one shared limit of 12 per category (36 total), blocks another draft in a category until its existing entries are valid, and validates trimmed English/Hindi titles and short descriptions on both client and server. Detailed descriptions remain optional. Existing incomplete records remain readable; the fix does not delete or replace any existing service.
 

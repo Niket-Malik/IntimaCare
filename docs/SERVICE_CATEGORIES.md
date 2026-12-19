@@ -24,7 +24,7 @@ The existing four Men titles and all saved bilingual descriptions are preserved.
 
 The shared catalog contains the full bilingual descriptions. These are suggested discussion topics, without diagnostic, treatment, cure or outcome promises. The owner has approved this release of the suggested topics. The clinic can review and revise their suitability and both languages in Website Content, including the new Why Choose copy. No additional qualification, privacy or medical-result claim has been introduced. This note does not assert doctor approval of the proposed topics.
 
-## Add-button correction in the owner-approved release
+## Add-button correction — released 19 December 2026
 
 The previous button disabled on the total service count (12), which was already reached by the default 4+4+4 catalog. The correction uses the same shared per-category limit and validation as the server: 12 per category, 36 total. An Add button is enabled when its category is below its limit, its existing entries have valid English/Hindi titles and summaries, and a save is not in progress. One incomplete new entry blocks another Add in that category until completed or removed. Detailed descriptions may remain blank.
 
