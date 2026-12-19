@@ -1,4 +1,5 @@
 import type { Clinic, DoctorProfile } from './validation'
+import { approvedTerms } from './terms'
 import { consultationWhy, suggestedServices } from './service-categories'
 export type { Clinic, DoctorProfile } from './validation'
 
@@ -57,7 +58,7 @@ export const initialClinic: Clinic = {
   ],
   legal:[
     {title:pair('Privacy policy','गोपनीयता नीति'),detail:pair('Draft for clinic review. We use your name and contact details to manage your appointment request. Ask the clinic about retention, correction and deletion.','क्लिनिक की समीक्षा के लिए मसौदा। आपका नाम और संपर्क जानकारी अपॉइंटमेंट अनुरोध सँभालने के लिए इस्तेमाल होती है। जानकारी रखने, सुधारने या हटाने के बारे में क्लिनिक से पूछें।')},
-    {title:pair('Terms of use','उपयोग की शर्तें'),detail:pair('Draft for clinic review. A request is subject to confirmation by the clinic.','क्लिनिक की समीक्षा के लिए मसौदा। अनुरोध की पुष्टि क्लिनिक करता है।')},
+    {title:pair('Terms of use','उपयोग की शर्तें'),detail:approvedTerms},
     {title:pair('Patient data consent','मरीज़ की जानकारी के लिए सहमति'),detail:pair('Draft for clinic review. By consenting, you let the clinic use your contact information to review and manage your request.','क्लिनिक की समीक्षा के लिए मसौदा। सहमति देकर आप अनुरोध सँभालने के लिए क्लिनिक को अपनी संपर्क जानकारी इस्तेमाल करने देते हैं।')},
     {title:pair('Medical disclaimer','चिकित्सा अस्वीकरण'),detail:pair('Draft for clinic review. Consult a qualified healthcare professional for medical advice.','क्लिनिक की समीक्षा के लिए मसौदा। चिकित्सा सलाह के लिए योग्य स्वास्थ्य विशेषज्ञ से बात करें।')},
     {title:pair('Emergency notice','आपातकालीन सूचना'),detail:pair('This appointment website is not an emergency service. In an emergency, contact local emergency services.','यह अपॉइंटमेंट वेबसाइट आपातकालीन सेवा नहीं है। आपात स्थिति में स्थानीय आपातकालीन सेवा से संपर्क करें।')}

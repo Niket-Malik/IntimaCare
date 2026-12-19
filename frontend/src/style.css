@@ -334,3 +334,5 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:.9rem;min-width
 .service-tabs [role=tab]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .services-catalog [role=tabpanel]{scroll-margin-top:calc(var(--header-height,84px) + 76px)}
 .service-editor-category{min-width:0}
+
+.terms-content a{text-decoration:underline;text-underline-offset:3px;font-weight:650}

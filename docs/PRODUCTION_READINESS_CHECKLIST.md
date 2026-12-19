@@ -18,7 +18,8 @@ Earlier application release: categorized services and local-only Demo notice sup
 - [x] Record the owner's confirmation of a separate-device encrypted backup copy.
 - [x] Both doctor profiles, photos, experience and specialization details — manually verified complete by the owner on 18 December 2026; no independent certification of professional claims or image rights.
 - [x] Privacy clinic identity/contact, data-retention duration and under-18 policy — manually verified complete by the owner on 18 December 2026. No independent legal sign-off or consent-version change is claimed.
-- [ ] Recheck current Google OAuth consent audience/publishing status; successful owner sign-in alone is insufficient evidence.
+- [x] Inspect Google Audience on 19 December 2026: matched production-configured client shows External / Testing; evidence and live-binding identification limitation recorded in [OAuth audience review](OAUTH_AUDIENCE_REVIEW.md).
+- [ ] Obtain owner approval for missing Branding URLs/basic-scope declaration review, then satisfy Google publishing/brand requirements. No Google setting or review submission has been changed.
 - [x] Backup/recovery, including off-device backup and recovery-key restoration — manually verified complete by the owner on 18 December 2026. Future quota behavior and production capacity remain ongoing monitoring concerns.
 - [ ] Review access, rate limits, suppression of sensitive logs and data retention with a security reviewer.
 - [x] Record the owner's manual confirmation of off-device and recovery-key restoration. Codex did not repeat this private restoration. Backup frequency and recovery targets are operational parameters, not measured guarantees in this report.
@@ -30,3 +31,5 @@ Earlier application release: categorized services and local-only Demo notice sup
 - [ ] Decide whether free-tier reliability is adequate before admitting real patient data.
 
 Local operational handover and bilingual privacy draft: [operations handover](OPERATIONS_HANDOVER.md). Owner privacy details, clinic content, recovery restoration, Android/PWA/device checks and billing are now complete based on the latest manual confirmation. No production change or independent Codex retest was performed.
+
+Local Terms status: owner-approved English/Hindi copy and Privacy Policy links are implemented in source, with no change to the policy or stored data. Deployment and only the checked Branding URL save have now been separately approved; actual outcomes must be verified. OAuth Publish, verification submission, scopes and any persisted legal-version/database change remain unapproved. See [Terms scope](TERMS_OF_USE.md).

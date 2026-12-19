@@ -30,8 +30,10 @@ Turnstile widget for the Pages hostname and the Google OAuth client credentials
 are configured on the private Worker. The owner confirmed production doctor
 password/TOTP login, first/returning Google login, booking/Turnstile and real-device
 push checks. The installed Android patient notification fix is also owner-verified.
-An older consent-screen check recorded testing mode; current publishing status
-has not been re-inspected and must not be inferred from successful owner login.
+Read-only Console review on 19 December 2026 found the matched production-configured
+client External / Testing, blocked from publishing until Branding is completed.
+No credential/client change, login test or migration was performed. See
+[OAuth audience evidence and identification limits](OAUTH_AUDIENCE_REVIEW.md).
 
 ## Local preflight
 

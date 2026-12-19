@@ -78,7 +78,7 @@ For an incident, preserve minimal evidence in restricted storage, identify affec
 
 ## Remaining manual checks
 
-- Inspect Google OAuth audience/publishing state. Read-only Console review reached the signed-in account but could not identify the production IntimaCare client among its available projects. The owner must open the relevant project/client; do not infer production state from another project. Owner sign-in alone does not prove access for the intended audience.
+- OAuth review updated 19 December 2026: a private local identifier match plus exact production origin/callback identified the production-configured client. Audience is External / Testing; Publish app is disabled pending Branding completion. Direct live Worker secret-binding equality was not re-read. Missing home/privacy/terms links and scope-declaration review need owner approval; see [OAuth audience review](OAUTH_AUDIENCE_REVIEW.md). No external setting or submission changed.
 - Both profiles, photos, experience and specialization are owner-manually verified complete. Independent credential/image-rights certification is not claimed; it is distinct from the completed clinic-content check.
 - Android/PWA installation, offline behavior and the owner's completed device checks, including Android push, are complete. Only additional unreported scenarios (such as iOS, exact browser versions, closed-tab cases or a comprehensive accessibility review) remain unspecified; do not reopen completed checks.
 - Google sitemap processing and actual indexing remain deferred external checks; successful live fetch does not prove indexing.

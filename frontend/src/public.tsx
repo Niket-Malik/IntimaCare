@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { privacyLinkText } from '../../shared/terms'
 import { serviceCategories, type ServiceCategory } from '../../shared/service-categories'
 import { Activity, ArrowRight, CalendarDays, ChevronDown, Clock3, HandHeart, Leaf, Mail, MessageCircle, Microscope, Phone, ShieldCheck, Sprout, Stethoscope, Timer, UserRound } from 'lucide-react'
 import { hhmm, type Bootstrap, type Clinic, type Lang } from '../../shared/clinic'
@@ -51,6 +52,14 @@ function Services({data,full}:{data:Bootstrap;full?:boolean}){
       <BookLink lang={lang} label={tr(lang,'book')+' · '+title}/>
     </article>
   })}</div></div></div>
+}
+function TermsContent({text,lang}:{text:string;lang:Lang}){
+  const label=privacyLinkText[lang]
+  const linked=(content:string)=>content.split(label).map((part,index)=><span key={index}>{index>0&&<a href={url(lang,'privacy')+'#policy-0'}>{label}</a>}{part}</span>)
+  return <div className="stack terms-content">{text.split(/\n\n+/).map((block,index)=>{
+    const boundary=block.indexOf('\n')
+    return boundary<0?<p key={index}>{linked(block)}</p>:<section className="stack" key={index}><h3>{block.slice(0,boundary)}</h3><p>{linked(block.slice(boundary+1))}</p></section>
+  })}</div>
 }
 function Doctors({data,embedded=false}:{data:Bootstrap;embedded?:boolean}){
   const {clinic,lang}=data
@@ -139,7 +148,7 @@ export function Public({data}:{data:Bootstrap}){
   if(page==='contact')return <ContactSection data={data}/>
   const routes:Record<string,React.ReactNode>={
     doctor:<Doctors data={data}/>,services:<Services data={data} full/>,hours:<><Hours data={data}/>{clinic.notice[lang]&&<p className="notice">{clinic.notice[lang]}</p>}</>,
-    faq:<FAQ data={data}/>,privacy:<div className="legal">{clinic.legal.map((entry,i)=><section id={'policy-'+i} className="card" key={i}><h2>{entry.title[lang]}</h2><p>{entry.detail[lang]}</p></section>)}</div>
+    faq:<FAQ data={data}/>,privacy:<div className="legal">{clinic.legal.map((entry,i)=><section id={'policy-'+i} className="card" key={i}><h2>{entry.title[lang]}</h2>{i===1?<TermsContent text={entry.detail[lang]} lang={lang}/>:<p>{entry.detail[lang]}</p>}</section>)}</div>
   }
   return <div className="wrap section page"><h1>{tr(lang,page in routes?page as Word:'notFound')}</h1>{routes[page]??<a className="button outline" href={url(lang)}>{tr(lang,'home')}</a>}</div>
 }

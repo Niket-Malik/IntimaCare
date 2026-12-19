@@ -30,7 +30,7 @@ Doctor password/TOTP, first/returning Google login and Android/Windows push
 delivery/navigation were confirmed by the owner. The installed Android patient
 notification fix was deployed and confirmed working. Booking/Turnstile checks
 were reported complete previously. These tests do not establish the current
-Google OAuth consent publishing status; that requires a separate account review.
+Google OAuth publication. The 19 December 2026 read-only [audience review](OAUTH_AUDIENCE_REVIEW.md) found the matched production-configured client External / Testing; publishing is blocked pending Branding completion and owner approval. No Google settings changed.
 
 ## Categorized-services / local-notice release
 
