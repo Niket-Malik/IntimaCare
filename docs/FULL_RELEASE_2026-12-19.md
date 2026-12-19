@@ -18,3 +18,15 @@ Typecheck, 34 unit tests, production build, gateway integration and Worker dry-r
 Pending execution/verification. Apply only migration 0007 before the new API, retain runtime bindings/secrets and existing public origin/booking/indexing settings, use the exact source commit guard for the Pages artifact, then verify public EN/HI descriptions, visible hours, favicons, preserved Privacy/Terms and private noindex. Do not submit a booking or exercise completion/holds on production records.
 
 Only /en and /hi manual recrawl requests are approved. Stop if quota blocks either. Never resubmit sitemap or request all sitemap URLs in this release. Google chooses snippet/favicon presentation; no guarantee.
+
+## Verified production outcome
+
+Application source commit: c89f5b616faa096810f452a14a265972ffe92b57, pushed to GitHub main. Worker version e532c9c7-7242-4a5b-82f5-d153cfcc16c6 deployed successfully. Pages production deployment 74d396ae (production alias intimacare-clinic.pages.dev) uploaded successfully with the matching source commit.
+
+Migration 0007 applied successfully; production now records seven migrations. Post-migration quick_check ok, foreign_key_check empty, lifecycle table empty: no final-date backfill. No patient/appointment operation, backup deletion/rotation or production test booking was performed. Migration is additive schema, not a record-purge operation.
+
+Fresh live checks passed for EN/HI at 360/1366 px: exact short descriptions and Open Graph descriptions, both PNG favicon declarations, visible seven-day hours section with homepage data-nosnippet, no horizontal overflow, retained Google Privacy/Terms. Public clinic bootstrap fingerprints matched the pre-release versions, including profiles/photos/settings. Both public PNG URLs returned 200/image/png with correct square dimensions. Private doctor login/dashboard/account/booking responses retained noindex. Existing non-asset runtime binding metadata, including secret names/types, matched before/after; secret values were not exported/replaced.
+
+All 62 browser cases passed across the original 59-pass run and corrected three-case rerun. The initial failures were only old homepage metadata expectations. Typecheck, 34 unit tests, production build, gateway integration and Worker dry-run passed. An ad-hoc live Terms check initially used wrong capitalization (Terms of Use versus actual Terms of use); a heading/section check confirmed both policy pages were intact. No production content correction was needed.
+
+Recrawl requests are the remaining immediate step, limited to /en and /hi and subject to Google's quota. No sitemap resubmission is authorized/performed. Snippet/favicon selection and refresh timing remain Google's decisions.

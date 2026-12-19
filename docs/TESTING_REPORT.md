@@ -172,3 +172,7 @@ Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (
 ## Fresh Search Console follow-up — 19 December 2026
 
 Fresh Search Console follow-up (19 December 2026): valid robots/sitemap HTTP 200/XML, all 14 self-canonicals and private noindex checks passed. Google sitemap live fetch Successful; one resubmission accepted, but processing still Couldn't fetch / 0 discovered. Individual URL Inspection confirmed **1 indexed (/en), 13 not indexed (URL is unknown to Google)**. Aggregate Page indexing report remains processing. One /hi request hit daily quota; further requests stopped. No concrete code/config defect established and no deployment performed. See [dated evidence](SEARCH_CONSOLE_STATUS.md). These public HTTP/XML and Console UI checks are not a new unit/browser-suite/build run. The dated evidence supersedes the earlier unknown indexing state.
+
+## Full merged release c89f5b6 — fresh checks
+
+Typecheck, 34 unit tests, production build, gateway integration and Worker dry-run passed. Browser suite: 59 passed / 3 old-SEO expectation failures; after updating only the homepage assertion, all 3 targeted services cases passed. All 62 cases passed across these runs; no claim of a fresh all-green full rerun. Live EN/HI 360/1366 px, icons, hours, Privacy/Terms, clinic-content fingerprints, private noindex and unchanged binding metadata passed. [Release receipt](FULL_RELEASE_2026-12-19.md). No production booking/login/appointment-state test was performed.
