@@ -1,5 +1,7 @@
 # Patient guide · मरीज़ के लिए गाइड
 
+On Home or Services, choose Men, Women or Couples to view consultation topics. Men is selected initially. Tabs stay below the header within the service section. Keyboard users can use Left/Right, Home and End, then Tab into the panel. Every card opens the existing common booking form; no doctor or category selection is required to submit a request.
+
 1. Choose **Book Appointment**, enter your name and mobile number, and choose a preferred date and time.
 2. Review the fee and privacy notice. Agree to the consent text and send the request. The clinic reviews it before confirming.
 3. If you booked as a guest, save the private link. Keep it in a safe place and avoid sharing it. If you signed in with Google, open **My account** for appointment history.

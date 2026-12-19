@@ -2,6 +2,40 @@
 
 Verification ran on Windows with Node.js 24, npm, a local Wrangler Worker and isolated D1 test databases. Tests used dummy data.
 
+## Categorized services and local Demo notice — approved release
+
+TypeScript, all 21 unit tests, the Vite production build, the Pages gateway integration test and all 35 Chromium browser tests passed. The build retained its existing non-fatal third-party Zod annotation warnings. New compatibility tests preserve legacy Men titles/descriptions and unrelated clinic settings, reject invalid categories and ensure saved edits/removals are not reseeded.
+
+The bilingual service tests checked homepage and Services at 320, 768 and 1366 px: Men selected by default; all three categories with four initial cards each; active states, panel labels, Arrow/Home/End keyboard navigation, sticky tabs below the header, booking links and no horizontal overflow. Dark/high-contrast catalog axe checks reported zero violations. Local Hindi mobile and English desktop screenshots were visually reviewed. These are browser viewport checks, not physical-device certification.
+
+The isolated doctor workflow edited English/Hindi summaries in Men, Women and Couples through Website Content, saved successfully, confirmed the returned stored content and checked the same text on both homepage and Services in both languages. Existing appointment, authorization, contact, notification and two-doctor-profile workflow checks passed. No real clinic database, credentials or production records were changed.
+
+The existing D1 content JSON stores the category; no SQL schema migration is required. Legacy content is adapted on read and persisted through the next authorized editor save. Suggested topics and the Why Choose copy remain editable for clinic review. The owner subsequently approved this release for push/deployment; earlier local verification did not deploy. See [catalog behavior and review list](SERVICE_CATEGORIES.md).
+
+The local-only Demo suppression was additionally verified on the running local site in English and Hindi for home, Clinic Hours and booking (six page checks after client rendering). The production-origin gateway test explicitly asserts that both original default notices remain intact without local mode. Typecheck and that integration test passed. The database and notice defaults were not changed.
+
+## Latest owner manual verification — 18 December 2026
+
+The owner explicitly reports the following **Complete**: live appointment booking and Turnstile-protected submission; both doctor profiles/photos/experience/specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and the device checks the owner completed, including Android push delivery; and current Cloudflare usage/billing. These are owner manual confirmations, not new independent Codex tests. No unspecified iOS, browser-version or closed-tab scenario is implied, and no legal compliance certification is asserted. No application, production data, settings or deployment changes were made to record this update.
+
+## Consolidated local handover verification — 18 December 2026
+
+Fresh local checks passed: TypeScript; 19/19 unit tests; Vite production build; 1/1 Pages gateway integration test; and 34/34 Playwright Chromium tests (approximately three minutes). Browser tests used isolated test data and covered bilingual patient push success/failure, toasts, OAuth rejection cases, responsive headers/drawers and the authorized appointment workflow. They did not repeat real-device production confirmations or write production data. The build emitted non-fatal third-party Zod annotation warnings. Production dependency audit reported zero known vulnerabilities.
+
+All 13 changed/new Markdown documents passed local link and credential-pattern checks; git diff whitespace checks passed. Application source, migration, package and lock files were unchanged. The local operations/privacy drafts are not published policies. Google processing remains unresolved. Private secret recovery and the owner's Android/PWA/offline/device checks are now complete by owner manual verification; additional unreported device scenarios are not claimed.
+
+## Latest released verification — 18 December 2026
+
+Production commit `893d645` passed GitHub Verify, including type checking, unit tests, frontend build, the expanded Pages gateway integration test and Chromium browser tests. Its predecessor `4780693` released the header, translation-cache and patient notification/toast changes. The latest local recorded suite includes 19 unit tests and 34 browser tests. Older counts below describe earlier runs.
+
+The owner confirmed live doctor password/TOTP login, first/returning Google Sign-In, Windows/Android push delivery and link navigation, and successful notification enabling in the installed Android patient app after deployment. Booking/Turnstile production checks were reported complete earlier; these were not repeated during documentation work. Such confirmations are manual evidence, distinct from automated fixtures.
+
+The indexing release's live checks found the verification tag and matching canonicals on all 14 public URLs with indexing allowed, while both languages of private routes retained noindex/no-store and protected redirects. The sitemap contains only the 14 public URLs. Unauthenticated doctor API access returned 403. Search Console ownership is confirmed. Sitemap processing still says Couldn't fetch despite successful live fetch; homepage indexing requests remain pending after Google's daily quota message. No indexed-page count is confirmed.
+
+A fresh encrypted production snapshot was restored into isolated local SQLite using the exported D1 schema. All exported rows/schema, integrity, foreign keys, TOTP recovery and overlap protection passed; temporary plaintext was removed. Production was not written. The owner confirmed an off-device encrypted copy. The latest owner instruction confirms backup/recovery, off-device backup and recovery-key restoration complete by manual verification. Codex did not independently repeat that private restoration.
+
+See [current deployment status and unresolved work](DEPLOYMENT_STATUS.md). This documentation update did not perform a new production deployment, booking, cloud billing inspection or database write.
+
 ## Patient notifications and transient messages — 2026-12-18
 
 The production build and TypeScript checks passed. All 19 unit tests, all 34 Chromium browser tests and the Pages production-origin gateway integration test passed. Tests used an isolated Worker, D1 database, generated test VAPID keys and a simulated push provider. No production writes or deployment ran.
@@ -12,7 +46,7 @@ The standalone Android-mode check simulates the Android user agent and installed
 
 The first combined run reached the existing OAuth IP rate limit because the new suite shared its test client address with the authentication suite. The new suite now uses a separate documentation-only client address in the isolated runtime; the production limit remains unchanged. The final full run passed.
 
-The user confirmed that browser notifications work and the error occurs only in the installed Android app. Physical Android/PWA subscription, OS delivery and the original device's network error have not been independently reproduced in this session. A screenshot cannot establish that original cause. The verified defects were generic outage text for permission denial, automatic registration of any browser endpoint during Account loading, and stale state after a suspended app resumes. See [patient subscription behavior and troubleshooting](PUSH_NOTIFICATIONS.md#patient-account-subscription-checks). A production release and physical installed-app retest remain pending approval.
+At diagnosis, the user reported that browser notifications worked while the installed Android app failed. The generic screenshot did not establish the exact original native/network error. Corrected defects included generic outage text for permission denial, automatic registration of any browser endpoint during Account loading, and stale subscription state after resume. The fix was subsequently deployed, and the owner confirmed installed-app notifications work. This item is complete based on that owner confirmation; physical Android behavior was not independently instrumented by the agent. See [patient subscription behavior and troubleshooting](PUSH_NOTIFICATIONS.md#patient-account-subscription-checks).
 
 | Check | Result |
 | --- | --- |
@@ -45,7 +79,7 @@ The earlier 1366 px enlarged-text navigation overflow is resolved by allowing th
 
 The Workers/D1 workflow verified guest and authenticated appointment triggers, multiple doctor endpoints, duplicate suppression during booking retries, subscription ownership and removal, unauthorized access, and rejection of unsupported endpoint hosts. Its test push provider verified actual VAPID signatures and decrypted aes128gcm payloads. HTTP 410 removed expired subscriptions; HTTP 503 did not interrupt booking. Both accepted and declined patient alerts were verified, including Hindi payloads. English and Hindi dashboard controls covered permission request, denied permission, enable, disable, test results, and mobile and desktop overflow checks. A signed-out appointment deep link survived password and TOTP authentication and opened only its authorized request.
 
-Service-worker unit tests verified localized notification text, icons, safe click navigation and rejection of external targets in an isolated worker context. These tests simulate the browser permission and push provider interfaces. They do not demonstrate physical OS display or closed-tab delivery. Real Windows Chrome/Edge, Android and iOS home-screen delivery remain manual checks with configured VAPID secrets. See [Push setup and live-device checklist](PUSH_NOTIFICATIONS.md).
+Service-worker unit tests verified localized notification text, icons, safe click navigation and rejection of external targets in an isolated worker context. These tests simulate permission and provider interfaces. Owner confirmations cover Windows/Android delivery and link navigation, including the installed Android patient app after the fix. The latest owner confirmation also completes Android/PWA installation, offline behavior and the device checks they performed. Exact versions and any additional unreported closed-tab/iOS scenarios remain unspecified, rather than being inferred from that confirmation. See [Push setup and live-device checklist](PUSH_NOTIFICATIONS.md).
 
 ## Contact page verification
 
@@ -59,7 +93,7 @@ The homepage and Services page displayed the same four translated services at 39
 
 Playwright checked English and Hindi home pages and the booking entry at 320 × 568, 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1366 × 768 and 1920 × 1080. It checked the doctor appointments view at 390 × 844. Edge, Firefox and WebKit on Windows passed smoke checks for the English and Hindi mobile home, booking and theme controls. These runs cover the WebKit engine on Windows. Safari on Apple hardware remains a launch check.
 
-Automated axe analysis reported zero violations for the tested English homepage. Browser checks covered keyboard skip navigation, text size, light, dark and high-contrast themes, and guided-tour controls. The booking test verified the tour targets on all three steps before completing a guest request. Migration 0006 updated the saved default bilingual help FAQ while preserving custom FAQ text and clinic settings. Real-device installation and push delivery depend on platform capabilities and remain launch checks.
+Automated axe analysis reported zero violations for the tested English homepage. Browser checks covered keyboard skip navigation, text size, light, dark and high-contrast themes, and guided-tour controls. The booking test verified the tour targets on all three steps before completing a guest request. Migration 0006 updated the saved default bilingual help FAQ while preserving custom FAQ text and clinic settings. Android/PWA installation, offline behavior and Android push/device checks are now complete by the latest owner manual verification. Platform capability guidance still applies to additional devices; this does not claim a new Codex hardware test.
 
 ## Lighthouse
 

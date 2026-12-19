@@ -1,5 +1,9 @@
 # Google search setup
 
+Current status: the verification tag is deployed and ownership/Overview access is confirmed. Public indexing is enabled; private routes remain excluded. Sitemap submission and one resubmission were accepted, but the latest sitemap processing report still says Couldn't fetch with 0 discovered pages. Both homepages and the sitemap passed Google Live Test. The English homepage's manual indexing request hit Google's daily quota; Hindi submission is deferred until reset. The page-indexing report is still processing. These results do not confirm that Google has indexed any page. See [deployment status](DEPLOYMENT_STATUS.md).
+
+The steps below describe setup and ongoing operation; do not recreate the property or replace its verification tag merely to repeat completed work. Retain the existing tag after verification. Review the specific sitemap fetch error when new evidence appears and retry pending homepage requests after the daily quota resets. Repeated immediate submissions do not guarantee indexing.
+
 1. Open [Search Console](https://search.google.com/search-console) in the clinic’s account and add the deployed HTTPS address as a URL-prefix property. For a purchased domain, use a Domain property and DNS verification when available. [Google verification methods](https://support.google.com/webmasters/answer/9008080)
 2. For HTML-tag verification, copy just the content value into `GOOGLE_VERIFICATION`, redeploy if required, and select Verify in Search Console. Leave the verification value in place.
 3. Open Sitemaps and submit `sitemap.xml`. Open the submitted sitemap and confirm it contains the seven public routes in both languages. [Google sitemap instructions](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)

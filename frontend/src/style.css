@@ -325,3 +325,12 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:.9rem;min-width
 :root[data-theme=dark] .toast-info{background:#213548;color:#dcecff;border-color:#9cbbd9}
 :root[data-theme=contrast] .toast{background:#fff;color:#102017;border-color:#102017;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.toast{animation:none;transition:none}}
+
+/* Categories remain below the measured shared sticky header within their catalog. */
+.services-catalog{position:relative;min-width:0}
+.service-tabs{position:sticky;top:var(--header-height,84px);z-index:8;display:flex;gap:.5rem;padding:.75rem 0;background:var(--surface);margin-bottom:.75rem;border-bottom:1px solid var(--line)}
+.service-tabs [role=tab]{flex:1;min-width:0;min-height:48px;padding:.6rem .5rem;border:2px solid var(--forest);border-radius:12px;font-weight:650;color:var(--forest);background:var(--surface);overflow-wrap:anywhere}
+.service-tabs [role=tab][aria-selected=true]{background:var(--forest);color:var(--surface)}
+.service-tabs [role=tab]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.services-catalog [role=tabpanel]{scroll-margin-top:calc(var(--header-height,84px) + 76px)}
+.service-editor-category{min-width:0}

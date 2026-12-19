@@ -2,7 +2,9 @@
 
 IntimaCare is a bilingual appointment-request website for one Ayurvedic doctor and clinic. Patients can book as guests or sign in with Google for appointment history. The doctor reviews requests, manages the calendar and clinic content, and exports appointment data.
 
-The local database starts with a demo schedule, configurable service descriptions, blank contact details and a clearly identified doctor profile. Use dummy information while testing.
+Development defaults include a sample schedule, two configurable public doctor profiles and twelve consultation topics grouped into Men, Women and Couples. The existing four Men topics are preserved. Services and bilingual descriptions are editable in Website Content. Use dummy information while testing. The exact default Demo notice is hidden only in explicit localhost development; stored content and production notices remain unchanged.
+
+See [categorized services](docs/SERVICE_CATEGORIES.md) and [local development notice behavior](docs/LOCAL_DEVELOPMENT.md).
 
 ## Run locally
 
@@ -28,6 +30,7 @@ Scope exclusions include live availability, public appointment identifiers, resc
 
 ## Guides
 
+- [Current deployment status and remaining work](docs/DEPLOYMENT_STATUS.md)
 - [Installation](docs/INSTALLATION.md)
 - [Google Sign-In configuration](docs/GOOGLE_SIGN_IN.md)
 - [Doctor and patient push notifications](docs/PUSH_NOTIFICATIONS.md)
@@ -43,3 +46,5 @@ Scope exclusions include live availability, public appointment identifiers, resc
 
 See [LICENSE](LICENSE) for source-code licensing and [artwork notes](docs/ASSETS.md) for asset provenance.
 
+
+See the [operations handover and unpublished bilingual privacy draft](docs/OPERATIONS_HANDOVER.md) for consolidated request-handling, retention, incident and recovery procedures. The owner manually verified booking/Turnstile, clinic profiles/photos, privacy details, backup/key recovery, Android/PWA/offline/device checks and current Cloudflare usage/billing complete on 18 December 2026. These are owner confirmations, not independent Codex retests; see the deployment status for remaining indexing/OAuth items.

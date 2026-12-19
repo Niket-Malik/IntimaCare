@@ -79,7 +79,7 @@ app.get('*',async c=>{
   const url=origin+'/'+lang+(page?'/'+page:'')
   const suffix=page?'/'+page:''
   const descriptions:Record<string,Word>={doctor:'doctorSub',hours:'hoursSub',faq:'faq',privacy:'privacy'}
-  const catalog=page==='services'?settings.services:page===''?settings.services.slice(0,4):[]
+  const catalog=page==='services'||page===''?settings.services.filter(service=>service.category==='men'):[]
   const serviceNames=catalog.map(service=>service.title[lang]).filter(Boolean).join(' · ')
   const generalDescription=descriptions[page]?tr(lang,descriptions[page])+' · '+settings.seo[lang]:settings.seo[lang]
   const pageDescription=page==='contact'?tr(lang,'contactSeo'):page==='services'?tr(lang,'servicesSub'):generalDescription
@@ -125,7 +125,13 @@ app.get('*',async c=>{
   if(!indexable){c.header('X-Robots-Tag','noindex, nofollow');metadata+='<meta name="robots" content="noindex,nofollow">'}
   const revalidateOnLoad=page===''||page==='contact'||page==='doctor'
   c.header('Cache-Control',known&&!degraded?(revalidateOnLoad?'public, max-age=0, must-revalidate':'public, max-age=0, s-maxage=60'):'no-store')
-  const data:Bootstrap={lang,page,clinic:page==='contact'?{...settings,address:pair('',''),city:pair('',''),seo:pair(tr('en','contactSeo'),tr('hi','contactSeo'))}:settings,
+  // Hide only the default sample-data notice in explicit localhost development.
+  // Keep stored settings, editor content and all production/custom notices unchanged.
+  const displaySettings=local(c)?{...settings,notice:pair(
+    settings.notice.en===initialClinic.notice.en?'':settings.notice.en,
+    settings.notice.hi===initialClinic.notice.hi?'':settings.notice.hi,
+  )}:settings
+  const data:Bootstrap={lang,page,clinic:page==='contact'?{...displaySettings,address:pair('',''),city:pair('',''),seo:pair(tr('en','contactSeo'),tr('hi','contactSeo'))}:displaySettings,
     siteKey:c.env.TURNSTILE_SITE_KEY,pushKey:c.env.VAPID_PUBLIC}
   const templateText=await template.text()
   const output=templateText.replace('lang="en"','lang="'+lang+'"').replace('<!--metadata-->',()=>metadata)

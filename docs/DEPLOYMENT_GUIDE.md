@@ -1,9 +1,20 @@
-# Deploy to Cloudflare Workers
+# Cloudflare deployment guide
+
+## Current release procedure
+
+The active site uses the existing [Pages gateway/private Worker](PAGES_GATEWAY.md). The owner authorized the categorized-services and local-only Demo notice release. Run checks, commit/push only reviewed safe source, deploy `wrangler.backend.jsonc` with existing variables/secrets retained, and publish the guarded Pages artifact for that exact commit. No new resource, paid plan, database import, SQL migration, credential rotation or booking/indexing change is needed. Keep `LOCAL_DEV` unset in production. See [service storage compatibility](SERVICE_CATEGORIES.md) and [development notice scope](LOCAL_DEVELOPMENT.md).
+
+## Owner verification update — 18 December 2026
+
+**Complete — manually verified by the owner:** live booking/Turnstile; both doctor profiles, photos, experience and specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and completed device checks including Android push; and current Cloudflare usage/billing. Codex has not independently repeated these checks for this documentation update. No application, live data, cloud setting, booking/indexing configuration or deployment change was made. See [current status](DEPLOYMENT_STATUS.md) for evidence boundaries and remaining Google indexing/OAuth items. Setup/migration instructions below are reference procedures, not tasks to repeat completed work.
+
 
 For the approved `intimacare-clinic.pages.dev` architecture, use the separate
 [Pages gateway plan](PAGES_GATEWAY.md). The Workers-only instructions below are
 an alternative; do not apply them to the Pages production backend. The Pages
 plan keeps that backend private and has separate production configuration.
+
+The Pages/Workers/D1 production deployment is already live. See [current deployment status](DEPLOYMENT_STATUS.md) for completed releases, manual confirmations and outstanding checks. The Workers-only provisioning steps below are an alternative initial setup, not steps to repeat against this site's production resources.
 
 ## Create a test deployment
 
@@ -22,4 +33,4 @@ plan keeps that backend private and has separate production configuration.
 
 Cloudflare lists 100,000 Worker requests per day and 10 ms CPU per Free invocation. The Free static asset allowance is 20,000 files and 25 MiB per asset. D1 lists 5 million rows read per day, 100,000 rows written per day and 5 GB total storage. Daily D1 write or read exhaustion causes new queries to fail until reset. The Worker sends a generic temporary-error response for database failures and can render default public content with indexing disabled during a D1 outage. Cloudflare may return its own limit error before the Worker runs. [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) · [D1 daily limit behavior](https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/)
 
-Expected platform cost is **$0 per month** for a small test deployment within Free limits, using workers.dev and an operator-managed encrypted backup. A domain, managed backup destination or paid tier changes that estimate. No production credentials, remote D1 database or site were provisioned by the local project.
+Expected platform cost is **$0 per month** within applicable Free allowances. This is a planning estimate; actual billing, account-wide usage and production CPU consumption have not been freshly verified. The current approved site uses a Pages gateway, private Worker and production D1; the alternative workers.dev setup described above is not its active architecture. Recorded work activated no paid services.

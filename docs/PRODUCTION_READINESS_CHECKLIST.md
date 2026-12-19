@@ -1,12 +1,30 @@
 # Launch checklist
 
-- [ ] Replace demo hours, services and doctor placeholders with verified bilingual clinic details.
-- [ ] Obtain legal and privacy review, including the notices, minors policy, and consent version.
-- [ ] Confirm database and Worker account ownership and configure cloud secrets, Turnstile, Google OAuth and HTTPS.
-- [ ] Verify patient Google login, doctor TOTP and recovery, approval conflict checks and quota behavior on the actual Cloudflare plan using dummy data.
-- [ ] Confirm optional device push delivery or rely on appointment history and private links.
+Latest known evidence and limitations: [deployment status](DEPLOYMENT_STATUS.md).
+Completed owner device/auth checks must not be requested again just to refresh this checklist.
+
+Current source release: categorized services and local-only Demo notice suppression are implemented and owner-approved for push/deployment. Run release checks and verify the deployed commit after release; do not mark live checks complete from approval alone. See [services](SERVICE_CATEGORIES.md) and [local development](LOCAL_DEVELOPMENT.md).
+
+- [x] Deploy the existing Pages gateway/private Worker with the production D1 binding and approved clinic import.
+- [x] Publish the responsive header and patient notification/toast fixes; GitHub release checks passed.
+- [x] Retain owner confirmation of production doctor password/TOTP and first/returning Google patient login.
+- [x] Retain owner confirmation of Android/Windows push delivery and link navigation, including the installed Android patient app fix.
+- [x] Live appointment booking and Turnstile-protected submission — manually verified by the owner, explicitly reconfirmed 18 December 2026; not independently retested by Codex.
+- [x] Publish the verification tag and enable public indexing while preserving private-route noindex/no-store and sitemap exclusion.
+- [x] Confirm Search Console access and submit the public sitemap.
+- [x] Create a fresh encrypted production archive, verify all exported rows/schema and integrity through an isolated local SQLite restore, and remove temporary plaintext.
+- [x] Record the owner's confirmation of a separate-device encrypted backup copy.
+- [x] Both doctor profiles, photos, experience and specialization details — manually verified complete by the owner on 18 December 2026; no independent certification of professional claims or image rights.
+- [x] Privacy clinic identity/contact, data-retention duration and under-18 policy — manually verified complete by the owner on 18 December 2026. No independent legal sign-off or consent-version change is claimed.
+- [ ] Recheck current Google OAuth consent audience/publishing status; successful owner sign-in alone is insufficient evidence.
+- [x] Backup/recovery, including off-device backup and recovery-key restoration — manually verified complete by the owner on 18 December 2026. Future quota behavior and production capacity remain ongoing monitoring concerns.
 - [ ] Review access, rate limits, suppression of sensitive logs and data retention with a security reviewer.
-- [ ] Test an independently stored encrypted backup and record a recovery time and data-loss target.
-- [ ] Verify accessibility, guided tours and PWA behavior on clinic target devices and browsers.
-- [ ] Submit the real sitemap and verify Google Search Console and the Business Profile in the owner's account.
+- [x] Record the owner's manual confirmation of off-device and recovery-key restoration. Codex did not repeat this private restoration. Backup frequency and recovery targets are operational parameters, not measured guarantees in this report.
+- [x] Android/PWA installation, offline behavior and the device checks completed by the owner, including Android push delivery — manually verified complete on 18 December 2026. No unreported iOS/browser/accessibility scenario is inferred.
+- [ ] Resolve or observe successful sitemap processing. Latest status is Couldn't fetch despite successful local and Google live-fetch tests; no exact cause is confirmed.
+- [ ] Retry homepage indexing after Google's daily quota resets and review the indexing report when available. Neither homepage was confirmed indexed.
+- [ ] Review Google Business Profile eligibility/ownership if the clinic wants one; no verification has been confirmed.
+- [x] Current Cloudflare usage and billing — manually verified complete by the owner on 18 December 2026. Earlier read-only plan/usage observations remain historical; CPU optimization is separately deferred and future cost/reliability is not guaranteed.
 - [ ] Decide whether free-tier reliability is adequate before admitting real patient data.
+
+Local operational handover and bilingual privacy draft: [operations handover](OPERATIONS_HANDOVER.md). Owner privacy details, clinic content, recovery restoration, Android/PWA/device checks and billing are now complete based on the latest manual confirmation. No production change or independent Codex retest was performed.

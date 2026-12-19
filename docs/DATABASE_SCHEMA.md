@@ -1,5 +1,7 @@
 # Database schema
 
+Services remain inside the existing clinic `content.data` JSON. Each service now includes a validated `category` (`men`, `women`, `couples`) plus bilingual title, summary and detail. Legacy services are preserved as Men and new suggested topics are supplied by the read adapter; the editor saves them back through the existing API. No new tables or SQL migration are required. See [service compatibility](SERVICE_CATEGORIES.md).
+
 D1 uses SQLite and the versioned migrations in `migrations`. Bindings and prepared statement construction are in `backend/db.ts`.
 
 | Table | Purpose |

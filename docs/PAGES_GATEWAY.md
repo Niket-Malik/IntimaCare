@@ -1,10 +1,16 @@
-# Cloudflare Pages gateway preparation
+# Cloudflare Pages gateway deployment
 
-Planned public origin: `https://intimacare-clinic.pages.dev`.
+## Owner verification update — 18 December 2026
+
+**Complete — manually verified by the owner:** live booking/Turnstile; both doctor profiles, photos, experience and specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and completed device checks including Android push; and current Cloudflare usage/billing. Codex has not independently repeated these checks for this documentation update. No application, live data, cloud setting, booking/indexing configuration or deployment change was made. See [current status](DEPLOYMENT_STATUS.md) for evidence boundaries and remaining Google indexing/OAuth items. Setup/migration instructions below are reference procedures, not tasks to repeat completed work.
+
+
+Public origin: `https://intimacare-clinic.pages.dev`.
 Source: `Niket-Malik/IntimaCare`. The Pages project is connected to GitHub.
-Automatic deployments are disabled. The approved review gateway is live.
+Automatic deployments are disabled. The approved production gateway is live.
+See [current deployment status](DEPLOYMENT_STATUS.md) for verified releases, owner test confirmations and remaining work.
 
-## Account inventory, 18 December 2026
+## Initial inventory and subsequent setup, 18 December 2026
 
 Read-only Wrangler listings returned no Pages projects and no D1 databases.
 Deployment lookups for `intimacare` and `intimacare-backend` both returned
@@ -16,20 +22,19 @@ configured in `wrangler.backend.jsonc`. All six migrations were subsequently
 applied with approval. The private backend was subsequently deployed without
 public routes, and approved records were imported.
 
-See the [secure migration status](SECURE_DATA_MIGRATION.md) for verification
-and remaining launch requirements. Google OAuth and Turnstile are configured
-as Worker secrets. Google consent is in testing mode. The Pages project is
-connected with production auto-deploy off, previews disabled and fail-open
-disabled. An approved manual review deployment is live with
-`GATEWAY_ENABLED=yes` and `INDEX_PUBLIC=no`. The owner subsequently approved
-enabling public booking for manual testing with `BOOKING_ENABLED=yes`.
-Review the support email and consent publishing status before public launch.
+The approved production configuration now has `GATEWAY_ENABLED=yes`,
+`BOOKING_ENABLED=yes` and `INDEX_PUBLIC=yes`. The indexing release published
+the Google verification tag; Search Console ownership was subsequently verified.
+Public pages allow indexing and private routes retain noindex/no-store.
+Doctor password/TOTP, first/returning Google login and Android/Windows push
+delivery/navigation were confirmed by the owner. The installed Android patient
+notification fix was deployed and confirmed working. Booking/Turnstile checks
+were reported complete previously. These tests do not establish the current
+Google OAuth consent publishing status; that requires a separate account review.
 
-Live checks verified English and Hindi rendering on desktop and mobile,
-noindex headers on HTML, Google authorization initiation, booking rejection,
-unauthorized doctor API rejection and preview-origin rejection. Completing
-Google consent, doctor password/TOTP sign-in and physical-device push delivery
-still require a live operator test. No real bookings were submitted.
+## Categorized-services / local-notice release
+
+The owner authorized pushing/deploying these source changes and updated operational documentation. Build and deploy the existing backend with `npx wrangler deploy --config wrangler.backend.jsonc --keep-vars`, preserving runtime secrets and the D1 binding. Build the Pages artifact with the exact approved commit guard, then upload it to the existing Pages project with matching commit metadata. Automatic deployments remain disabled. There is no SQL migration or production content write in this release. Keep booking/indexing enabled as previously approved and `LOCAL_DEV` unset. Live checks should verify tabs, preserved Men content, public/private indexing directives and sitemap without submitting bookings. See [services](SERVICE_CATEGORIES.md) and [local mode](LOCAL_DEVELOPMENT.md).
 
 ## Request flow
 
@@ -50,7 +55,7 @@ production origin. Backend failures produce generic, uncached bilingual errors.
 | File | Purpose |
 | --- | --- |
 | `wrangler.jsonc` | Existing local/direct Worker development configuration, unchanged. |
-| `wrangler.backend.jsonc` | Separate planned production backend; public routes, workers.dev and preview URLs are disabled. All asset requests pass through the Worker. |
+| `wrangler.backend.jsonc` | Production backend; public routes, workers.dev and preview URLs are disabled. All asset requests pass through the Worker. |
 | `pages/wrangler.jsonc` | Pages gateway configuration and private backend binding. Preview deployments have no backend binding. |
 | `pages/gateway.ts` | Small forwarding handler with origin checks and safe caching. |
 | `scripts/build-pages.mjs` | Builds only the gateway and `_routes.json` into ignored `pages/dist`. |
@@ -62,11 +67,10 @@ This is defense in depth: the deployed backend must also have no public route,
 custom domain, workers.dev URL or preview URL. Verify those settings on Cloudflare
 after any approved deployment. Local tests cannot prove live edge routing.
 
-`GATEWAY_ENABLED=no` closes the Pages gateway. The approved review configuration
-sets it to `yes`. The owner approved `BOOKING_ENABLED=yes` for manual testing,
-while `INDEX_PUBLIC=no` remains in effect. Enabling indexing requires explicit
-approval. Existing local behavior
-is unchanged when these deployment-only controls are absent.
+`GATEWAY_ENABLED=no` closes the Pages gateway. The approved production configuration
+sets it to `yes`. Public booking and indexing were enabled with owner approval.
+New releases and setting changes still require authorization. Existing local
+behavior is unchanged when these deployment-only controls are absent.
 
 The gateway build and automated tests do not copy or modify local records,
 `.dev.vars`, credentials or encryption keys.
@@ -104,9 +108,9 @@ its displayed URL; that command runs the existing Worker directly.
 The existing project uses Git integration. Its source is
 `Niket-Malik/IntimaCare` through the Cloudflare GitHub app.
 
-| Setting | Planned value |
+| Setting | Configured value at last release review |
 | --- | --- |
-| Project | `intimacare-clinic` (availability is not a reservation) |
+| Project | `intimacare-clinic` |
 | Repository root directory | `pages` |
 | Framework preset | None |
 | Build command | `cd .. && npm ci && npm run build:pages:approved` |
@@ -152,8 +156,9 @@ local `.dev.vars` or place credentials in the frontend build.
 - PWA scope, icon URLs, notification-click URLs and frontend API paths are relative,
   so they remain on the Pages origin. Devices must subscribe again on a new origin.
   Keep existing VAPID keys unless separately approving rotation.
-- Test live Google consent, doctor login/TOTP, real Turnstile, physical-device push
-  and closed-tab notification clicks after a separately approved restricted deploy.
+- Retain the completed owner confirmations for login/TOTP, Google login and push.
+  Retest after relevant changes only when justified. OAuth consent publishing,
+  iOS installation and unconfirmed physical-device cases remain separate checks.
 
 A future purchased custom domain does not require an application rewrite. Attach
 it to Pages, update both PUBLIC_ORIGIN values and Google/Turnstile configuration,
@@ -164,7 +169,8 @@ domain is outside this preparation.
 
 ## Free-tier cost and performance
 
-Expected platform cost is $0 within free allowances; no paid product is enabled.
+Expected platform cost is $0 within free allowances; recorded work activated no paid product.
+This estimate is not a verified current bill or account-wide usage measurement.
 Pages Functions and Workers share the Workers Free allowance of 100,000 requests
 per day. Every gateway path invokes a Function, including assets; do not assume
 unlimited static requests for this forwarding design. Service bindings are used

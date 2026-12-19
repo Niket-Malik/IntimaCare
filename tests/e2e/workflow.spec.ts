@@ -7,6 +7,8 @@ import { signInGoogle } from './google-fixture'
 import { checkContactSettings } from './contact-checks'
 import { registerPush, receivedPush, checkDoctorPushUI } from './push-checks'
 import { checkDoctorProfiles } from './doctor-profile-checks'
+import { serviceCategories } from '../../shared/service-categories'
+import { tr } from '../../frontend/src/words'
 
 const origin='http://127.0.0.1:8792'
 const random=()=>randomBytes(32).toString('hex')
@@ -199,13 +201,24 @@ test('doctor and patient workflow with authorization and atomic conflict checks'
         await page.goto(origin+'/en/dashboard')
         await page.getByRole('button',{name:'Website content',exact:true}).click()
         const editor=page.getByRole('group',{name:'Services',exact:true})
-        const field=editor.getByLabel('Short description · English',{exact:true}).first()
-        const replacement='Confidential appointment to discuss concerns with the clinician.'
-        await field.fill(replacement)
+        for(const category of serviceCategories){
+          const group=editor.getByRole('group',{name:tr('en',category),exact:true})
+          for(const lang of ['en','hi'] as const){
+            await group.getByLabel('Short description · '+(lang==='en'?'English':'हिन्दी'),{exact:true}).first().fill(lang==='en'?'Reviewed '+category+' consultation.':'समीक्षित '+category+' परामर्श।')
+          }
+        }
         await page.getByRole('button',{name:'Save changes',exact:true}).click()
         await expect(page.getByRole('status')).toHaveText('Saved')
-        const visitor=await guest.get('/en/services')
-        expect(await visitor.text()).toContain(replacement)
+        const saved=await (await doctor.get('/api/doctor/content')).json()
+        for(const category of serviceCategories)for(const lang of ['en','hi'] as const){
+          const replacement=lang==='en'?'Reviewed '+category+' consultation.':'समीक्षित '+category+' परामर्श।'
+          expect(saved.services.find((s:{category:string})=>s.category===category).short[lang]).toBe(replacement)
+          for(const route of ['','/services']){
+            await page.goto(origin+'/'+lang+route)
+            await page.getByRole('tab',{name:tr(lang,category),exact:true}).click()
+            await expect(page.locator('.service-card').first()).toContainText(replacement)
+          }
+        }
         expect((await doctor.put('/api/doctor/content',{data:content})).ok()).toBeTruthy()
       })
     } finally {await browserContext.close()}

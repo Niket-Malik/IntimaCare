@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { serviceCategories } from './service-categories'
 
 const bilingual = z.object({ en: z.string().trim().max(4000), hi: z.string().trim().max(4000) })
 const doctorProfile = z.object({
@@ -34,7 +35,7 @@ export const clinicSchema = z.object({
   cancelHours: z.number().int().min(0).max(168),
   schedule: z.array(scheduleDay).max(7).refine(days => new Set(days.map(d => d.day)).size === days.length),
   holidays: z.array(z.object({date:dateValue,label:bilingual})).max(100),
-  services: z.array(z.object({title:bilingual,short:bilingual,detail:bilingual})).max(12),
+  services: z.array(z.object({category:z.enum(serviceCategories).default('men'),title:bilingual,short:bilingual,detail:bilingual})).max(12),
   faq: z.array(z.object({title:bilingual,detail:bilingual})).max(25),
   legal: z.array(z.object({title:bilingual,detail:bilingual})).length(5),
   consentVersion: z.string().trim().min(1).max(40)

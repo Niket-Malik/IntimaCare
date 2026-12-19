@@ -1,4 +1,5 @@
 import type { Clinic, DoctorProfile } from './validation'
+import { consultationWhy, suggestedServices } from './service-categories'
 export type { Clinic, DoctorProfile } from './validation'
 
 export type Lang = 'en' | 'hi'
@@ -9,21 +10,25 @@ const blankDoctor=():DoctorProfile=>({
 })
 export const initialServices:Clinic['services']=[
   {
+    category:'men',
     title:pair('Erection Concerns (ED)','स्तंभन संबंधी समस्या (ED)'),
     short:pair('Confidential consultation for erection-related concerns and appropriate medical guidance.','स्तंभन संबंधी समस्याओं पर गोपनीय परामर्श और उचित चिकित्सा मार्गदर्शन।'),
     detail:pair('',''),
   },
   {
+    category:'men',
     title:pair('Early Ejaculation (PE)','शीघ्रपतन (PE)'),
     short:pair('Private consultation to discuss early ejaculation concerns and suitable care options.','शीघ्रपतन से जुड़ी चिंताओं और देखभाल के उपयुक्त विकल्पों पर निजी परामर्श।'),
     detail:pair('',''),
   },
   {
+    category:'men',
     title:pair('Low Sexual Stamina','कम यौन सहनशक्ति'),
     short:pair('Personalized consultation to discuss sexual health concerns and overall well-being.','यौन स्वास्थ्य से जुड़ी चिंताओं और समग्र सेहत पर व्यक्तिगत परामर्श।'),
     detail:pair('',''),
   },
   {
+    category:'men',
     title:pair('Low Sperm Count','शुक्राणुओं की कम संख्या'),
     short:pair('Medical consultation for concerns related to sperm count and reproductive health.','शुक्राणुओं की संख्या और प्रजनन स्वास्थ्य से जुड़ी चिंताओं पर चिकित्सा परामर्श।'),
     detail:pair('',''),
@@ -36,13 +41,13 @@ export const initialClinic: Clinic = {
   phone: '', whatsapp: '', primaryContact: '', secondaryContact: '', email: '', fee: null,
   hero: pair('Rooted in Nature. Focused on You.','प्रकृति से जुड़ाव, आपके स्वास्थ्य की देखभाल।'),
   intro: pair('A welcoming Ayurvedic clinic. Explore our services and request a consultation at a time that works for you.','हमारे आयुर्वेदिक क्लिनिक की सेवाएँ जानें और अपनी सुविधा के समय पर परामर्श का अनुरोध करें।'),
-  why: pair('Check clinic hours before you visit, request an appointment without an account, and use the website in English or Hindi.','आने से पहले क्लिनिक का समय देखें, बिना खाते के अपॉइंटमेंट माँगें और वेबसाइट हिन्दी या अंग्रेज़ी में इस्तेमाल करें।'),
+  why: consultationWhy,
   notice: pair('Demo clinic. Hours are sample data. Use test information only.','यह डेमो क्लिनिक है। समय उदाहरण के लिए है। केवल परीक्षण की जानकारी दें।'),
   seo: pair('Explore IntimaCare’s Ayurvedic consultation services, check clinic hours, and request an appointment.','इंटिमाकेयर की आयुर्वेदिक परामर्श सेवाएँ और क्लिनिक का समय देखें और अपॉइंटमेंट का अनुरोध करें।'),
   duration: 30, cancelHours: 2,
   schedule: [1,2,3,4,5,6].map(day => ({day,open:540,close:1080,from:600,to:1020,breaks:[[780,840]]})),
   holidays: [],
-  services: initialServices,
+  services: [...initialServices,...suggestedServices],
   faq: [
     {title:pair('How do I request an appointment?','अपॉइंटमेंट का अनुरोध कैसे करूँ?'),detail:pair('Choose Book appointment, add contact details, and pick a preferred date and time. The clinic reviews your request.','अपॉइंटमेंट बुक करें चुनें, संपर्क जानकारी और पसंद की तारीख व समय भरें। क्लिनिक अनुरोध देखेगा।')},
     {title:pair('Where can I see hours and fees?','समय और शुल्क कहाँ देखें?'),detail:pair('Open Clinic hours from the main menu. The booking form also shows the fee before you submit.','मुख्य मेनू से क्लिनिक का समय खोलें। भेजने से पहले फ़ॉर्म में भी शुल्क दिखता है।')},

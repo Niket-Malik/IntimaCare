@@ -11,6 +11,10 @@ Doctor password authentication uses native Web Crypto, per-password salts and a 
 - Audit logs store actions, timestamps and internal identifiers. They omit patient contact information. Review D1 account access, export access and retention regularly.
 - Photo URLs use HTTPS and load from the configured public source. Publish the verified image from a clinic-controlled host.
 
+## Owner privacy and recovery confirmation — 18 December 2026
+
+**Complete — manually verified by the owner:** clinic identity/privacy contact, data-retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; and live booking with Turnstile-protected submission. Codex recorded this latest confirmation without independently repeating those tests, inspecting recovery keys, certifying legal compliance or changing published notices. No policy values or secrets are reproduced. The ongoing reference checklist below does not reopen those completed owner checks.
+
 ## Indian privacy review checklist
 
 Review the applicable Digital Personal Data Protection Act and rules with a qualified adviser, including their current commencement dates. [MeitY rules and timelines](https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa)
@@ -21,3 +25,5 @@ Review the applicable Digital Personal Data Protection Act and rules with a qual
 - Decide whether and how the clinic may serve minors through the site under applicable requirements.
 - Set retention, incident response and breach notification procedures. Audit data exports and backups and run a restore drill.
 - Review staff access to Cloudflare and GitHub, browser cache behavior, data residency, cross-border processing and vendor terms.
+
+See the [operations handover and unpublished bilingual privacy draft](OPERATIONS_HANDOVER.md) for consolidated request-handling, retention, incident and recovery procedures. Owner privacy decisions and private recovery restoration are now manually verified complete; any future independent audit or public text change is a separate task.

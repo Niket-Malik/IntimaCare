@@ -1,17 +1,25 @@
 # Secure migration to Cloudflare D1
 
+## Owner verification update — 18 December 2026
+
+**Complete — manually verified by the owner:** live booking/Turnstile; both doctor profiles, photos, experience and specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and completed device checks including Android push; and current Cloudflare usage/billing. Codex has not independently repeated these checks for this documentation update. No application, live data, cloud setting, booking/indexing configuration or deployment change was made. See [current status](DEPLOYMENT_STATUS.md) for evidence boundaries and remaining Google indexing/OAuth items. Setup/migration instructions below are reference procedures, not tasks to repeat completed work.
+
+
 This is an operator plan. It does not transfer data or authorize a deployment.
-Keep booking and indexing disabled and the Pages gateway closed until launch
-checks are complete. Never put exports, credentials, photos or keys in GitHub.
+The initial migration was performed behind closed booking/indexing/gateway controls.
+The owner subsequently approved opening booking and public indexing. Do not apply
+the historical preflight steps to overwrite current production records. Never put
+exports, credentials, private recovery archives or private patient files in GitHub.
 
 ## Migration status
 
 The approved clinic records have been imported into the production D1 database.
 Aggregate counts and foreign-key integrity were verified. Sessions, push
 subscriptions, audit history and transient authentication records were excluded.
-The private backend has no public routes. The Pages gateway remains undeployed.
+The private backend has no public routes. The Pages gateway is deployed and live.
+See [current deployment status](DEPLOYMENT_STATUS.md) for release and verification evidence.
 
-The imported doctor hash is marked for a one-time upgrade. After successful
+The import used a doctor hash marker for a one-time upgrade. After successful
 password and TOTP or recovery-code verification, the backend rehashes it with
 the production pepper. The original TOTP enrollment remains in place. The
 production pepper is protected by Windows user DPAPI in the local application
@@ -19,9 +27,11 @@ data directory. Maintain a separate approved recovery copy of that secret.
 
 The existing TOTP and VAPID keys are configured as Worker secrets. A managed
 Turnstile widget for the Pages hostname and the Google OAuth client credentials
-are configured on the private Worker. The Google consent screen is in testing
-mode. No production login, real Turnstile challenge or real-device push has
-been verified yet.
+are configured on the private Worker. The owner confirmed production doctor
+password/TOTP login, first/returning Google login, booking/Turnstile and real-device
+push checks. The installed Android patient notification fix is also owner-verified.
+An older consent-screen check recorded testing mode; current publishing status
+has not been re-inspected and must not be inferred from successful owner login.
 
 ## Local preflight
 

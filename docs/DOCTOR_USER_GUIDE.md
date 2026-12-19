@@ -1,5 +1,7 @@
 # Doctor guide
 
+Website Content groups services into Men, Women and Couples. Edit each topic's English/Hindi title, short description and detail, then save. Both public service views read that same saved catalog. Women/Couples entries are suggested consultation topics for clinic review, not treatment or outcome promises. The catalog supports up to 12 entries. The Why Choose copy is editable separately.
+
 1. Open the dedicated `/en/doctor-login` or `/hi/doctor-login` URL on the clinic’s site. Enter the clinic account and password, followed by the current authenticator code. If the authenticator is unavailable, use one saved recovery code. Store the remaining codes securely.
 2. Open **Appointments** to search by name or mobile and filter by date or state. Accept, decline or cancel a request. A conflicting accepted visit prevents acceptance. Check **Calendar** for day, week and month views. Calendar times show the clinic's India time.
 3. Use **Add walk-in** after recording the patient's consent. Select a date and consultation time. Walk-ins count as accepted visits.

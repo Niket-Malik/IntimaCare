@@ -1,3 +1,4 @@
+import { serviceCategories } from '../../shared/service-categories'
 import { clinicSchema } from '../../shared/validation'
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { Activity, CalendarDays, ClipboardList, Clock3, FileText, LayoutDashboard, Settings } from 'lucide-react'
@@ -76,17 +77,26 @@ function SettingsEditor({data,kind}:{data:Bootstrap;kind:'website'|'schedule'}){
       {wordFields.map(([key,label])=><Translation key={key} label={t(label)} value={form[key]} multi={['intro','why','notice','seo'].includes(key)} change={v=>change(key,v)}/>)}
       <div className="details-grid">{([['phone','phone'],['whatsapp','waNumber'],['email','email']] as const).map(([key,label])=><Field key={key} label={t(label)}><input type={key==='email'?'email':'tel'} value={form[key]} onChange={e=>change(key,e.target.value)}/></Field>)}
       <Field label={t('fee')}><input type="number" min="0" max="100000" value={form.fee??''} onChange={e=>change('fee',e.target.value===''?null:Number(e.target.value))}/></Field></div>
-      {(['services','faq','legal'] as const).map(key=><fieldset className="stack" key={key}><legend>{t(key==='legal'?'privacy':key)}</legend>
+      <fieldset className="stack"><legend>{t('services')}</legend><p>{t('serviceReview')}</p>
+        {serviceCategories.map(category=><fieldset className="stack service-editor-category" key={category}><legend>{t(category)}</legend>
+          {form.services.map((entry,i)=>entry.category===category&&<div className="card stack" key={i}>
+            <Translation label={t('title')} value={entry.title} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,title:value}:item))}/>
+            <Translation label={t('summary')} value={entry.short} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,short:value}:item))}/>
+            <Translation label={t('description')} value={entry.detail} multi change={value=>change('services',form.services.map((item,index)=>index===i?{...item,detail:value}:item))}/>
+            <button type="button" className="button outline" onClick={()=>change('services',form.services.filter((_,index)=>index!==i))}>{t('remove')}</button>
+          </div>)}
+          <button type="button" className="button outline" disabled={form.services.length>=12} onClick={()=>change('services',[...form.services,{category,title:empty(),short:empty(),detail:empty()}])}>{t('add')}</button>
+        </fieldset>)}
+      </fieldset>
+      {(['faq','legal'] as const).map(key=><fieldset className="stack" key={key}><legend>{t(key==='legal'?'privacy':key)}</legend>
         {form[key].map((entry,i)=><div className="card stack" key={i}>
           <Translation label={t('title')} value={entry.title} change={value=>change(key,form[key].map((item,index)=>index===i?{...item,title:value}:item) as never)}/>
-          {'short' in entry&&<Translation label={t('summary')} value={entry.short} change={value=>change('services',form.services.map((item,index)=>index===i?{...item,short:value}:item))}/>}
           <Translation label={t('description')} value={entry.detail} multi change={value=>change(key,form[key].map((item,index)=>index===i?{...item,detail:value}:item) as never)}/>
           {key!=='legal'&&<button type="button" className="button outline" onClick={()=>change(key,form[key].filter((_,index)=>index!==i) as never)}>{t('remove')}</button>}
         </div>)}
-        {key!=='legal'&&<button type="button" className="button outline" disabled={form[key].length>=(key==='services'?12:25)} onClick={()=>{
+        {key!=='legal'&&<button type="button" className="button outline" disabled={form[key].length>=25} onClick={()=>{
           const entry={title:empty(),short:empty(),detail:empty()}
-          if(key==='services')change('services',[...form.services,entry])
-          else change('faq',[...form.faq,entry])
+          change('faq',[...form.faq,entry])
         }}>{t('add')}</button>}
       </fieldset>)}
       <Field label={t('consentVersion')}><input required maxLength={40} value={form.consentVersion} onChange={e=>change('consentVersion',e.target.value)}/></Field><small>{t('legalVersionHint')}</small>

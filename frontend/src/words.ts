@@ -8,6 +8,13 @@ doctorProfileTwo|Doctor profile 2|डॉक्टर परिचय 2
 doctorName|Doctor name|डॉक्टर का नाम
 doctorDetailsPending|The clinic will publish this doctor's verified profile here.|क्लिनिक यहाँ डॉक्टर की सत्यापित जानकारी प्रकाशित करेगा।
 services|Services|सेवाएँ
+men|Men|पुरुष
+women|Women|महिलाएँ
+couples|Couples|दंपति
+serviceCategories|Consultation categories|परामर्श की श्रेणियाँ
+serviceCategory|Category|श्रेणी
+serviceReview|Suggested consultation topics: review and edit the bilingual titles and descriptions before publishing. These are not promises of diagnosis, treatment or results.|सुझाए गए परामर्श विषय: प्रकाशित करने से पहले हिन्दी और अंग्रेज़ी नामों तथा विवरणों की समीक्षा करें। ये निदान, उपचार या परिणामों का वादा नहीं हैं।
+servicesEmpty|No consultation topics are published in this category yet.|इस श्रेणी में अभी परामर्श के विषय प्रकाशित नहीं हुए हैं।
 hours|Clinic Hours|क्लिनिक का समय
 contact|Contact|संपर्क
 faq|FAQs|आम सवाल

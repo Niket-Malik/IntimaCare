@@ -1,7 +1,10 @@
 import { expect,test } from '@playwright/test'
-import { initialServices } from '../../shared/clinic'
+import { initialServices, initialClinic } from '../../shared/clinic'
+import { serviceCategories } from '../../shared/service-categories'
+import { tr } from '../../frontend/src/words'
+import AxeBuilder from '@axe-core/playwright'
 
-for(const [width,height] of [[390,844],[1366,768]]){
+for(const [width,height] of [[320,700],[768,1024],[1366,768]]){
   test('the bilingual service catalog fits a '+width+'px viewport',async({page})=>{
     await page.setViewportSize({width,height})
     await page.addInitScript(()=>localStorage.setItem('intimacare-tour','skipped'))
@@ -33,6 +36,37 @@ for(const [width,height] of [[390,844],[1366,768]]){
         }else{
           expect(new Set(boxes.map(box=>box!.x)).size).toBe(1)
           expect(second.y).toBeGreaterThan(first.y)
+        }
+        const tabs=page.getByRole('tablist',{name:tr(lang,'serviceCategories')})
+        await expect(tabs.getByRole('tab',{name:tr(lang,'men'),exact:true})).toHaveAttribute('aria-selected','true')
+        for(const category of serviceCategories){
+          const tab=tabs.getByRole('tab',{name:tr(lang,category),exact:true})
+          await tab.click()
+          await expect(tab).toHaveAttribute('aria-selected','true')
+          await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby',await tab.getAttribute('id') as string)
+          await expect(cards).toHaveCount(4)
+          for(const [i,item] of initialClinic.services.filter(s=>s.category===category).entries()){
+            await expect(cards.nth(i).getByRole('heading')).toHaveText(item.title[lang])
+            await expect(cards.nth(i).getByRole('link')).toHaveAttribute('href','/'+lang+'/book')
+          }
+          expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        }
+        await tabs.getByRole('tab',{name:tr(lang,'couples'),exact:true}).press('Home')
+        await expect(tabs.getByRole('tab',{name:tr(lang,'men'),exact:true})).toBeFocused()
+        await page.keyboard.press('ArrowRight')
+        await expect(tabs.getByRole('tab',{name:tr(lang,'women'),exact:true})).toBeFocused()
+        await page.keyboard.press('End')
+        await expect(tabs.getByRole('tab',{name:tr(lang,'couples'),exact:true})).toBeFocused()
+        await tabs.evaluate(el=>window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY+160))
+        const header=(await page.locator('.site-header').boundingBox())!
+        const sticky=(await tabs.boundingBox())!
+        expect(Math.abs(sticky.y-header.height)).toBeLessThan(2)
+        if(route==='/services'){
+          for(const theme of ['dark','contrast']){
+            await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme)
+            expect((await new AxeBuilder({page}).include('.services-catalog').analyze()).violations).toEqual([])
+          }
+          await page.evaluate(()=>delete document.documentElement.dataset.theme)
         }
       }
       await page.locator('.service-card').last().getByRole('link').click()

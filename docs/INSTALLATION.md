@@ -15,3 +15,5 @@ For a database with no doctor, the above steps create the sole doctor account. C
 Run `npm run typecheck`, `npm test`, `npm run build`, `npx playwright install chromium`, and `npm run test:e2e`. Playwright uses a fresh in-memory D1 database and an isolated Google OAuth fixture.
 
 If Wrangler reports a port conflict, use `npm run dev -- --port 8788`. If a route returns temporary unavailability, confirm the migration and build succeeded and restart Wrangler. Use dummy data in development.
+
+The exact default Demo notice is hidden only in explicit loopback development, without altering D1 or production/custom notices. See [local display behavior](LOCAL_DEVELOPMENT.md). Men/Women/Couples defaults and legacy compatibility are described in [categorized services](SERVICE_CATEGORIES.md).

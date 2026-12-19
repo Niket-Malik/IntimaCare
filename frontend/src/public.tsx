@@ -1,3 +1,5 @@
+import { useId, useState } from 'react'
+import { serviceCategories, type ServiceCategory } from '../../shared/service-categories'
 import { Activity, ArrowRight, CalendarDays, ChevronDown, Clock3, HandHeart, Leaf, Mail, MessageCircle, Microscope, Phone, ShieldCheck, Sprout, Stethoscope, Timer, UserRound } from 'lucide-react'
 import { hhmm, type Bootstrap, type Clinic, type Lang } from '../../shared/clinic'
 import { tr, type Word } from './words'
@@ -20,17 +22,35 @@ const serviceIcons=[ShieldCheck,Timer,Activity,Microscope]
 function Services({data,full}:{data:Bootstrap;full?:boolean}){
   const {clinic,lang}=data
   const Heading=full?'h2':'h3'
-  return <div className="service-grid">{clinic.services.slice(0,full?12:4).map((service,i)=>{
+  const [category,setCategory]=useState<ServiceCategory>('men')
+  const id=useId()
+  const services=clinic.services.filter(service=>service.category===category)
+  return <div className="services-catalog">
+    <div className="service-tabs" role="tablist" aria-label={tr(lang,'serviceCategories')}>
+      {serviceCategories.map((key,index)=><button type="button" role="tab" key={key} id={id+'-tab-'+key}
+        aria-selected={category===key} aria-controls={id+'-panel'} tabIndex={category===key?0:-1}
+        onClick={()=>setCategory(key)} onKeyDown={event=>{
+          const direction=event.key==='ArrowRight'?1:event.key==='ArrowLeft'?-1:0
+          if(!direction&&event.key!=='Home'&&event.key!=='End')return
+          event.preventDefault()
+          const next=event.key==='Home'?0:event.key==='End'?serviceCategories.length-1:(index+direction+serviceCategories.length)%serviceCategories.length
+          setCategory(serviceCategories[next])
+          document.getElementById(id+'-tab-'+serviceCategories[next])?.focus()
+        }}>{tr(lang,key)}</button>)}
+    </div>
+    <div role="tabpanel" id={id+'-panel'} aria-labelledby={id+'-tab-'+category} tabIndex={0}>
+    {!services.length&&<p>{tr(lang,'servicesEmpty')}</p>}
+    <div className="service-grid">{services.map((service,i)=>{
     const Icon=serviceIcons[i%serviceIcons.length]
     const title=service.title[lang],short=service.short[lang],detail=service.detail[lang]
-    return <article className="card service-card" id={'service-'+i} key={i} aria-labelledby={'service-title-'+i}>
+    return <article className="card service-card" id={'service-'+(category==='men'?i:category+'-'+i)} key={i} aria-labelledby={'service-title-'+i}>
       <span className="icon-tile" aria-hidden="true"><Icon size={25}/></span>
       <Heading id={'service-title-'+i}>{title}</Heading>
       <p>{short}</p>
       {full&&detail&&detail!==short&&<p>{detail}</p>}
       <BookLink lang={lang} label={tr(lang,'book')+' · '+title}/>
     </article>
-  })}</div>
+  })}</div></div></div>
 }
 function Doctors({data,embedded=false}:{data:Bootstrap;embedded?:boolean}){
   const {clinic,lang}=data

@@ -116,6 +116,8 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
       assert.match(html,new RegExp('<link rel="canonical" href="'+origin+'/'+lang+'">'))
       assert.match(html,/<script type="application\/ld\+json">/)
       assert.match(html,/<h1/)
+      const bootstrapData=JSON.parse(html.match(/<script id="bootstrap" type="application\/json">([\s\S]*?)<\/script>/)[1])
+      assert.equal(bootstrapData.clinic.notice[lang],lang==='en'?'Demo clinic. Hours are sample data. Use test information only.':'यह डेमो क्लिनिक है। समय उदाहरण के लिए है। केवल परीक्षण की जानकारी दें।','Production must retain its configured notice')
       assert.equal(response.headers.has('X-Robots-Tag'),false)
       assert.ok(!/<meta name="robots" content="noindex/.test(html))
       assert.match(html,/<meta name="google-site-verification" content="gateway-verification-fixture">/)

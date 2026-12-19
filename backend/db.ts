@@ -1,5 +1,6 @@
 import { clinicSchema } from '../shared/validation'
 import { initialClinic } from '../shared/clinic'
+import { consultationWhy, suggestedServices } from '../shared/service-categories'
 export type Env = {
   DB: D1Database; ASSETS: Fetcher; LOCAL_DEV?: string; PUBLIC_ORIGIN?: string; INDEX_PUBLIC?: string; GATEWAY_ONLY?: string; BOOKING_ENABLED?: string;
   TURNSTILE_SECRET?: string; TURNSTILE_SITE_KEY?: string; BOOTSTRAP_KEY?: string;
@@ -23,7 +24,11 @@ export async function clinicSnapshot(d: D1Database) {
     registration:stored.registration??first.registration, approach:stored.approach??first.approach,
     achievements:stored.achievements??first.achievements,
   },second]:stored.doctorProfiles
-  return {settings:clinicSchema.parse({...initialClinic,primaryContact:undefined,...stored,doctorProfiles}),revision:row.updated_at}
+  // Upgrade the old JSON catalog in memory; persist through the existing validated editor.
+  // Existing titles/descriptions remain intact. Categorized catalogs are never reseeded.
+  const legacy=Array.isArray(stored.services)&&stored.services.every((service:{category?:string})=>service.category===undefined)
+  const services=legacy?[...stored.services.map((service:object)=>({...service,category:'men'})),...suggestedServices]:stored.services??initialClinic.services
+  return {settings:clinicSchema.parse({...initialClinic,primaryContact:undefined,...stored,doctorProfiles,services,...(legacy?{why:consultationWhy}:{})}),revision:row.updated_at}
 }
 export async function clinic(d: D1Database) {
   return (await clinicSnapshot(d)).settings

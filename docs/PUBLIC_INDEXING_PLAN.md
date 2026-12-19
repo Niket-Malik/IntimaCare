@@ -3,12 +3,18 @@
 Prepared on 18 December 2026 for `https://intimacare-clinic.pages.dev/`.
 The owner subsequently approved publication of the retrieved verification tag for the currently signed-in Google account, enabling public indexing, and pushing/deploying the reviewed changes. This document records that release procedure; it does not authorize any later deployment or account change.
 
+## Released status
+
+Commit `893d645823c1e81280ab814df70ec2963bd48aa0` was pushed and deployed. GitHub Verify passed. The live tag and public indexing eligibility were checked for all 14 public URLs, while private routes retained noindex/no-store and sitemap exclusion. Search Console ownership was subsequently verified and Overview access confirmed.
+
+The sitemap was submitted and resubmitted once with Google's confirmation. Latest processing status remains Couldn't fetch with 0 discovered pages. Local HTTP/XML checks and Google's live sitemap fetch succeeded. Both language homepages passed Live Test; the English manual indexing request hit Google's daily quota and Hindi submission was deferred. No successful manual indexing request or indexed homepage was established. See [current remaining work](DEPLOYMENT_STATUS.md).
+
 ## Verified pre-release state
 
-- The signed-in Google account cannot access the exact URL-prefix property. Google showed "Oops, you don't have access to this property" and offered ownership verification. This does not establish whether another account owns a property for this website.
-- The URL-prefix verification setup is open in Brave. Google's HTML meta-tag value was retrieved for the current signed-in account. Ownership verification has not succeeded, and the final Verify button has not been clicked.
-- The existing backend supports `GOOGLE_VERIFICATION`, placing its value in the head of public pages. No HTML verification tag is currently present on the live public pages.
-- All 14 public URLs returned HTTP 200, their matching canonical URLs, and noindex headers. They remain excluded from indexing while `INDEX_PUBLIC=no`.
+- Before release, the signed-in Google account could not access the exact URL-prefix property. Google offered ownership verification.
+- Google's HTML meta-tag value was retrieved for that account before publication; ownership was pending at that time.
+- The existing backend supported `GOOGLE_VERIFICATION`; no live tag was present before the approved release.
+- Before release, all 14 public URLs returned HTTP 200, matching canonicals and noindex headers with `INDEX_PUBLIC=no`. The released configuration is now `yes`.
 - The live sitemap returned HTTP 200 and exactly 14 public URLs across English and Hindi. It contains no login, setup, dashboard, patient account, guest-link or booking URLs. `robots.txt` references the correct sitemap.
 - Both language versions of doctor login, setup, dashboard, patient account, patient login, guest access and booking return noindex. Private pages retain their existing authentication and cache protections.
 
