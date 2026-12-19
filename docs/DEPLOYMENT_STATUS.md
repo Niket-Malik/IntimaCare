@@ -75,3 +75,9 @@ Recorded production before/after hashes matched for users, appointments, content
 
 
 The single most useful next step is monitoring Google’s existing review. There is no current backup-rotation or additional-retention implementation prerequisite. No overall completion percentage is asserted because Google approval/indexing and fresh external state are not established.
+
+## Full local release approved — 19 December 2026
+
+The owner subsequently authorized committing/pushing/deploying all current local changes. This supersedes the earlier instruction to leave lifecycle preparation local, for this release only. Included: bilingual homepage search descriptions, existing PNG favicon declarations, homepage-only hours data-nosnippet, explicit doctor completion timestamps, exception holds and read-only retention preview, additive migration 0007, inspection-only backup reporting and updated documentation. No scheduled cleanup/backup rotation is enabled and no existing records/backups are purged or dates backfilled. The example's 30-day report target is historical preparation, not a public fixed-expiry promise. Existing approved Privacy/Terms from origin/main are preserved.
+
+Production migration 0007 must precede the new API. Release validation, remote migration and live deployment results will be recorded after execution; this approval note is not proof they succeeded. Only the public /en and /hi homepage recrawl requests are authorized; do not resubmit the sitemap or request all 14 URLs. Stop further requests if Google quota blocks a request.

@@ -201,3 +201,9 @@ fail-closed settings require live verification after deployment approval.
 · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
 
 Latest approved Terms/Google update (19 December 2026): bilingual Terms were deployed from `2ffa66a` and checked live; existing Privacy Policy and D1 records are unchanged. Only the three approved Branding URLs were saved/reopened. Audience remains External / Testing; Publish app is enabled, and publication/review/scopes still require separate approval. See [current evidence](OAUTH_AUDIENCE_REVIEW.md).
+
+## Full local release approved — 19 December 2026
+
+The owner subsequently authorized committing/pushing/deploying all current local changes. This supersedes the earlier instruction to leave lifecycle preparation local, for this release only. Included: bilingual homepage search descriptions, existing PNG favicon declarations, homepage-only hours data-nosnippet, explicit doctor completion timestamps, exception holds and read-only retention preview, additive migration 0007, inspection-only backup reporting and updated documentation. No scheduled cleanup/backup rotation is enabled and no existing records/backups are purged or dates backfilled. The example's 30-day report target is historical preparation, not a public fixed-expiry promise. Existing approved Privacy/Terms from origin/main are preserved.
+
+Production migration 0007 must precede the new API. Release validation, remote migration and live deployment results will be recorded after execution; this approval note is not proof they succeeded. Only the public /en and /hi homepage recrawl requests are authorized; do not resubmit the sitemap or request all 14 URLs. Stop further requests if Google quota blocks a request.

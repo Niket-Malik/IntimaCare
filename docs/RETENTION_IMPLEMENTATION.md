@@ -1,6 +1,8 @@
-# Retention preparation — local, non-destructive, publication blocked
+# Lifecycle and retention preview — approved non-destructive release
 
-## Current scope and status — supersedes historical preparation notes
+## Historical scope decision — superseded for this full release
+
+The owner later approved pushing/deploying all local changes. See the full-release approval section below. The earlier local-only restriction no longer applies to this approved release; no automatic cleanup or backup deletion is enabled.
 
 Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
 
@@ -80,3 +82,9 @@ Core: `backend/api.ts`, `shared/clinic.ts`, `shared/retention.ts`, `migrations/0
 Typecheck, 32 unit tests, production frontend build, gateway integration and the final full 52-case Chromium run passed (2.6 minutes). Migration tests compare all original synthetic appointment rows before/after and check SQLite integrity/foreign keys. Browser checks cover explicit completion time, preservation of holds, failed-save rollback/pending controls, doctor authorization, rejected destructive POST and bilingual mobile/desktop reports. All runtime data is synthetic/isolated; production and existing private backup archives were not modified.
 
 The saved ignored `.wrangler/retention-preparation-backup-report.json` reports zero actual destinations inspected, zero removals, automatic expiry false and publication blocked. This is the unconfigured example registry result, not a verified inventory of real local/off-device copies. No active expiry schedule was created.
+
+## Full local release approved — 19 December 2026
+
+The owner subsequently authorized committing/pushing/deploying all current local changes. This supersedes the earlier instruction to leave lifecycle preparation local, for this release only. Included: bilingual homepage search descriptions, existing PNG favicon declarations, homepage-only hours data-nosnippet, explicit doctor completion timestamps, exception holds and read-only retention preview, additive migration 0007, inspection-only backup reporting and updated documentation. No scheduled cleanup/backup rotation is enabled and no existing records/backups are purged or dates backfilled. The example's 30-day report target is historical preparation, not a public fixed-expiry promise. Existing approved Privacy/Terms from origin/main are preserved.
+
+Production migration 0007 must precede the new API. Release validation, remote migration and live deployment results will be recorded after execution; this approval note is not proof they succeeded. Only the public /en and /hi homepage recrawl requests are authorized; do not resubmit the sitemap or request all 14 URLs. Stop further requests if Google quota blocks a request.

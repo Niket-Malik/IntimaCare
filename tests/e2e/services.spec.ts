@@ -16,7 +16,8 @@ for(const [width,height] of [[320,700],[768,1024],[1366,768]]){
         const data=await page.locator('script[type="application/ld+json"]').allTextContents()
         const list=data.map(text=>JSON.parse(text)).find(schema=>schema['@type']==='ItemList')
         expect(list.itemListElement.map((entry:{item:{name:string}})=>entry.item.name)).toEqual(initialServices.map(service=>service.title[lang]))
-        await expect(page.locator('meta[name=description]')).toHaveAttribute('content',new RegExp(initialServices[0].title[lang].split(' (')[0]))
+        if(route==='')await expect(page.locator('meta[name=description]')).toHaveAttribute('content',tr(lang,'homeSeo'))
+        else await expect(page.locator('meta[name=description]')).toHaveAttribute('content',new RegExp(initialServices[0].title[lang].split(' (')[0]))
         for(const [index,service] of initialServices.entries()){
           const card=cards.nth(index)
           await expect(card.getByRole('heading')).toHaveText(service.title[lang])
