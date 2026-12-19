@@ -116,6 +116,11 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
       assert.match(html,new RegExp('<link rel="canonical" href="'+origin+'/'+lang+'">'))
       assert.match(html,/<script type="application\/ld\+json">/)
       assert.match(html,/<h1/)
+      const homeDescription=lang==='en'?'Explore IntimaCare’s Ayurvedic consultation services for men, women and couples, and request an appointment online.':'पुरुषों, महिलाओं और दंपतियों के लिए इंटिमाकेयर की आयुर्वेदिक परामर्श सेवाएँ जानें और ऑनलाइन अपॉइंटमेंट का अनुरोध करें।'
+      assert.ok(html.includes('<meta name="description" content="'+homeDescription+'">'))
+      assert.ok(html.includes('<meta property="og:description" content="'+homeDescription+'">'))
+      assert.match(html,/<section class="band section" data-nosnippet=""><div class="wrap"><h2>/)
+      for(const size of [192,512])assert.ok(html.includes('<link rel="icon" href="/icon-'+size+'.png" type="image/png" sizes="'+size+'x'+size+'">'))
       const bootstrapData=JSON.parse(html.match(/<script id="bootstrap" type="application\/json">([\s\S]*?)<\/script>/)[1])
       assert.equal(bootstrapData.clinic.notice[lang],lang==='en'?'Demo clinic. Hours are sample data. Use test information only.':'यह डेमो क्लिनिक है। समय उदाहरण के लिए है। केवल परीक्षण की जानकारी दें।','Production must retain its configured notice')
       assert.equal(response.headers.has('X-Robots-Tag'),false)

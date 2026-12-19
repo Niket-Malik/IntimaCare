@@ -1,12 +1,24 @@
-# Configure Google Sign-In
+# Google Sign-In
 
-Google Sign-In is for patients. The doctor continues to use the separate Doctor sign in page and TOTP. Guest appointments use the existing booking form.
+Google Sign-In is for patients; the existing doctor password/TOTP login is separate.
 
-## Existing deployment audience review — 19 December 2026
+Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
 
-The inspected production-configured Web client remains External / **Testing**. Approved Homepage/Privacy/Terms URLs have been saved and persisted in Branding after live bilingual Terms verification. Publish app is now enabled but was not clicked. Verification Center says verification is not required because of Testing; this is not proof of published-brand approval. Exact production origin/callback and existing credentials were preserved. See [full evidence and identification limits](OAUTH_AUDIENCE_REVIEW.md).
+## Latest recorded Google status
 
-Only the three explicitly approved Branding URLs changed; no scope/client/callback/credential, login test or database write occurred. The Terms source was committed/pushed/deployed under separate owner approval. Publishing and verification submissions still require separate approval. Setup commands below are reference instructions, not steps to repeat on the existing deployment.
+- Audience: **External / In production**.
+- Branding Homepage, Privacy and Terms URLs are saved; existing approved IntimaCare icon is saved.
+- Only the existing basic identity scopes are declared: `openid`, email and profile (Console shows the equivalent userinfo.email/userinfo.profile names). Sensitive/restricted lists were empty. Runtime scopes and OAuth credentials were unchanged.
+- Branding verification was successfully submitted after the owner personally completed the required questionnaire. Google confirmed **Your branding is currently under review** and that Trust and Safety received the form.
+- Homepage ownership requirements are under review. The automated ownership finding was appealed with previously verified same-account project Owner and Search Console verified-owner evidence. No IAM or Search Console access was added.
+- **Publish branding is not enabled in the latest recorded observation.** Review acceptance is not branding approval/publication.
+- Google’s panel estimated a first email within 3–5 days and a review that could take up to 4–6 weeks. These estimates are not guarantees, deadlines or a newly checked current ETA. The panel said the last approved consent screen remains in use.
+
+Saved URLs: [Homepage](https://intimacare-clinic.pages.dev/en), [Privacy](https://intimacare-clinic.pages.dev/en/privacy), [Terms](https://intimacare-clinic.pages.dev/en/privacy#policy-1).
+
+Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
+
+See [OAuth evidence and commit mapping](OAUTH_AUDIENCE_REVIEW.md). Setup commands below are reference procedures, not steps to repeat on this existing deployment.
 
 ## Localhost
 
@@ -61,7 +73,3 @@ Patients who already signed in with a linked Google identity can keep using that
 ## What the server verifies
 
 The Worker uses OAuth authorization code flow with PKCE S256, expiring single-use state bound to an HttpOnly browser cookie, and an OIDC nonce. It exchanges the code at Google’s token endpoint and verifies the ID token against Google’s signing keys, issuer, audience, authorized party when present, expiry, issuance time, nonce, and verified-email claim. Returning patients are matched by the verified Google subject. Google access tokens and ID tokens are kept out of app sessions and persistent storage. [Google ID token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token)
-
-The initial local-only Terms approval was followed by explicit rollout and Branding-URL-save approval. Those actions are now complete; Publish and verification submission remain excluded. See [Terms implementation](TERMS_OF_USE.md).
-
-See [current OAuth action record](OAUTH_AUDIENCE_REVIEW.md) for persisted URLs, Testing state and exact remaining approval.

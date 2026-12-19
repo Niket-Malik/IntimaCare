@@ -7,6 +7,7 @@ import { audit, clinic, clinicSnapshot, db, doctorConfigured, sameClinicRevision
 import { captcha, currentUser, equals, hash, hashPassword, importedDoctorHash, limit, local, login, logout, passwordPepper, random, seal, totp, totpSecret, unseal, verifyPassword, type App, type Ctx, type User } from './security'
 import { dispatchPush, dispatchRequestPush, endpointSchema, pushConfigured, subscriptionSchema } from './push'
 import { finishGoogle, startGoogle } from './google'
+import { retentionReason, retentionReasons, type RetentionRow } from '../shared/retention'
 
 export const api = new Hono<App>()
 const failure = (c:Ctx,code:string,status:400|401|403|404|409|429|503=400) => c.json({error:code},status)
@@ -15,7 +16,8 @@ const credentials = z.object({identifier:z.string().trim().min(1).max(254),passw
 const setup = z.object({key:z.string().min(24).max(128),email,name,password,secret:z.string().regex(/^[A-Z2-7]{32}$/).optional(),code:z.string().regex(/^\d{6}$/).optional()})
 const changes = (r:D1Result) => Number(r.meta.changes)
 const exists = (cause:unknown, needle:string) => cause instanceof Error && cause.message.includes(needle)
-const select = 'id,name,mobile,email,date,start,end,state,fee,created_at,updated_at'
+const select = 'id,name,mobile,email,date,start,end,state,fee,created_at,updated_at,final_status_at,completed_at'
+const doctorSelect=select+',legal_hold,unresolved_issue'
 
 api.use('*', async (c,next)=>{
   c.header('Cache-Control','no-store')
@@ -158,13 +160,13 @@ api.post('/doctor/walk-in',c=>book(c,true))
 api.get('/history',async c=>{
   const user=c.get('user')
   if(user?.role!=='patient')return failure(c,'unauthorized',403)
-  const result=await db(c.env.DB,'SELECT '+select+' FROM appointments WHERE user_id=? ORDER BY created_at DESC LIMIT 100',user.id).all<Appointment>()
+  const result=await db(c.env.DB,'SELECT '+select+' FROM appointment_records WHERE user_id=? ORDER BY created_at DESC LIMIT 100',user.id).all<Appointment>()
   return c.json({items:result.results})
 })
 async function guestBooking(c:Ctx) {
   const v=z.object({proof:secret}).safeParse(await c.req.json())
   if(!v.success)return null
-  return db(c.env.DB,'SELECT '+select+' FROM appointments WHERE guest_hash=?',await hash(v.data.proof)).first<Appointment>()
+  return db(c.env.DB,'SELECT '+select+' FROM appointment_records WHERE guest_hash=?',await hash(v.data.proof)).first<Appointment>()
 }
 api.post('/guest',async c=>{
   if(!await limit(c,'guest',35))return failure(c,'rate',429)
@@ -177,7 +179,7 @@ async function cancel(c:Ctx,item:Appointment|null,userId?:string){
   if(!canCancel(item,settings.cancelHours))return failure(c,'cancelWindow',409)
   const now=Date.now()
   const result=await c.env.DB.batch([
-    db(c.env.DB,"UPDATE appointments SET state='cancelled',updated_at=? WHERE id=? AND state=? AND updated_at=?",now,item.id,item.state,item.updated_at),
+    db(c.env.DB,"UPDATE appointments SET state='cancelled',updated_at=? WHERE id=? AND state=? AND updated_at=? AND NOT EXISTS(SELECT 1 FROM appointment_lifecycle WHERE appointment_id=appointments.id AND final_state='completed')",now,item.id,item.state,item.updated_at),
     db(c.env.DB,`INSERT INTO audit(actor,action,subject,created_at) SELECT ?, 'patient_cancelled', ?, ? WHERE changes()=1`,userId??'guest',item.id,now)
   ])
   if(!changes(result[0]))return failure(c,'conflict',409)
@@ -190,7 +192,7 @@ api.post('/guest/cancel',async c=>{
 api.post('/history/:id/cancel',async c=>{
   const user=c.get('user')
   if(user?.role!=='patient')return failure(c,'unauthorized',403)
-  const item=await db(c.env.DB,'SELECT '+select+' FROM appointments WHERE id=? AND user_id=?',c.req.param('id'),user.id).first<Appointment>()
+  const item=await db(c.env.DB,'SELECT '+select+' FROM appointment_records WHERE id=? AND user_id=?',c.req.param('id'),user.id).first<Appointment>()
   return cancel(c,item,user.id)
 })
 api.put('/doctor/content',async c=>{
@@ -211,7 +213,7 @@ api.put('/doctor/content',async c=>{
   return c.json({ok:true})
 })
 api.get('/doctor/content',async c=>c.json(await clinic(c.env.DB)))
-const filters=z.object({from:z.iso.date().optional(),to:z.iso.date().optional(),state:z.enum(['pending','accepted','declined','cancelled']).optional(),q:z.string().max(100).optional(),sort:z.enum(['soon']).optional(),offset:z.coerce.number().int().min(0).max(100000).optional()})
+const filters=z.object({from:z.iso.date().optional(),to:z.iso.date().optional(),state:z.enum(['pending','accepted','declined','cancelled','completed']).optional(),q:z.string().max(100).optional(),sort:z.enum(['soon']).optional(),offset:z.coerce.number().int().min(0).max(100000).optional()})
 export function csv(value:unknown){
   const text=String(value??'')
   const safe=/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(text)?"'"+text:text
@@ -229,7 +231,7 @@ async function listing(c:Ctx,exporting=false){
   const where=conditions.length?' WHERE '+conditions.join(' AND '):''
   const pageSize=exporting?5001:101
   const order=sort==='soon'?'date,start,id':'date DESC,start DESC,id'
-  const list=await db(c.env.DB,'SELECT '+select+' FROM appointments'+where+' ORDER BY '+order+' LIMIT ? OFFSET ?',...values,pageSize,exporting?0:offset??0).all<Appointment>()
+  const list=await db(c.env.DB,'SELECT '+doctorSelect+' FROM appointment_records'+where+' ORDER BY '+order+' LIMIT ? OFFSET ?',...values,pageSize,exporting?0:offset??0).all<Appointment>()
   if(!exporting)return c.json({items:list.results.slice(0,100),more:list.results.length>100,today:clinicNow().date})
   if(list.results.length>=pageSize)return failure(c,'exportRange',400)
   await audit(c.env.DB,c.get('user')!.id,'csv_export').run()
@@ -240,17 +242,29 @@ api.get('/doctor/appointments',c=>listing(c))
 api.get('/doctor/appointments/:id',async c=>{
   const id=c.req.param('id')
   if(!/^[a-f0-9]{64}$/.test(id))return failure(c,'missing',404)
-  const item=await db(c.env.DB,'SELECT '+select+' FROM appointments WHERE id=?',id).first<Appointment>()
+  const item=await db(c.env.DB,'SELECT '+doctorSelect+' FROM appointment_records WHERE id=?',id).first<Appointment>()
   return item?c.json({item}):failure(c,'missing',404)
 })
 api.get('/doctor/export',c=>listing(c,true))
 api.get('/doctor/audit',async c=>c.json({items:(await db(c.env.DB,'SELECT action,created_at FROM audit ORDER BY id DESC LIMIT 100').all()).results}))
 api.post('/doctor/appointments/:id',async c=>{
-  const v=z.object({state:z.enum(['accepted','declined','cancelled'])}).safeParse(await c.req.json())
+  const v=z.object({state:z.enum(['accepted','declined','cancelled','completed'])}).safeParse(await c.req.json())
   if(!v.success)return failure(c,'invalid')
   const id=c.req.param('id'), state=v.data.state
-  const item=await db(c.env.DB,'SELECT '+select+',user_id FROM appointments WHERE id=?',id).first<Appointment & {user_id:string|null}>()
+  const item=await db(c.env.DB,'SELECT '+select+',user_id FROM appointment_records WHERE id=?',id).first<Appointment & {user_id:string|null}>()
   if(!item)return failure(c,'missing',404)
+  if(state==='completed'){
+    if(item.state!=='accepted')return failure(c,'conflict',409)
+    const now=Date.now()
+    const result=await c.env.DB.batch([
+      db(c.env.DB,`INSERT INTO appointment_lifecycle(appointment_id,final_state,final_status_at,completed_at)
+        SELECT id,'completed',?,? FROM appointments WHERE id=? AND state='accepted'
+        AND NOT EXISTS(SELECT 1 FROM appointment_lifecycle WHERE appointment_id=? AND final_state='completed')
+        ON CONFLICT(appointment_id) DO UPDATE SET final_state='completed',final_status_at=excluded.final_status_at,completed_at=excluded.completed_at`,now,now,id,id),
+      db(c.env.DB,"INSERT INTO audit(actor,action,subject,created_at) SELECT ?,'appointment_completed',?,? WHERE changes()=1",c.get('user')!.id,id,now)
+    ])
+    return changes(result[0])?c.json({ok:true}):failure(c,'conflict',409)
+  }
   if(item.state!=='pending' && !(item.state==='accepted'&&state==='cancelled'))return failure(c,'conflict',409)
   const {settings,revision}=await clinicSnapshot(c.env.DB)
   if(state==='accepted'){
@@ -261,7 +275,7 @@ api.post('/doctor/appointments/:id',async c=>{
   const now=Date.now()
   try {
     const result=await c.env.DB.batch([
-      db(c.env.DB,'UPDATE appointments SET state=?,updated_at=? WHERE id=? AND state=? AND '+sameClinicRevision,state,now,id,item.state,revision),
+      db(c.env.DB,"UPDATE appointments SET state=?,updated_at=? WHERE id=? AND state=? AND NOT EXISTS(SELECT 1 FROM appointment_lifecycle WHERE appointment_id=appointments.id AND final_state='completed') AND "+sameClinicRevision,state,now,id,item.state,revision),
       db(c.env.DB,'INSERT INTO audit(actor,action,subject,created_at) SELECT ?,?,?,? WHERE changes()=1',c.get('user')!.id,'appointment_'+state,id,now)
     ])
     if(!changes(result[0]))return failure(c,'conflict',409)
@@ -272,20 +286,36 @@ api.post('/doctor/appointments/:id',async c=>{
   c.executionCtx.waitUntil(dispatchPush(c.env,id).catch(()=>undefined))
   return c.json({ok:true})
 })
-api.post('/doctor/retention',async c=>{
-  const v=z.object({before:z.iso.date(),confirmed:z.literal(true)}).safeParse(await c.req.json())
-  if(!v.success||v.data.before>=clinicNow().date)return failure(c,'invalid')
-  const now=Date.now()
+api.post('/doctor/appointments/:id/holds',async c=>{
+  const v=z.strictObject({legal_hold:z.boolean().optional(),unresolved_issue:z.boolean().optional()}).refine(value=>value.legal_hold!==undefined||value.unresolved_issue!==undefined).safeParse(await c.req.json())
+  if(!v.success)return failure(c,'invalid')
+  const id=c.req.param('id'),now=Date.now()
   const results=await c.env.DB.batch([
-    db(c.env.DB,'DELETE FROM appointments WHERE date<?',v.data.before),
-    db(c.env.DB,'DELETE FROM sessions WHERE expires<=?',now),
-    db(c.env.DB,'DELETE FROM recovery WHERE expires<=?',now),
-    db(c.env.DB,'DELETE FROM limits WHERE expires<=?',now),
-    db(c.env.DB,'DELETE FROM audit WHERE created_at<?',Date.parse(v.data.before)),
-    audit(c.env.DB,c.get('user')!.id,'retention_run')
+    db(c.env.DB,`INSERT INTO appointment_lifecycle(appointment_id,legal_hold,unresolved_issue)
+      SELECT id,?,? FROM appointments WHERE id=? ON CONFLICT(appointment_id) DO UPDATE
+      SET legal_hold=COALESCE(?,legal_hold),unresolved_issue=COALESCE(?,unresolved_issue)`,Number(v.data.legal_hold??false),Number(v.data.unresolved_issue??false),id,v.data.legal_hold===undefined?null:Number(v.data.legal_hold),v.data.unresolved_issue===undefined?null:Number(v.data.unresolved_issue)),
+    db(c.env.DB,"INSERT INTO audit(actor,action,subject,created_at) SELECT ?,'retention_hold_changed',?,? WHERE changes()=1",c.get('user')!.id,id,now)
   ])
-  return c.json({removed:changes(results[0])})
+  return changes(results[0])?c.json({ok:true}):failure(c,'missing',404)
 })
+api.get('/doctor/retention',async c=>{
+  const now=Date.now(),counts=Object.fromEntries(retentionReasons.map(reason=>[reason,0])) as Record<string,number>
+  const total=await db(c.env.DB,'SELECT COUNT(*) AS total FROM appointments').first<number>('total')??0
+  let scanned=0
+  // Bounded, read-only report. Do not return names, contacts or record identifiers.
+  while(scanned<Math.min(total,10000)){
+    const {results}=await db(c.env.DB,`SELECT a.state,a.final_status_at,a.legal_hold,a.unresolved_issue,
+      EXISTS(SELECT 1 FROM appointment_records b WHERE b.id<>a.id AND b.state IN ('pending','accepted')
+        AND ((a.user_id IS NOT NULL AND b.user_id=a.user_id) OR b.mobile=a.mobile)) AS related_active
+      FROM appointment_records a ORDER BY a.id LIMIT ? OFFSET ?`,Math.min(250,10000-scanned),scanned).all<RetentionRow>()
+    if(!results.length)break
+    for(const row of results)counts[retentionReason(row,now)]++
+    scanned+=results.length
+  }
+  return c.json({dryRun:true,checkedAt:now,total,scanned,partial:scanned<total,counts,removed:0})
+})
+// Reject the former destructive date-cutoff operation. This release never purges.
+api.post('/doctor/retention',c=>failure(c,'invalid'))
 api.put('/push',async c=>{
   const user=c.get('user')
   if(!user)return failure(c,'unauthorized',403)

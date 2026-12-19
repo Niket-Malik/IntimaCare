@@ -1,5 +1,17 @@
 # Backup and restore
 
+## Current scope and status — supersedes historical preparation notes
+
+Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
+
+OAuth is External / In production; the bilingual Google Privacy release is recorded live and final Branding submission is under review. Homepage ownership review/Publish branding remain with Google; no new Google check occurred here. [Current evidence and pending work](DEPLOYMENT_STATUS.md). Earlier preparation/status statements below are historical and must not override this section.
+
+
+## Historical local retention preparation — scope superseded
+
+Explicit completion timestamps, final-status retention metadata, doctor hold controls and read-only appointment/backup reports are being prepared locally under the owner’s latest instruction. No production records/backups are purged, and no production migration, push/deployment or Google verification is performed. Thirty-day backup expiry is not configured/verified for the actual destinations; publication remains blocked. See [implementation and operator runbook](RETENTION_IMPLEMENTATION.md).
+
+
 Latest drill, 18 December 2026: the encrypted production snapshot was verified by restoring all exported rows/schema into an isolated local SQLite database using the D1 export schema. Integrity, foreign keys, TOTP recovery and insert/approval overlap protection passed. Temporary plaintext was removed and production records/configuration remained unchanged. The owner confirmed a separate-device encrypted copy. The archive contains local recovery configuration and a portable password pepper, but does not export Cloudflare-only secrets. Latest owner update, 18 December 2026: backup/recovery, including off-device backup and recovery-key restoration, is complete based on the owner's manual verification. Codex did not independently repeat that restoration or inspect private keys. Backup frequency and recovery targets are not specified or measured by this confirmation. See [deployment status](DEPLOYMENT_STATUS.md); private archive locations and records are not included in Git.
 
 Use the clinic’s approved, access-controlled encrypted local folder. Full SQL and restored SQL contain private information. Store the encrypted backup off the primary host, with the wrapping secrets and backup key in separate secure vaults. Use a high-entropy random backup key of at least 32 characters managed by the clinic. Keep exports out of public repositories and synced public folders.

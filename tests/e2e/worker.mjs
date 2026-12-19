@@ -124,6 +124,7 @@ try{
   const customFaq={title:{en:'Custom FAQ',hi:'कस्टम सवाल'},detail:{en:'Keep this clinic text.',hi:'क्लिनिक का यह पाठ रखें।'}}
   await database.prepare("UPDATE content SET data=json_set(data,'$.faq',json(?)) WHERE id=1").bind(JSON.stringify([legacyHelp,customFaq])).run()
   await apply('0006_update_help_faq.sql')
+  await apply('0007_appointment_retention.sql')
   const updatedHelp=JSON.parse((await database.prepare('SELECT data FROM content WHERE id=1').first()).data)
   if(updatedHelp.faq[0].detail.en!=='Use the English and हिन्दी links at the top. Use Help for the guided tour and display options.'||
     updatedHelp.faq[0].detail.hi!=='ऊपर English और हिन्दी लिंक इस्तेमाल करें। वेबसाइट गाइड और स्क्रीन सेटिंग के लिए मदद खोलें।'||

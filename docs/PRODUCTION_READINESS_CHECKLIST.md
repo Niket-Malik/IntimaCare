@@ -1,37 +1,33 @@
-# Launch checklist
+# Readiness checklist — latest recorded status
 
-Latest known evidence and limitations: [deployment status](DEPLOYMENT_STATUS.md).
-Completed owner device/auth checks must not be requested again just to refresh this checklist.
+Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
 
-The previous deployed application release (`b0e01ea`) includes the category-wise Add-button correction, bilingual required-field validation and signed-in confirmation/history/notification links. Guest confirmation and production booking/indexing flags are preserved. Local verification recorded 24 unit tests and 48 browser tests; deployment and matching live assets were subsequently verified. Production records and existing flags were unchanged.
+## Completed
 
-Earlier application release: categorized services and local-only Demo notice suppression were pushed and deployed from `9313367`, then verified live in both languages at mobile, tablet and desktop widths. Local release checks passed (21 unit / 35 browser tests, typecheck, build, gateway). Release metadata and preserved-record checks are recorded in deployment status. See [services](SERVICE_CATEGORIES.md) and [local development](LOCAL_DEVELOPMENT.md).
+- [x] OAuth audience External / In production; approved URLs/logo and only existing basic identity scopes saved.
+- [x] Bilingual Google Sign-In Privacy disclosure and Terms deployed/live-verified in the recorded releases.
+- [x] Owner completed mandatory declarations; final Branding verification form submitted and receipt confirmed.
+- [x] Retain completed owner checks for doctor/TOTP, first/returning Google login, booking/Turnstile, clinic content, push, privacy decisions, recovery, Android/PWA/offline and billing. These are user-verified, not new agent retests.
+- [x] Record prior typecheck, 28-unit/56-browser, build/gateway and GitHub CI run 17 results for cc9acfd; no rerun in this update.
+- [x] Preserve recorded private-page protections and production records; no local 0007 migration deployed in the Privacy release.
 
-- [x] Deploy the existing Pages gateway/private Worker with the production D1 binding and approved clinic import.
-- [x] Publish the responsive header and patient notification/toast fixes; GitHub release checks passed.
-- [x] Retain owner confirmation of production doctor password/TOTP and first/returning Google patient login.
-- [x] Retain owner confirmation of Android/Windows push delivery and link navigation, including the installed Android patient app fix.
-- [x] Live appointment booking and Turnstile-protected submission — manually verified by the owner, explicitly reconfirmed 18 December 2026; not independently retested by Codex.
-- [x] Publish the verification tag and enable public indexing while preserving private-route noindex/no-store and sitemap exclusion.
-- [x] Confirm Search Console access and submit the public sitemap.
-- [x] Create a fresh encrypted production archive, verify all exported rows/schema and integrity through an isolated local SQLite restore, and remove temporary plaintext.
-- [x] Record the owner's confirmation of a separate-device encrypted backup copy.
-- [x] Both doctor profiles, photos, experience and specialization details — manually verified complete by the owner on 18 December 2026; no independent certification of professional claims or image rights.
-- [x] Privacy clinic identity/contact, data-retention duration and under-18 policy — manually verified complete by the owner on 18 December 2026. No independent legal sign-off or consent-version change is claimed.
-- [x] Inspect Google Audience on 19 December 2026: matched production-configured client shows External / Testing; evidence and live-binding identification limitation recorded in [OAuth audience review](OAUTH_AUDIENCE_REVIEW.md).
-- [x] Deploy approved bilingual Terms and verify both languages/mobile/desktop; preserve Privacy Policy and production records.
-- [x] Save/reopen the three approved Branding URLs; observe External / Testing and enabled Publish app.
-- [ ] Obtain separate approval for Publish app and any Google review submission/scope action; satisfy requirements actually presented. No Publish or verification was submitted.
-- [x] Backup/recovery, including off-device backup and recovery-key restoration — manually verified complete by the owner on 18 December 2026. Future quota behavior and production capacity remain ongoing monitoring concerns.
-- [ ] Review access, rate limits, suppression of sensitive logs and data retention with a security reviewer.
-- [x] Record the owner's manual confirmation of off-device and recovery-key restoration. Codex did not repeat this private restoration. Backup frequency and recovery targets are operational parameters, not measured guarantees in this report.
-- [x] Android/PWA installation, offline behavior and the device checks completed by the owner, including Android push delivery — manually verified complete on 18 December 2026. No unreported iOS/browser/accessibility scenario is inferred.
-- [ ] Resolve or observe successful sitemap processing. Latest status is Couldn't fetch despite successful local and Google live-fetch tests; no exact cause is confirmed.
-- [ ] Retry homepage indexing after Google's daily quota resets and review the indexing report when available. Neither homepage was confirmed indexed.
-- [ ] Review Google Business Profile eligibility/ownership if the clinic wants one; no verification has been confirmed.
-- [x] Current Cloudflare usage and billing — manually verified complete by the owner on 18 December 2026. Earlier read-only plan/usage observations remain historical; CPU optimization is separately deferred and future cost/reliability is not guaranteed.
-- [ ] Decide whether free-tier reliability is adequate before admitting real patient data.
+## Genuine pending work
 
-Local operational handover and bilingual privacy draft: [operations handover](OPERATIONS_HANDOVER.md). Owner privacy details, clinic content, recovery restoration, Android/PWA/device checks and billing are now complete based on the latest manual confirmation. Those owner manual checks were not independently repeated. The separately approved Terms rollout is recorded below.
+- [ ] Receive Google’s Branding/homepage-ownership review decision; current recorded status under review.
+- [ ] Publish branding when Google enables it; not currently enabled in the last recorded check.
+- [ ] Review any new Google request with the owner before unsupported statements/documents/access grants. This is conditional, not evidence that Google has requested them.
+- [ ] Review/authorize committing this documentation-only update separately; no commit/push performed here.
 
-Terms release is complete from `2ffa66a`; live bilingual content/links and unchanged Privacy Policy/records are verified. The three Branding URLs are saved; publication remains separately approval-gated. See [release evidence](TERMS_OF_USE.md).
+## Deferred / out of scope
+
+Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
+
+Fresh Search Console follow-up (19 December 2026): valid robots/sitemap HTTP 200/XML, all 14 self-canonicals and private noindex checks passed. Google sitemap live fetch Successful; one resubmission accepted, but processing still Couldn't fetch / 0 discovered. Individual URL Inspection confirmed **1 indexed (/en), 13 not indexed (URL is unknown to Google)**. Aggregate Page indexing report remains processing. One /hi request hit daily quota; further requests stopped. No concrete code/config defect established and no deployment performed. See [dated evidence](SEARCH_CONSOLE_STATUS.md). CPU optimization, optional hardening, custom-domain purchase/cutover and Business Profile are separate optional work. Preserve uncommitted local retention preparation; it is not a launch/Branding blocker.
+
+## Unverified now
+
+Fresh Cloudflare billing/usage, full current D1 integrity, current GitHub visibility, new Google review outcome, property-wide aggregate Google indexing counts and additional unreported physical-device cases remain unavailable. Earlier owner-confirmed checks remain complete within their scope. Google’s displayed review estimates are not guarantees. See [evidence, commits and pending table](DEPLOYMENT_STATUS.md).
+
+## Evidence boundary for Search Console follow-up
+
+The introduction describes the preceding documentation-only reconciliation. The dated Search Console follow-up linked above includes fresh public HTTP/XML and Google Console UI checks, one authorized sitemap resubmission and one quota-blocked public indexing request. It made no code, production configuration, data, deployment, commit/push or unit/build change.

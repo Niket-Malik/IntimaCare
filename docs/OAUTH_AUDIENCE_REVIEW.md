@@ -1,74 +1,44 @@
-# Google OAuth audience review — 19 December 2026
+# Google OAuth status and Branding review
 
-## Current result
+Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
 
-**External / Testing; three approved Branding URLs saved and persisted; Publish app enabled but not clicked.** Approved bilingual Terms are deployed and verified in both languages. Verification Center currently says no verification is required because of Testing; post-publication requirements remain unverified. Detailed completed actions are recorded at the end of this report.
+## Latest recorded Google status
 
-## Initial read-only result (historical)
+- Audience: **External / In production**.
+- Branding Homepage, Privacy and Terms URLs are saved; existing approved IntimaCare icon is saved.
+- Only the existing basic identity scopes are declared: `openid`, email and profile (Console shows the equivalent userinfo.email/userinfo.profile names). Sensitive/restricted lists were empty. Runtime scopes and OAuth credentials were unchanged.
+- Branding verification was successfully submitted after the owner personally completed the required questionnaire. Google confirmed **Your branding is currently under review** and that Trust and Safety received the form.
+- Homepage ownership requirements are under review. The automated ownership finding was appealed with previously verified same-account project Owner and Search Console verified-owner evidence. No IAM or Search Console access was added.
+- **Publish branding is not enabled in the latest recorded observation.** Review acceptance is not branding approval/publication.
+- Google’s panel estimated a first email within 3–5 days and a review that could take up to 4–6 weeks. These estimates are not guarantees, deadlines or a newly checked current ETA. The panel said the last approved consent screen remains in use.
 
-**Observed Audience: External / Testing. Publication: blocked pending Branding completion and owner approval.** No Google setting was changed, no verification was submitted and no patient login was tested. No deployment or production data change was made. Existing owner-confirmed first-time/returning Google login remains complete; it is not proof of published status.
+Saved URLs: [Homepage](https://intimacare-clinic.pages.dev/en), [Privacy](https://intimacare-clinic.pages.dev/en/privacy), [Terms](https://intimacare-clinic.pages.dev/en/privacy#policy-1).
 
-## Project identification and evidence boundary
+## Scope decision
 
-Repository OAuth setup instructions, production callback derivation and scope configuration were read first. The existing signed-in Google Console session exposed the project display name **My First Project** and a Web application client labelled **IntimaCare Production**. Its full identifier matched the ignored local configuration reference in memory; neither the identifier nor credentials are reproduced here. Its only observed JavaScript origin and callback match the current public website:
+Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
 
-- Origin: `https://intimacare-clinic.pages.dev`
-- Callback: `https://intimacare-clinic.pages.dev/api/auth/google/callback`
+## Confirmed commit mapping
 
-The combined client label, private identifier match and exact production URLs identify the production-configured client examined in this review. The deployed Worker secret value was not exported or re-read, so exact equality to the current live secret binding was not independently proved. No login-start request was used for discovery: that endpoint writes an OAuth attempt to D1. No client secret was revealed, copied, downloaded or changed. Do not publish project IDs, project numbers, client IDs, private contact addresses or credentials in this report.
+| Commit | Confirmed change | Recorded rollout/evidence |
+| --- | --- | --- |
+| `2ffa66a` | Approved bilingual Terms source, rendering/read-only compatibility, tests and initial OAuth-review docs. | Recorded Terms production rollout: Worker `8ed341a1-dd05-43f9-b2ea-07a70bc8c69b`, Pages `1469654d-7a86-4294-be39-650872a800ec`. |
+| `cc9acfd` | Approved bilingual Google Sign-In Privacy disclosure, append-only reader, Contact links, tests and release docs. | Recorded live application release: Worker `a0bbbd25-4dc3-49b1-9c81-b3dfc5cfd5f1`, Pages `ac7ba569-9622-4f90-a87b-4e7763b9335f`. |
+| `8f99021` | Documentation only: live Privacy verification, saved logo/scopes and automated ownership finding; manual submission was then paused at the questionnaire. | Historical intermediate state; superseded by the completed submission below. No application-code change. |
+| `644dd3f` | Documentation only: owner completed acknowledgements, final manual-review form submitted, Google confirmed receipt/under review. | Latest recorded submitted-review state; not approved/published branding. No application deployment for this docs commit. |
 
-## Initial read-only Console observations (historical)
+Mapping was checked against each local Git commit’s subject and changed-file list, plus existing release reports. The source commit is not a deployment proof by itself.
 
-| Area | Observed state |
-| --- | --- |
-| Audience | External; **Testing**. Publish app button disabled. Console instructs the operator to complete Branding configuration. |
-| Client | Web application named IntimaCare Production; observed origin/callback match the public site; no localhost URLs appeared in the inspected client. No client edit was saved. |
-| Branding name | IntimaCare. |
-| Support/developer contacts | Configured; private addresses omitted. Their suitability is an owner decision, not independently certified. |
-| Application homepage | Blank. |
-| Application privacy-policy link | Blank. |
-| Application terms-of-service link | Blank. |
-| Authorized domain | Current public Pages hostname is listed. This is not proof that Google brand/domain verification is complete. |
-| Data Access | Non-sensitive, sensitive and restricted scope lists all displayed no rows. |
-| Actual application scope request | Source requests exactly `openid email profile`; no sensitive/restricted API scope is requested by this login flow. |
-| Verification Center | Says verification is not required **because the app is in Testing**. This does not establish what Google will require after Branding completion/publication. No submission made. |
+## Recorded verification boundaries
 
-Public GET checks returned HTTP 200 for English/Hindi home and privacy pages. The privacy page includes existing privacy and terms sections (`policy-0`, `policy-1`). Reachability is not a legal-completeness or Google-approval judgment. Existing owner privacy decisions remain user-verified.
+The bilingual Privacy release was previously deployed and live-verified at 360/1366 px in English/Hindi: HTTP 200, full approved disclosure, existing policy text and Terms preserved, correct Contact links, no horizontal overflow. The consent version and other legal sections were unchanged. Public home pages remained indexable; doctor-login routes retained noindex.
 
-## Initial proposed corrections (historical; URL save completed below)
+Recorded release checks for `cc9acfd`: typecheck, **28 unit tests, 56 Chromium browser cases**, production build and gateway integration passed. GitHub Verify run **17** for that source commit was previously observed successful. An earlier four-case Terms selector failure was corrected before the final full passing run. Recorded Terms checks for `2ffa66a`: 26 unit/52 browser tests plus typecheck/build/gateway; GitHub run 15 succeeded. None of these commands was rerun for this documentation update.
 
-Ask the owner to approve these precise external changes before editing Google configuration:
+Recorded production before/after hashes matched for users, appointments, content, migrations, recovery and push subscriptions. Bindings/ten secret names were retained, automatic Pages deployment remained disabled, booking/indexing remained enabled and local mode remained unset. These are recorded release observations, not fresh account inspection or proof of all database operations today. No new patient login, booking, push or device test was performed.
 
-1. Application homepage: `https://intimacare-clinic.pages.dev/en`.
-2. Privacy-policy link: `https://intimacare-clinic.pages.dev/en/privacy`.
-3. Terms link: `https://intimacare-clinic.pages.dev/en/privacy#policy-1` (the existing terms section). Check whether Google accepts the anchored URL; do not invent or deploy a replacement page without approval.
-4. Review declaring only the already-requested basic identity scopes (`openid`, email and profile) in Data Access. The empty Console list is an observed configuration gap to review, not proof that it caused a login failure. Do not add sensitive/restricted scopes.
+## Remaining Google work
 
-Preserve the existing client, origin, callback, secret values and site. Do not create replacement credentials or broaden access to unrelated Google APIs. After the approved Branding save, re-read Audience and Verification Center; explain any new requirement before publishing or submitting verification. Domain ownership and brand checks must follow Google's process. Never bypass a review, consent or security warning. Publishing and brand verification are separate states.
+Wait for the review/contact email, then publish branding only if enabled. No new legal identity statement/document or access grant may be invented/submitted. The prior unchecked-questionnaire pause is superseded: the owner completed it and final submission succeeded. Homepage ownership review is a Google review item, not an instruction to add owners or change credentials.
 
-## Google guidance checked on the review date
-
-- Google's [OAuth app state overview](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview) documents an exception for basic identity-only scopes: successful access can occur while an External app is in Testing. Therefore neither successful owner login nor the generic Console test-user text proves publication or the full audience restrictions for this specific flow.
-- Google's [brand verification guidance](https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification) distinguishes publishing from brand verification and describes homepage, privacy and domain ownership checks. Review the live requirements after configuration is complete; no approval or review duration is guaranteed here.
-
-## Initial remaining steps (superseded below)
-
-Owner approval of the exact Branding URLs and scope-declaration review is required. Then complete only those approved settings, inspect the resulting Google requirements and obtain any required action-time publishing/submission approval. If Google requests ownership verification or manual review, the owner/Google must complete it. No patient sign-in retest or app deployment is authorized by this documentation update. No commit or push was performed.
-
-## Subsequent local Terms approval — 19 December 2026
-
-Read-only browser review confirmed that `/en/privacy#policy-1` was the actual Terms of use section, containing only the old single sentence; homepage/privacy were publicly reachable. The owner then approved the expanded bilingual Terms draft for local site source and documentation only. It is now implemented locally with links to the existing same-language Privacy Policy; the policy itself and database data are unchanged. See [approved Terms implementation](TERMS_OF_USE.md). No Google field was saved and no publishing/review submission or production deployment was performed. The proposed production URL remains unchanged; Google acceptance and production availability of the expanded copy require separate approval/actions.
-
-## Approved next action — Terms rollout, then Branding URL save
-
-The owner subsequently approved committing/pushing and deploying the approved bilingual Terms source, followed by live English/Hindi verification. Only after that verification may the operator save the previously checked Homepage, Privacy and Terms URLs in Branding. This is not approval to change OAuth scopes, click Publish, submit Google verification or modify clinic/patient database data. Actual rollout/save results and new requirements must be recorded from observed outcomes.
-
-## Completed approved rollout and Branding save — 19 December 2026
-
-Application source `2ffa66a98dd5771151db53d4fbb1a35f2faec6da` was committed/pushed and deployed to the existing private Worker (version `8ed341a1-dd05-43f9-b2ea-07a70bc8c69b`) and Pages gateway (deployment `1469654d-7a86-4294-be39-650872a800ec`).
-
-Read-only live Chromium checks passed for English/Hindi Terms at 360 and 1366 px: HTTP 200, complete approved text, four subsections, same-language Privacy Policy links/anchor navigation and no horizontal overflow. The Privacy Policy matched its pre-release live baseline exactly. Both doctor-login language routes retain noindex. Before/after hashes matched for users, appointments, content, migration history, recovery and push subscriptions; runtime bindings and ten secret-binding names were preserved. Automatic Pages production deployments remain disabled; booking/indexing remain enabled and local mode unset. No production booking, patient login, content save or SQL write was performed.
-
-Only the approved Homepage (`https://intimacare-clinic.pages.dev/en`), Privacy (`https://intimacare-clinic.pages.dev/en/privacy`) and Terms (`https://intimacare-clinic.pages.dev/en/privacy#policy-1`) URLs were saved in Google Auth Platform Branding after live verification. Google displayed “Branding changes saved!”; reopening Branding showed all three persisted values and a disabled Save button. This confirms configuration acceptance, not legal approval or verified/published branding. Audience remains External / Testing; Publish app is now enabled. Verification Center says verification is not required because the app is in Testing. No Publish, Verify Branding, review submission, scope/client/credential/callback change was performed. Exact post-publication requirements have not been exposed or bypassed.
-
-Next OAuth action requires separate owner approval to use Publish app and inspect any ensuing Google requirements; stop before any verification submission, scope change or additional unapproved action. Google’s current documentation distinguishes publication from brand verification, requires domain ownership/accurate public branding for brand review, and notes the identity-only scope exception in Testing. The existing basic-scope declaration gap remains recorded; scopes were not changed. Direct equality to the non-exported live client secret binding remains unverified. Existing owner-confirmed login/device checks remain owner evidence.
+[Consolidated readiness and pending work](DEPLOYMENT_STATUS.md).

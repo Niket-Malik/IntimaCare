@@ -1,5 +1,12 @@
 # Clinic operations and recovery handover
 
+## Current scope and status — supersedes historical preparation notes
+
+Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
+
+OAuth is External / In production; the bilingual Google Privacy release is recorded live and final Branding submission is under review. Homepage ownership review/Publish branding remain with Google; no new Google check occurred here. [Current evidence and pending work](DEPLOYMENT_STATUS.md). Earlier preparation/status statements below are historical and must not override this section.
+
+
 Prepared 18 December 2026. This is an operator checklist and an unpublished policy draft, not a change to the live website. Do not enter secrets, recovery codes, patient records or private backup paths in this document or Git.
 
 ## Latest owner confirmation — complete
@@ -81,9 +88,13 @@ For an incident, preserve minimal evidence in restricted storage, identify affec
 - OAuth review updated 19 December 2026: a private local identifier match plus exact production origin/callback identified the production-configured client. Audience is External / Testing; Publish app is now enabled after the approved Branding URL save. Direct live Worker secret-binding equality was not re-read. The three approved links are saved; Publish, any submission and scope changes remain approval-gated; see [OAuth audience review](OAUTH_AUDIENCE_REVIEW.md). Only the three approved Branding URLs were saved; no Publish or review submission occurred.
 - Both profiles, photos, experience and specialization are owner-manually verified complete. Independent credential/image-rights certification is not claimed; it is distinct from the completed clinic-content check.
 - Android/PWA installation, offline behavior and the owner's completed device checks, including Android push, are complete. Only additional unreported scenarios (such as iOS, exact browser versions, closed-tab cases or a comprehensive accessibility review) remain unspecified; do not reopen completed checks.
-- Google sitemap processing and actual indexing remain deferred external checks; successful live fetch does not prove indexing.
+- Fresh Search Console follow-up (19 December 2026): valid robots/sitemap HTTP 200/XML, all 14 self-canonicals and private noindex checks passed. Google sitemap live fetch Successful; one resubmission accepted, but processing still Couldn't fetch / 0 discovered. Individual URL Inspection confirmed **1 indexed (/en), 13 not indexed (URL is unknown to Google)**. Aggregate Page indexing report remains processing. One /hi request hit daily quota; further requests stopped. No concrete code/config defect established and no deployment performed. See [dated evidence](SEARCH_CONSOLE_STATUS.md).
 - Idle session expiry, revoke-all sessions and the password KDF work factor are review items, not implemented changes. Test Workers feasibility and preserve existing credentials before changing authentication.
 
 See [deployment status](DEPLOYMENT_STATUS.md), [security guide](SECURITY_GUIDE.md) and [backup procedure](BACKUP_AND_RESTORE.md).
 
 Latest approved Terms/Google update (19 December 2026): bilingual Terms were deployed from `2ffa66a` and checked live; existing Privacy Policy and D1 records are unchanged. Only the three approved Branding URLs were saved/reopened. Audience remains External / Testing; Publish app is enabled, and publication/review/scopes still require separate approval. See [current evidence](OAUTH_AUDIENCE_REVIEW.md).
+
+## Subsequent approved retention policy and local preparation
+
+The owner/doctor supplied exact account/appointment retention, request-handling and backup targets on 19 December 2026. See [approved details and implementation limits](RETENTION_IMPLEMENTATION.md); the earlier placeholder templates are historical reference material. The responsible backup operator is the clinic owner/doctor. The 30-day backup target is not yet configured/verified across actual destinations, so revised public policy and Google branding submission remain paused. Local preparation does not purge records/backups or deploy. OAuth Audience was observed as External / In production in the preceding approved Publish app action; no new Google inspection/change was performed here.

@@ -45,6 +45,7 @@ bilingual|English & Hindi support|अंग्रेज़ी और हिन�
 visit|PLAN YOUR VISIT|मुलाकात की योजना
 visitTitle|How can we help you?|हम आपकी कैसे मदद कर सकते हैं?
 servicesSub|Consultations for sexual and reproductive health.|यौन और प्रजनन स्वास्थ्य के लिए परामर्श।
+homeSeo|Explore IntimaCare’s Ayurvedic consultation services for men, women and couples, and request an appointment online.|पुरुषों, महिलाओं और दंपतियों के लिए इंटिमाकेयर की आयुर्वेदिक परामर्श सेवाएँ जानें और ऑनलाइन अपॉइंटमेंट का अनुरोध करें।
 doctorSub|Get to know our Ayurvedic doctors.|हमारे आयुर्वेदिक डॉक्टरों के बारे में जानें।
 hoursSub|Check our timings and consultation fees.|क्लिनिक का समय और परामर्श शुल्क देखें।
 contactSub|Find out how to reach the clinic.|क्लिनिक से संपर्क करने का तरीका जानें।
@@ -238,7 +239,7 @@ description|Description|विवरण
 consentVersion|Consent version|सहमति संस्करण
 legalVersionHint|Change the consent version when updating legal text.|कानूनी जानकारी बदलने पर सहमति का संस्करण बदलें।
 retention|Data retention|जानकारी रखने की अवधि
-retentionText|Permanently delete appointment records dated before the selected date. Verify your retention policy and backup first.|चुनी हुई तारीख से पहले के अपॉइंटमेंट रिकॉर्ड हमेशा के लिए हटाएँ। पहले नीति और बैकअप जाँचें।
+retentionText|Preview only: final records become eligible 12 months after their recorded final status. Active records, holds and unreviewed legacy records are excluded. Nothing is deleted.|केवल पूर्वावलोकन: दर्ज अंतिम स्थिति के 12 महीने बाद रिकॉर्ड पात्र होते हैं। सक्रिय, होल्ड वाले और बिना समीक्षा के पुराने रिकॉर्ड अलग रहते हैं। कुछ नहीं मिटाया जाता।
 purge|Delete older records|पुराने रिकॉर्ड हटाएँ
 backup|Encrypted backups|एन्क्रिप्ट किए गए बैकअप
 backupInfo|An authorized Cloudflare operator can export, encrypt, and restore the database using the project’s backup guide.|अधिकृत Cloudflare ऑपरेटर गाइड से डेटाबेस निर्यात, एन्क्रिप्ट और बहाल कर सकता है।
@@ -264,6 +265,22 @@ previousPage|Previous page|पिछला पेज
 nextPage|Next page|अगला पेज
 month|Month|महीना
 week|Week|सप्ताह
+completed|Completed|पूर्ण
+markCompleted|Mark as completed|पूर्ण के रूप में दर्ज करें
+completionConfirm|Confirm this appointment is completed? The completion time will be recorded now.|क्या यह अपॉइंटमेंट पूर्ण हो गया है? पूर्ण होने का समय अभी दर्ज होगा।
+completedAt|Completed at|पूर्ण होने का समय
+finalStatusAt|Final status recorded at|अंतिम स्थिति दर्ज होने का समय
+legalHold|Legal retention hold|कानूनी कारण से रिकॉर्ड रखें
+unresolvedIssue|Unresolved complaint or dispute|अनसुलझी शिकायत या विवाद
+retentionPreview|Preview retention report|रिकॉर्ड अवधि की रिपोर्ट देखें
+retentionScanned|Records reviewed|जाँचे गए रिकॉर्ड
+retentionPartial|Partial report; review the remaining records separately.|यह आंशिक रिपोर्ट है; बाकी रिकॉर्ड अलग से जाँचें।
+retentionActive|Active appointment; clock not started|सक्रिय अपॉइंटमेंट; अवधि शुरू नहीं हुई
+retentionLegacy|No verified final timestamp; individual review needed|सत्यापित अंतिम समय नहीं; व्यक्तिगत समीक्षा ज़रूरी
+retentionRelated|Related active appointment|संबंधित सक्रिय अपॉइंटमेंट
+retentionNotDue|Retention period not reached|रिकॉर्ड रखने की अवधि बाकी है
+retentionEligible|Eligible for review; not deleted|समीक्षा के लिए पात्र; मिटाया नहीं गया
+retentionNoPurge|Dry run only. No records were deleted.|केवल पूर्वावलोकन। कोई रिकॉर्ड नहीं मिटाया गया।
 day|Day|दिन`
 type KeyAt<Row> = Row extends `${infer Key}|${string}` ? Key : never
 type Keys<Rows, Acc = never> = Rows extends `${infer First}\n${infer Rest}` ? Keys<Rest, Acc | KeyAt<First>> : Acc | KeyAt<Rows>

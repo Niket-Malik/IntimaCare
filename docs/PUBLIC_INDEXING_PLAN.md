@@ -7,7 +7,7 @@ The owner subsequently approved publication of the retrieved verification tag fo
 
 Commit `893d645823c1e81280ab814df70ec2963bd48aa0` was pushed and deployed. GitHub Verify passed. The live tag and public indexing eligibility were checked for all 14 public URLs, while private routes retained noindex/no-store and sitemap exclusion. Search Console ownership was subsequently verified and Overview access confirmed.
 
-The sitemap was submitted and resubmitted once with Google's confirmation. Latest processing status remains Couldn't fetch with 0 discovered pages. Local HTTP/XML checks and Google's live sitemap fetch succeeded. Both language homepages passed Live Test; the English manual indexing request hit Google's daily quota and Hindi submission was deferred. No successful manual indexing request or indexed homepage was established. See [current remaining work](DEPLOYMENT_STATUS.md).
+Fresh Search Console follow-up (19 December 2026): valid robots/sitemap HTTP 200/XML, all 14 self-canonicals and private noindex checks passed. Google sitemap live fetch Successful; one resubmission accepted, but processing still Couldn't fetch / 0 discovered. Individual URL Inspection confirmed **1 indexed (/en), 13 not indexed (URL is unknown to Google)**. Aggregate Page indexing report remains processing. One /hi request hit daily quota; further requests stopped. No concrete code/config defect established and no deployment performed. See [dated evidence](SEARCH_CONSOLE_STATUS.md).
 
 ## Verified pre-release state
 

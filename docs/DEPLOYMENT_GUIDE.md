@@ -1,5 +1,12 @@
 # Cloudflare deployment guide
 
+## Current scope and status — supersedes historical preparation notes
+
+Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
+
+OAuth is External / In production; the bilingual Google Privacy release is recorded live and final Branding submission is under review. Homepage ownership review/Publish branding remain with Google; no new Google check occurred here. [Current evidence and pending work](DEPLOYMENT_STATUS.md). Earlier preparation/status statements below are historical and must not override this section.
+
+
 ## Current release procedure
 
 The active site uses the existing [Pages gateway/private Worker](PAGES_GATEWAY.md). The owner authorized the service Add-button/bilingual-validation and signed-in confirmation release, including updated documentation. The earlier categorized-services and local-only Demo notice behavior is preserved. Run checks, commit/push only reviewed safe source, deploy `wrangler.backend.jsonc` with existing variables/secrets retained, and publish the guarded Pages artifact for that exact commit. No new resource, paid plan, database import, SQL migration, credential rotation or booking/indexing change is needed. Keep `LOCAL_DEV` unset in production. See [service storage compatibility](SERVICE_CATEGORIES.md) and [development notice scope](LOCAL_DEVELOPMENT.md).

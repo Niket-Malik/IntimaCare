@@ -90,4 +90,4 @@ export const publicRoutes = ['', 'doctor', 'services', 'hours', 'contact', 'faq'
 export type PublicRoute = typeof publicRoutes[number]
 export type Viewer = {role:'doctor'|'patient';name:string}
 export type Bootstrap = {lang:Lang;page:string;clinic:Clinic;siteKey?:string;pushKey?:string}
-export type Appointment = {id:string;name:string;mobile:string;email:string|null;date:string;start:number;end:number;state:'pending'|'accepted'|'declined'|'cancelled';fee:string;created_at:number;updated_at:number}
+export type Appointment = {id:string;name:string;mobile:string;email:string|null;date:string;start:number;end:number;state:'pending'|'accepted'|'declined'|'cancelled'|'completed';final_status_at?:number|null;completed_at?:number|null;legal_hold?:number;unresolved_issue?:number;fee:string;created_at:number;updated_at:number}

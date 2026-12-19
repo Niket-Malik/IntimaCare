@@ -16,7 +16,7 @@ const Calendar=lazy(()=>import('./calendar'))
 const tabs=[['overview',LayoutDashboard],['requests',ClipboardList],['calendar',CalendarDays],['schedule',Clock3],['website',FileText],['audit',Activity],['tools',Settings]] as const
 type Tab=typeof tabs[number][0]
 type Listing={items:Appointment[];more:boolean}
-const states=['pending','accepted','declined','cancelled'] as const
+const states=['pending','accepted','declined','cancelled','completed'] as const
 const minutes=(s:string)=>{const [h,m]=s.split(':').map(Number);return h*60+m}
 const empty=()=>pair('','')
 const contactFields=['primaryContact','secondaryContact'] as const
@@ -159,15 +159,17 @@ function WalkIn({data,done}:{data:Bootstrap;done:()=>void}){
 }
 function Tools({data}:{data:Bootstrap}){
   const {lang}=data,t=(key:Word)=>tr(lang,key)
-  const [before,setBefore]=useState(''),[error,setError]=useState(''),[saved,setSaved]=useState(false)
-  async function purge(){
-    setError('');setSaved(false)
-    try{await api('doctor/retention',{before,confirmed:true});setSaved(true)}
-    catch(cause){setError((cause as Error).message)}
+  const [error,setError]=useState(''),[busy,setBusy]=useState(false)
+  const [report,setReport]=useState<{scanned:number;partial:boolean;counts:Record<string,number>}|null>(null)
+  const reasons:Record<string,Word>={active:'retentionActive',legacy_unreviewed:'retentionLegacy',legal_hold:'legalHold',unresolved_issue:'unresolvedIssue',related_active_appointment:'retentionRelated',not_due:'retentionNotDue',eligible:'retentionEligible'}
+  async function preview(){
+    setError('');setBusy(true);setReport(null)
+    try{setReport(await api('doctor/retention'))}
+    catch(cause){setError((cause as Error).message)}finally{setBusy(false)}
   }
   return <div className="stack"><Notice lang={lang} error={error}/>
     <section className="card stack"><h2>{t('backup')}</h2><p>{t('backupInfo')}</p></section>
-    <section className="card stack"><h2>{t('retention')}</h2><p>{t('retentionText')}</p><Field label={t('to')}><input type="date" value={before} onChange={e=>setBefore(e.target.value)}/></Field>{before&&<Confirm lang={lang} title={t('purge')} action={()=>void purge()}>{t('purge')}</Confirm>}{saved&&<StatusToast message="saved"/>}</section>
+    <section className="card stack"><h2>{t('retention')}</h2><p>{t('retentionText')}</p><button className="button outline" disabled={busy} onClick={()=>void preview()}>{t(busy?'sending':'retentionPreview')}</button>{report&&<div className="stack" aria-live="polite"><p>{t('retentionNoPurge')}</p><p>{t('retentionScanned')}: {report.scanned}</p>{report.partial&&<p>{t('retentionPartial')}</p>}<dl>{Object.entries(report.counts).map(([reason,count])=><div key={reason}><dt>{t(reasons[reason])}</dt><dd>{count}</dd></div>)}</dl></div>}</section>
   </div>
 }
 const auditLabels: Record<string,{en:string;hi:string}>={
@@ -183,12 +185,30 @@ const auditLabels: Record<string,{en:string;hi:string}>={
   appointment_accepted:pair('Appointment accepted','अपॉइंटमेंट स्वीकृत हुआ'),
   appointment_declined:pair('Appointment declined','अपॉइंटमेंट अस्वीकृत हुआ'),
   appointment_cancelled:pair('Appointment cancelled','अपॉइंटमेंट रद्द हुआ'),
+  appointment_completed:pair('Appointment marked completed','अपॉइंटमेंट पूर्ण दर्ज हुआ'),
+  retention_hold_changed:pair('Retention exception updated','रिकॉर्ड रखने का अपवाद बदला गया'),
   retention_run:pair('Retention cleanup run','पुराने रिकॉर्ड हटाए गए')
 }
 function Audit({lang}:{lang:Lang}){
   const [items,setItems]=useState<{action:string;created_at:number}[]>([]),[error,setError]=useState('')
   useEffect(()=>{api<{items:{action:string;created_at:number}[]}>('doctor/audit').then(r=>setItems(r.items)).catch(e=>setError(e.message))},[])
   return <div className="card stack"><Notice lang={lang} error={error}/>{!items.length&&!error&&<p>{tr(lang,'none')}</p>}{items.map((a,i)=><div className="appointment" key={i}><strong>{auditLabels[a.action]?.[lang]??tr(lang,'audit')}</strong><time>{new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(a.created_at)}</time></div>)}</div>
+}
+function RetentionHolds({item,lang,save}:{item:Appointment;lang:Lang;save:(key:'legal_hold'|'unresolved_issue',value:boolean)=>Promise<boolean>}){
+  const [values,setValues]=useState({legal_hold:!!item.legal_hold,unresolved_issue:!!item.unresolved_issue})
+  const [busy,setBusy]=useState(false)
+  useEffect(()=>setValues({legal_hold:!!item.legal_hold,unresolved_issue:!!item.unresolved_issue}),[item.legal_hold,item.unresolved_issue])
+  async function change(key:'legal_hold'|'unresolved_issue',value:boolean){
+    if(busy)return
+    const previous=values
+    setValues({...values,[key]:value});setBusy(true)
+    try{if(!await save(key,value))setValues(previous)}finally{setBusy(false)}
+  }
+  return <div className="stack" role="group" aria-label={tr(lang,'retention')} aria-busy={busy}>
+    <label className="checkbox"><input type="checkbox" disabled={busy} checked={values.legal_hold} onChange={e=>void change('legal_hold',e.target.checked)}/>{tr(lang,'legalHold')}</label>
+    <label className="checkbox"><input type="checkbox" disabled={busy} checked={values.unresolved_issue} onChange={e=>void change('unresolved_issue',e.target.checked)}/>{tr(lang,'unresolvedIssue')}</label>
+    {busy&&<p role="status">{tr(lang,'sending')}</p>}
+  </div>
 }
 function Appointments({data,tab,target=''}:{data:Bootstrap;tab:'overview'|'calendar'|'requests';target?:string}){
   const {lang}=data,t=(key:Word)=>tr(lang,key)
@@ -225,6 +245,11 @@ function Appointments({data,tab,target=''}:{data:Bootstrap;tab:'overview'|'calen
     try{await api('doctor/appointments/'+id,{state});refresh(n=>n+1)}
     catch(cause){setError((cause as Error).message)}
   }
+  async function hold(item:Appointment,key:'legal_hold'|'unresolved_issue',value:boolean){
+    setError('')
+    try{await api('doctor/appointments/'+item.id+'/holds',{[key]:value});refresh(n=>n+1);return true}
+    catch(cause){setError((cause as Error).message);return false}
+  }
   function apply(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
     setOffset(0);setError('')
@@ -235,6 +260,11 @@ function Appointments({data,tab,target=''}:{data:Bootstrap;tab:'overview'|'calen
     <div className="actions">
       {item.state==='pending'&&<><button className="button primary" onClick={()=>void change(item.id,'accepted')}>{t('accept')}</button><Confirm title={t('actionConfirm')} lang={lang} action={()=>void change(item.id,'declined')}>{t('decline')}</Confirm></>}
       {['pending','accepted'].includes(item.state)&&<Confirm title={t('cancelConfirm')} lang={lang} action={()=>void change(item.id,'cancelled')}>{t('cancel')}</Confirm>}
+      {item.state==='accepted'&&<Confirm title={t('completionConfirm')} lang={lang} action={()=>void change(item.id,'completed')}>{t('markCompleted')}</Confirm>}
+    </div>
+    <div className="stack">
+      {item.final_status_at&&<p>{t(item.completed_at?'completedAt':'finalStatusAt')}: <time dateTime={new Date(item.final_status_at).toISOString()}>{new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(item.final_status_at)}</time></p>}
+      <RetentionHolds item={item} lang={lang} save={(key,value)=>hold(item,key,value)}/>
     </div>
   </article>)}</div>:<p className="card">{t('noBookings')}</p>
   if(tab==='calendar')return <Suspense fallback={<p role="status">{t('sending')}</p>}><Calendar lang={lang}/></Suspense>

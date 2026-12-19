@@ -137,7 +137,7 @@ function Home({data}:{data:Bootstrap}){
     <section className="section wrap"><div className="section-heading left"><h2>{t('services')}</h2><p>{t('servicesSub')}</p></div><Services data={data}/></section>
     <section className="band section"><div className="wrap"><h2>{t('doctor')}</h2><Doctors data={data} embedded/></div></section>
     <section className="section wrap details-grid"><article className="card"><span className="icon-tile"><Leaf size={24}/></span><h2>{t('about')}</h2><p>{t('aboutText')}</p></article><article className="card"><span className="icon-tile"><HandHeart size={24}/></span><h2>{t('why')}</h2><p>{clinic.why[lang]}</p></article></section>
-    <section className="band section"><div className="wrap"><h2>{t('hours')}</h2><Hours data={data} compact/>{clinic.notice[lang]&&<p className="notice">{clinic.notice[lang]}</p>}</div></section>
+    <section className="band section" data-nosnippet=""><div className="wrap"><h2>{t('hours')}</h2><Hours data={data} compact/>{clinic.notice[lang]&&<p className="notice">{clinic.notice[lang]}</p>}</div></section>
     <section className="section wrap"><h2>{t('faq')}</h2><FAQ data={data}/></section>
     <ContactSection data={data} embedded/>
   </>

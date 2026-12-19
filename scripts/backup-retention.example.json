@@ -1,0 +1,8 @@
+{
+  "operator": "clinic-owner-doctor",
+  "maxAgeDays": 30,
+  "destinations": [
+    {"id":"clinic-local","kind":"local","directory":"","copies":[]},
+    {"id":"clinic-off-device","kind":"off-device","directory":"","copies":[]}
+  ]
+}
