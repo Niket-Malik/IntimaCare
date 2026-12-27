@@ -5,14 +5,14 @@
   "compatibility_date": "2026-02-01",
   "send_metrics": false,
   "vars": {
-    "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
+    "PUBLIC_ORIGIN": "https://intimayucare.com",
     "GATEWAY_ENABLED": "yes"
   },
   "services": [{"binding":"BACKEND","service":"intimacare-backend"}],
   "env": {
     "preview": {
       "vars": {
-        "PUBLIC_ORIGIN": "https://intimacare-clinic.pages.dev",
+        "PUBLIC_ORIGIN": "https://intimayucare.com",
         "GATEWAY_ENABLED": "no"
       },
       "services": []

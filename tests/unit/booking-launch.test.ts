@@ -4,7 +4,7 @@ import type { Env } from '../../backend/db'
 
 describe('restricted production review',()=>{
   it('blocks both guest and signed-in patient submissions before appointment writes',async()=>{
-    const origin='https://intimacare-clinic.pages.dev'
+    const origin='https://intimayucare.com'
     for(const signedIn of [false,true]){
       let lookups=0
       const env={PUBLIC_ORIGIN:origin,BOOKING_ENABLED:'no',DB:{prepare:()=>{

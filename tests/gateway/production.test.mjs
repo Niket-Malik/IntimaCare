@@ -10,7 +10,7 @@ import { unstable_splitSqlQuery } from 'wrangler'
 import { SignJWT } from 'jose'
 import { decryptPush } from '../e2e/decrypt-push.mjs'
 
-const origin='https://intimacare-clinic.pages.dev'
+const origin='https://intimayucare.com'
 const random=()=>randomBytes(32).toString('hex')
 const cookie=response=>[...new Map(response.headers.getSetCookie().map(value=>{
   const pair=value.split(';')[0]

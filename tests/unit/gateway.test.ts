@@ -1,7 +1,7 @@
 import { describe,it,expect,vi } from 'vitest'
 import gateway,{type GatewayEnv} from '../../pages/gateway'
 
-const origin='https://intimacare-clinic.pages.dev'
+const origin='https://intimayucare.com'
 function environment(){
   const fetch=vi.fn(async()=>new Response('ok',{headers:{'Cache-Control':'public, max-age=60'}}))
   return {PUBLIC_ORIGIN:origin,GATEWAY_ENABLED:'yes',BACKEND:{fetch}} as GatewayEnv&{BACKEND:{fetch:typeof fetch}}
