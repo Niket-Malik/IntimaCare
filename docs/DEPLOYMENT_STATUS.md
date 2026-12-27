@@ -1,5 +1,9 @@
 # Deployment status and remaining work
 
+## Custom-domain cutover — 27 December 2026
+
+The sole production website is [intimayucare.com](https://intimayucare.com/en). See [cutover evidence and rollback](CUSTOM_DOMAIN_CUTOVER.md). The former Pages hostname returns HTTP 421 with `noindex, nofollow`. The historical records below describe the previous origin. Google Branding URLs and the authorized domain were changed to the new domain; Google confirmed the review remains in progress after updating the existing request. OAuth and Turnstile hostname allowlists now contain the new domain only. New-origin authenticated/device verification and Search Console ownership/indexing remain pending.
+
 Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
 
 ## Fresh Search Console follow-up — 19 December 2026

@@ -1,5 +1,9 @@
 # Cloudflare Pages gateway deployment
 
+## Current production host — 27 December 2026
+
+The existing Pages project `intimacare-clinic` serves `https://intimayucare.com` as its sole public origin. The default Pages hostname is retained as the DNS target but the application gate rejects requests to it. See [cutover](CUSTOM_DOMAIN_CUTOVER.md) for release evidence and rollback.
+
 ## Current scope and status — supersedes historical preparation notes
 
 Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
@@ -12,7 +16,7 @@ OAuth is External / In production; the bilingual Google Privacy release is recor
 **Complete — manually verified by the owner:** live booking/Turnstile; both doctor profiles, photos, experience and specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and completed device checks including Android push; and current Cloudflare usage/billing. Codex has not independently repeated these checks for this documentation update. No application, live data, cloud setting, booking/indexing configuration or deployment change was made. See [current status](DEPLOYMENT_STATUS.md) for evidence boundaries and remaining Google indexing/OAuth items. Setup/migration instructions below are reference procedures, not tasks to repeat completed work.
 
 
-Public origin: `https://intimacare-clinic.pages.dev`.
+Public origin: `https://intimayucare.com`.
 Source: `Niket-Malik/IntimaCare`. The Pages project is connected to GitHub.
 Automatic deployments are disabled. The approved production gateway is live.
 See [current deployment status](DEPLOYMENT_STATUS.md) for verified releases, owner test confirmations and remaining work.
@@ -154,10 +158,10 @@ local `.dev.vars` or place credentials in the frontend build.
 ## Domain-dependent configuration
 
 - Set PUBLIC_ORIGIN to the exact Pages origin in both configurations.
-- Production Google redirect: `https://intimacare-clinic.pages.dev/api/auth/google/callback`.
-  Authorized JavaScript origin: `https://intimacare-clinic.pages.dev`.
+- Production Google redirect: `https://intimayucare.com/api/auth/google/callback`.
+  Authorized JavaScript origin: `https://intimayucare.com`.
   The existing PKCE, state, nonce and token-verification code is retained.
-- Configure Turnstile for hostname `intimacare-clinic.pages.dev` and use production keys.
+- Configure Turnstile for hostname `intimayucare.com` and use production keys.
 - Canonical links, structured data and sitemap URLs derive from PUBLIC_ORIGIN.
   Private routes remain excluded from the sitemap and send noindex.
 - PWA scope, icon URLs, notification-click URLs and frontend API paths are relative,

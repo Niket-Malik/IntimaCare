@@ -1,5 +1,7 @@
 # Approved public indexing release
 
+For subsequent indexing work use `https://intimayucare.com/` and its sitemap; verify ownership in Search Console first. The earlier plan below records the former origin.
+
 Prepared on 18 December 2026 for `https://intimacare-clinic.pages.dev/`.
 The owner subsequently approved publication of the retrieved verification tag for the currently signed-in Google account, enabling public indexing, and pushing/deploying the reviewed changes. This document records that release procedure; it does not authorize any later deployment or account change.
 

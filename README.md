@@ -1,5 +1,7 @@
 # IntimaCare
 
+Production website: [intimayucare.com](https://intimayucare.com/en). See the [custom-domain cutover report](docs/CUSTOM_DOMAIN_CUTOVER.md).
+
 IntimaCare is a bilingual appointment-request website for one Ayurvedic doctor and clinic. Patients can book as guests or sign in with Google for appointment history. The doctor reviews requests, manages the calendar and clinic content, and exports appointment data.
 
 Development defaults include a sample schedule, two configurable public doctor profiles and twelve consultation topics grouped into Men, Women and Couples. The existing four Men topics are preserved. Services and bilingual descriptions are editable in Website Content. Use dummy information while testing. The exact default Demo notice is hidden only in explicit localhost development; stored content and production notices remain unchanged.

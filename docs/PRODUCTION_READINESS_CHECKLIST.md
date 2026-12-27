@@ -1,5 +1,14 @@
 # Readiness checklist — latest recorded status
 
+## Custom-domain follow-up
+
+- [x] New apex domain live over HTTPS; old application origin retired; local checks and public browser checks passed.
+- [x] Existing OAuth client and Turnstile allowlists migrated; Google Branding request updated and remains under review.
+- [ ] Owner verifies patient/doctor login and push on the new origin, including newly installed PWA. Prior checks on the former host remain historical evidence.
+- [ ] Verify Search Console ownership and indexing for the new domain; Google Branding review remains pending.
+
+See [cutover evidence](CUSTOM_DOMAIN_CUTOVER.md).
+
 Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
 
 ## Completed

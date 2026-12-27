@@ -1,5 +1,7 @@
 # Search Console sitemap and indexing evidence
 
+Current production origin is `https://intimayucare.com`. The earlier Search Console property and indexing figures below are historical; new-origin ownership, sitemap submission and indexing remain unverified. The new sitemap returned HTTP 200, valid XML and 14 new-origin URLs during cutover.
+
 Checked 19 December 2026 using fresh public HTTP/XML responses and the existing authorized Google Search Console URL-prefix property https://intimacare-clinic.pages.dev/. No code, production configuration, credentials, ownership access, patient/appointment data, deployment, commit or push changed. No unit test/build ran. Documentation changes are local only.
 
 ## Public technical verification

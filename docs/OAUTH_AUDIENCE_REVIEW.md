@@ -1,5 +1,7 @@
 # Google OAuth status and Branding review
 
+Current production Branding settings use `https://intimayucare.com`; Google updated the existing verification request and still shows under review. Prior dated evidence below refers to the old domain. See [cutover](CUSTOM_DOMAIN_CUTOVER.md).
+
 Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
 
 ## Latest recorded Google status

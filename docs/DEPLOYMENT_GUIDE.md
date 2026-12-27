@@ -1,5 +1,7 @@
 # Cloudflare deployment guide
 
+Production currently uses the [custom-domain Pages gateway](CUSTOM_DOMAIN_CUTOVER.md) at `https://intimayucare.com`. The Worker and D1 resources are unchanged.
+
 ## Current scope and status — supersedes historical preparation notes
 
 Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
@@ -16,7 +18,7 @@ The active site uses the existing [Pages gateway/private Worker](PAGES_GATEWAY.m
 **Complete — manually verified by the owner:** live booking/Turnstile; both doctor profiles, photos, experience and specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and completed device checks including Android push; and current Cloudflare usage/billing. Codex has not independently repeated these checks for this documentation update. No application, live data, cloud setting, booking/indexing configuration or deployment change was made. See [current status](DEPLOYMENT_STATUS.md) for evidence boundaries and remaining Google indexing/OAuth items. Setup/migration instructions below are reference procedures, not tasks to repeat completed work.
 
 
-For the approved `intimacare-clinic.pages.dev` architecture, use the separate
+For the approved `intimayucare.com` architecture, use the separate
 [Pages gateway plan](PAGES_GATEWAY.md). The Workers-only instructions below are
 an alternative; do not apply them to the Pages production backend. The Pages
 plan keeps that backend private and has separate production configuration.

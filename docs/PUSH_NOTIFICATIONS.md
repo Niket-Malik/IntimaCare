@@ -1,5 +1,9 @@
 # Doctor and patient Web Push
 
+## Custom-domain cutover
+
+The production origin is now `https://intimayucare.com`. Browser cookies, service workers, notification permissions, installations and push subscriptions are origin-specific. Sign in at the new host, install its PWA if desired, enable device notifications again and test delivery. Existing VAPID keys and subscriptions were preserved; old-origin deliveries may still reach old subscriptions. New-origin service-worker registration was verified, while real device delivery remains a manual check.
+
 The doctor dashboard includes **Enable Notifications**, per-device subscription and browser permission status, **Disable device notifications**, and **Send Test Notification**. Each device signs in with the same doctor account and subscribes separately.
 
 New pending requests create delivery records for all subscribed doctor endpoints in the same D1 transaction as the appointment. The Worker starts sending immediately after the booking response is prepared. Guest and signed-in patient requests follow the same path. Accepting or declining a request creates delivery records for that patient's subscribed devices. Push service acceptance and operating-system display are separate outcomes.

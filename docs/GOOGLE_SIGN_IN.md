@@ -1,5 +1,9 @@
 # Google Sign-In
 
+## Current production host — 27 December 2026
+
+Use `https://intimayucare.com` and callback `https://intimayucare.com/api/auth/google/callback`. The existing production client was saved with these exact entries and the obsolete origin/callback removed. Branding homepage, privacy and Terms links and authorized domain use the new host. Google updated the ongoing review; new-origin ownership and live sign-in need confirmation. Credentials and scopes were preserved. The records below predate cutover. See [cutover](CUSTOM_DOMAIN_CUTOVER.md).
+
 Google Sign-In is for patients; the existing doctor password/TOTP login is separate.
 
 Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
@@ -14,7 +18,7 @@ Updated 19 December 2026 from existing local Git objects and previously recorded
 - **Publish branding is not enabled in the latest recorded observation.** Review acceptance is not branding approval/publication.
 - Google’s panel estimated a first email within 3–5 days and a review that could take up to 4–6 weeks. These estimates are not guarantees, deadlines or a newly checked current ETA. The panel said the last approved consent screen remains in use.
 
-Saved URLs: [Homepage](https://intimacare-clinic.pages.dev/en), [Privacy](https://intimacare-clinic.pages.dev/en/privacy), [Terms](https://intimacare-clinic.pages.dev/en/privacy#policy-1).
+Previously saved URLs (before cutover): [Homepage](https://intimacare-clinic.pages.dev/en), [Privacy](https://intimacare-clinic.pages.dev/en/privacy), [Terms](https://intimacare-clinic.pages.dev/en/privacy#policy-1).
 
 Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
 
