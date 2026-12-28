@@ -1,4 +1,4 @@
-const CACHE='intimacare-public-v7'
+const CACHE='intimayucare-public-v1'
 const OFFLINE='/offline.html'
 const localAssets=/^\/(assets\/[^/]+|icon(?:-\d+)?\.(svg|png)|hero-\d+\.(?:webp|avif)|favicon\.(?:svg|ico)|manifest\.webmanifest|brand-mark\.svg)$/
 self.addEventListener('install',event=>{
@@ -6,7 +6,7 @@ self.addEventListener('install',event=>{
 })
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
-    for(const key of await caches.keys())if(key.startsWith('intimacare-public-')&&key!==CACHE)await caches.delete(key)
+    for(const key of await caches.keys())if((key.startsWith('intimayucare-public-')||key.startsWith('intimacare-public-'))&&key!==CACHE)await caches.delete(key)
     await self.clients.claim()
   })())
 })

@@ -1,8 +1,8 @@
 # Database schema
 
-Services remain inside the existing clinic `content.data` JSON. Each service now includes a validated `category` (`men`, `women`, `couples`) plus bilingual title, summary and detail. Legacy services are preserved as Men and new suggested topics are supplied by the read adapter; the editor saves them back through the existing API. No new tables or SQL migration are required. See [service compatibility](SERVICE_CATEGORIES.md).
+Services remain inside the existing clinic `content.data` JSON. Each service now includes a validated `category` (`men`, `women`, `couples`) plus bilingual title, summary and detail. Legacy services are preserved as Men and new suggested topics are supplied by the read adapter; the editor saves them back through the existing API. No new tables or SQL migration are required. See [service compatibility](USER_GUIDE.md).
 
-Production D1 `intimacare` uses SQLite and the versioned migrations in `migrations`. The binding `DB` is defined in `wrangler.backend.jsonc`. Preflight verified all seven migrations `0001`–`0007` on UUID `f91b4924-e622-4a54-ba8b-7883b082b34d`. No Phase 2 schema change is required. Bindings and prepared statement construction are in `backend/db.ts`.
+Production D1 `intimacare` uses SQLite and the versioned migrations in `migrations`. The binding `DB` is defined in `wrangler.backend.jsonc`. Production has all seven migrations `0001`–`0007` on UUID `f91b4924-e622-4a54-ba8b-7883b082b34d`.  Bindings and prepared statement construction are in `backend/db.ts`.
 
 | Table | Purpose |
 | --- | --- |
@@ -20,6 +20,6 @@ Production D1 `intimacare` uses SQLite and the versioned migrations in `migratio
 
 Appointment dates and minute offsets represent Asia/Kolkata wall time. Event timestamps use Unix milliseconds. Pending requests can overlap. The two SQLite triggers reject conflicting accepted intervals on insert and update. The booking window derives from clinic hours without revealing database availability.
 
-`appointment_records` is the view combining base appointments with lifecycle metadata. Accepted remains distinct from completed. Final-status retention starts only at an actual recorded completed/declined/cancelled time; unknown historic times are excluded. The doctor retention report is read-only; the old purge POST is rejected. Account deletion is a clinic-managed procedure. See [approved retention policy and non-destructive preview](RETENTION_IMPLEMENTATION.md).
+`appointment_records` is the view combining base appointments with lifecycle metadata. Accepted remains distinct from completed. Final-status retention starts only at an actual recorded completed/declined/cancelled time; unknown historic times are excluded. The doctor retention report is read-only; the old purge POST is rejected. Account deletion is a clinic-managed procedure. See [approved retention policy and non-destructive preview](SECURITY_GUIDE.md#retention-and-deletion).
 
-Phase 2 normalizes legacy public brand wording in the read adapter without writing records or inventing clinic details. Service Add/confirmation release: service limits are now 12 per category (36 total), enforced on validated JSON content saves. Required titles/summaries are bilingual; details are optional. Incomplete legacy entries remain readable. This requires no SQL migration, appointment field, subscription-table change or production content rewrite. Confirmation status reads the existing subscription table without changing it.
+The content adapter preserves stored clinic settings and profile records. Service limits are 12 per category (36 total). Required titles and summaries are bilingual; details are optional. Push subscription JSON stores origin for registered devices; unknown-origin entries remain eligible until independently identified.

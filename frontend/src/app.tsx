@@ -20,7 +20,7 @@ export function App({data}:{data:Bootstrap}){
   const menuDestination=useRef<string|undefined>(undefined)
   function closeMenu(destination?:string){
     menuDestination.current=destination
-    if(history.state?.intimacareDrawer)history.back()
+    if(history.state?.intimayucareDrawer)history.back()
     else setMenu(false)
   }
   useEffect(()=>{
@@ -30,7 +30,7 @@ export function App({data}:{data:Bootstrap}){
     const previousOverflow=document.documentElement.style.overflow
     document.documentElement.style.overflow='hidden'
     dialog.showModal()
-    history.pushState({...history.state,intimacareDrawer:true},'')
+    history.pushState({...history.state,intimayucareDrawer:true},'')
     const dismiss=()=>{
       dialog.close()
       setMenu(false)

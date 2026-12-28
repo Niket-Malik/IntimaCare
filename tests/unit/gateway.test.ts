@@ -15,6 +15,12 @@ describe('Pages gateway trust boundary',()=>{
     expect(preview.status).toBe(421)
     expect(preview.headers.get('location')).toBeNull()
     expect(preview.headers.get('cache-control')).toBe('no-store')
+    for(const path of ['/','/en','/hi/login','/api/me','/api/push','/sw.js','/manifest.webmanifest','/icon-192.png','/sitemap.xml']){
+      const response=await gateway.fetch(new Request('https://intimacare-clinic.pages.dev'+path),env)
+      expect(response.status).toBe(421)
+      expect(response.headers.get('Location')).toBeNull()
+      expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow')
+    }
     expect(env.BACKEND.fetch).not.toHaveBeenCalled()
   })
   it('preserves booking bodies, origins, cookies and opaque appointment URLs',async()=>{

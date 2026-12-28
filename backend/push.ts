@@ -37,7 +37,9 @@ export async function dispatchPush(env:Env,appointmentId?:string,event?:string){
     if(!claimed.meta.changes)return
     let status=0,ok=false
     try{
-      const subscription=subscriptionSchema.parse({...JSON.parse(job.subscription),lang:job.lang})
+      const stored=JSON.parse(job.subscription)
+      if(env.PUBLIC_ORIGIN&&typeof stored.origin==='string'&&stored.origin!==env.PUBLIC_ORIGIN)throw new Error('Subscription origin is not authorized')
+      const subscription=subscriptionSchema.parse({...stored,lang:job.lang})
       const path=job.kind==='new'?'/'+job.lang+'/dashboard#appointment='+job.appointment_id:
         '/'+job.lang+(job.kind==='test'?'/dashboard':'/portal')
       const payload=await buildPushPayload({

@@ -27,7 +27,7 @@ test('doctor and patient workflow with authorization and atomic conflict checks'
   const patient=await http.newContext({baseURL:origin,extraHTTPHeaders:{Origin:origin}})
   const other=await http.newContext({baseURL:origin,extraHTTPHeaders:{Origin:origin}})
   try{
-    const setup={key:process.env.INTIMACARE_TEST_SETUP!,name:'Demo doctor',email:'doctor@example.test',password}
+    const setup={key:process.env.INTIMAYUCARE_TEST_SETUP!,name:'Demo doctor',email:'doctor@example.test',password}
     const setupPage=await guest.get('/en/setup',{maxRedirects:0})
     expect(setupPage.status()).toBe(200)
     expect(setupPage.headers()['x-robots-tag']).toBe('noindex, nofollow')
