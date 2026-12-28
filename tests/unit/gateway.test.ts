@@ -15,13 +15,27 @@ describe('Pages gateway trust boundary',()=>{
     expect(preview.status).toBe(421)
     expect(preview.headers.get('location')).toBeNull()
     expect(preview.headers.get('cache-control')).toBe('no-store')
-    for(const path of ['/','/en','/hi/login','/api/me','/api/push','/sw.js','/manifest.webmanifest','/icon-192.png','/sitemap.xml']){
-      const response=await gateway.fetch(new Request('https://intimacare-clinic.pages.dev'+path),env)
-      expect(response.status).toBe(421)
+    expect(env.BACKEND.fetch).not.toHaveBeenCalled()
+  })
+  it('permanently retires only the exact hostname before all backend operations',async()=>{
+    const env=environment()
+    const paths=['/','/en','/hi','/hi/login','/en/doctor-login','/en/dashboard','/hi/portal','/api/me','/api/auth/google/callback?code=private','/api/push','/sw.js','/manifest.webmanifest','/icon-192.png','/assets/file.js','/sitemap.xml','/robots.txt','/unknown?fixture=1']
+    for(const path of paths)for(const agent of ['Mozilla/5.0','Googlebot']){
+      const response=await gateway.fetch(new Request('https://intimacare-clinic.pages.dev'+path,{headers:{'User-Agent':agent}}),env)
+      expect(response.status).toBe(410)
       expect(response.headers.get('Location')).toBeNull()
       expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow')
+      expect(response.headers.get('Cache-Control')).toBe('no-store')
+      expect(await response.text()).toBe('Gone')
     }
+    for(const method of ['HEAD','POST','PUT','DELETE','OPTIONS']){
+      const response=await gateway.fetch(new Request('https://intimacare-clinic.pages.dev/api/push',{method}),{...env,BACKEND:undefined})
+      expect(response.status).toBe(410)
+      expect(response.headers.get('Location')).toBeNull()
+    }
+    expect((await gateway.fetch(new Request('https://other.example/en'),env)).status).toBe(421)
     expect(env.BACKEND.fetch).not.toHaveBeenCalled()
+    expect((await gateway.fetch(new Request(origin+'/en'),env)).status).toBe(200)
   })
   it('preserves booking bodies, origins, cookies and opaque appointment URLs',async()=>{
     const env=environment()

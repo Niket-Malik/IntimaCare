@@ -108,6 +108,9 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
     const bypass=await internal.fetch('https://intimacare-backend.example.workers.dev/api/me',{headers:{'X-Forwarded-Host':new URL(origin).hostname}})
     assert.equal(bypass.status,404,'Unexpected direct-backend response: '+await bypass.text())
     assert.equal((await simulator.dispatchFetch('https://preview.intimacare-clinic.pages.dev/api/me')).status,421)
+    for(const path of ['/','/en','/hi/portal','/api/me','/api/auth/google/callback?code=fixture','/sw.js','/manifest.webmanifest','/favicon.ico','/robots.txt','/sitemap.xml','/unknown']){
+      const retired=await simulator.dispatchFetch('https://intimacare-clinic.pages.dev'+path);assert.equal(retired.status,410);assert.equal(retired.headers.has('Location'),false);assert.equal(retired.headers.get('Cache-Control'),'no-store');assert.equal(await retired.text(),'Gone')
+    }
     assert.equal((await request('/api/doctor/appointments')).status,403)
     for(const lang of ['en','hi']){
       const response=await request('/'+lang)

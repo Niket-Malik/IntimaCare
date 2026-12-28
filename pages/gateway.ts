@@ -5,6 +5,7 @@ export type GatewayEnv={
   LOCAL_DEV?:string
 }
 
+const retiredHostname='intimacare-clinic.pages.dev'
 const privatePath=/^\/api(?:\/|$)|^\/(?:en|hi)\/(?:book|login|doctor-login|portal|dashboard|guest|setup)(?:\/|$)/
 function unavailable(request:Request,status=503){
   const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}
@@ -15,6 +16,13 @@ function unavailable(request:Request,status=503){
 
 export default {
   async fetch(request:Request,env:GatewayEnv):Promise<Response>{
+    // This exact platform hostname is permanently retired, even if the backend is unavailable.
+    if(new URL(request.url).hostname===retiredHostname){
+      return new Response(request.method==='HEAD'?null:'Gone',{status:410,headers:{
+        'Content-Type':'text/plain; charset=UTF-8','Cache-Control':'no-store',
+        'X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff',
+      }})
+    }
     // A new project and preview deployments stay closed until explicitly enabled.
     if(env.GATEWAY_ENABLED!=='yes'||!env.PUBLIC_ORIGIN||!env.BACKEND)return unavailable(request)
     let origin:URL
