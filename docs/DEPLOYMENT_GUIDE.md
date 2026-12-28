@@ -34,12 +34,12 @@ The SHA values are set only for an explicitly approved release. Clear the shell-
 
 ## Rollback readiness and action
 
-The immediately preceding verified release is `95fa302`, Pages `c0e82474-5fa4-4394-bea3-cb5339723ef0`, Worker `03da34a7-c74d-47a7-bbb3-6854c6e73daf`. Preserve Git recovery tags and previous deployment references.
+The immediate gateway rollback target is Pages `c0e82474-5fa4-4394-bea3-cb5339723ef0`; Worker `593f74c8-96f8-4beb-b94f-ae0199ea69a0` remains active. For recovery of an earlier Worker change, version `03da34a7-c74d-47a7-bbb3-6854c6e73daf` remains available. Preserve Git recovery tags and previous deployment references.
 
 Only if an actual release failure requires authorized rollback:
 
 1. Recheck both recovery targets exist and the database schema remains compatible. Pause conflicting deployments. Do not reset or import D1 as part of a code rollback.
-2. Roll back the Worker via `npx wrangler rollback 03da34a7-c74d-47a7-bbb3-6854c6e73daf --config wrangler.backend.jsonc`. Inspect target confirmation before accepting it. For the Pages project, go to Workers & Pages → `intimacare-clinic` → Deployments → find `c0e82474-5fa4-4394-bea3-cb5339723ef0` → actions → **Rollback to this deployment** and confirm. Coordinate both switches in the same window and verify both active references. [Worker rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) · [Pages rollback](https://developers.cloudflare.com/pages/configuration/rollbacks/).
+2. Roll back the Worker via `npx wrangler rollback 03da34a7-c74d-47a7-bbb3-6854c6e73daf --config wrangler.backend.jsonc`. Inspect target confirmation before accepting it. For the Pages project, go to Workers & Pages → `intimacare-clinic` → Deployments → find `c0e82474-5fa4-4394-bea3-cb5339723ef0` → actions → **Rollback to this deployment** and confirm. For gateway-only rollback, leave the Worker active; verify both references. The previous Pages deployment restores the retired hostname 421 rejection, so redeploy the 410 gate after correcting a rollback-triggering fault. [Worker rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) · [Pages rollback](https://developers.cloudflare.com/pages/configuration/rollbacks/).
 3. Keep DNS, OAuth callback, Turnstile host and the custom domain `intimayucare.com` unchanged. Verify public pages, assets, protected redirects and noindex again. New-or-old cached tabs may need reload after a version switch.
 4. Create a separate recovery branch if source is needed: `git fetch origin --tags` then `git switch -c release-recovery 95fa302`. Never force-push main or delete the release history. Reconcile any fix via a reviewed commit.
 
