@@ -1,15 +1,15 @@
 import { serviceCategories, servicesPerCategory } from '../../shared/service-categories'
 import { clinicContentSchema, canAddService } from '../../shared/validation'
-import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Activity, CalendarDays, ClipboardList, Clock3, FileText, LayoutDashboard, Settings } from 'lucide-react'
 import { clinicNow, hhmm, pair, type Appointment, type Bootstrap, type Clinic, type Lang, type Viewer } from '../../shared/clinic'
 import { api, nonce } from './client'
 import { labels, url } from './public'
 import { DateTime } from './private'
 import { Confirm, Field, formData, Notice } from './ui'
-import { tr, type Word } from './words'
+import { tr, errorWord, type Word } from './words'
 import DoctorNotifications from './doctor-notifications'
-import {StatusToast} from './toasts'
+import {StatusToast, notify} from './toasts'
 import { appointmentTarget } from '../../shared/push-navigation'
 
 const Calendar=lazy(()=>import('./calendar'))
@@ -218,6 +218,8 @@ function Appointments({data,tab,target=''}:{data:Bootstrap;tab:'overview'|'calen
   const [revision,refresh]=useState(0)
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(true)
+  const inFlight=useRef(new Set<string>())
+  const [changing,setChanging]=useState<Set<string>>(new Set())
   const [walk,setWalk]=useState(false)
   const [summary,setSummary]=useState<Listing[]>([])
   const today=clinicNow().date
@@ -241,9 +243,15 @@ function Appointments({data,tab,target=''}:{data:Bootstrap;tab:'overview'|'calen
     return ()=>{active=false}
   },[base,offset,revision,tab,today,target])
   async function change(id:string,state:string){
-    setError('')
-    try{await api('doctor/appointments/'+id,{state});refresh(n=>n+1)}
-    catch(cause){setError((cause as Error).message)}
+    if(inFlight.current.has(id))return
+    inFlight.current.add(id);setChanging(new Set(inFlight.current))
+    try{
+      await api('doctor/appointments/'+id,{state})
+      const update=(value:Listing)=>({...value,items:value.items.map(item=>item.id===id?{...item,state:state as Appointment['state']}:item)})
+      setListing(update);setSummary(previous=>previous.map(update));refresh(n=>n+1)
+      notify('appointmentUpdated','success')
+    }catch(cause){notify(errorWord((cause as Error).message),'error')}
+    finally{inFlight.current.delete(id);setChanging(new Set(inFlight.current))}
   }
   async function hold(item:Appointment,key:'legal_hold'|'unresolved_issue',value:boolean){
     setError('')
@@ -257,10 +265,12 @@ function Appointments({data,tab,target=''}:{data:Bootstrap;tab:'overview'|'calen
   }
   const rows=(items:Appointment[])=>items.length?<div className="stack">{items.map(item=><article className="card appointment" key={item.id}>
     <div><strong>{item.name}</strong><p>{item.date} · {hhmm(item.start)} · <a href={'tel:'+item.mobile}>{item.mobile}</a></p>{item.email&&<p><a href={'mailto:'+item.email}>{item.email}</a></p>}</div><span className={'badge '+item.state}>{t(item.state)}</span>
-    <div className="actions">
-      {item.state==='pending'&&<><button className="button primary" onClick={()=>void change(item.id,'accepted')}>{t('accept')}</button><Confirm title={t('actionConfirm')} lang={lang} action={()=>void change(item.id,'declined')}>{t('decline')}</Confirm></>}
+    <div className="actions" aria-busy={changing.has(item.id)}>
+      <fieldset className="appointment-action-set" disabled={changing.has(item.id)}>
+      {item.state==='pending'&&<><button type="button" className="button primary" onClick={()=>void change(item.id,'accepted')}>{t(changing.has(item.id)?'sending':'accept')}</button><Confirm title={t('actionConfirm')} lang={lang} action={()=>void change(item.id,'declined')}>{t('decline')}</Confirm></>}
       {['pending','accepted'].includes(item.state)&&<Confirm title={t('cancelConfirm')} lang={lang} action={()=>void change(item.id,'cancelled')}>{t('cancel')}</Confirm>}
       {item.state==='accepted'&&<Confirm title={t('completionConfirm')} lang={lang} action={()=>void change(item.id,'completed')}>{t('markCompleted')}</Confirm>}
+      </fieldset>
     </div>
     <div className="stack">
       {item.final_status_at&&<p>{t(item.completed_at?'completedAt':'finalStatusAt')}: <time dateTime={new Date(item.final_status_at).toISOString()}>{new Intl.DateTimeFormat(lang,{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(item.final_status_at)}</time></p>}

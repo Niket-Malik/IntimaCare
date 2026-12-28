@@ -1,5 +1,7 @@
 # IntimaYucare production release and rollback
 
+For the consolidated hotfix and immediate Phase 2 rollback references, see [production polish](PRODUCTION_POLISH.md#release-scope-and-recovery).
+
 Production is the existing Cloudflare Pages gateway at `https://intimayucare.com`, with `intimacare-clinic` forwarding via `BACKEND` to `intimacare-backend`. The backend binds D1 `intimacare` as `DB` and Vite `dist` as `ASSETS`. Keep these identifiers and existing secrets. [Architecture and settings](PAGES_GATEWAY.md) · [Current release evidence](DEPLOYMENT_STATUS.md).
 
 ## Approved release procedure

@@ -5,7 +5,7 @@ The canonical production origin is `https://intimayucare.com`. Cloudflare Free P
 | Setting | Value |
 | --- | --- |
 | Pages project | `intimacare-clinic` |
-| Git repository | `Niket-Malik/IntimaCare` |
+| Git repository | `Niket-Malik/IntimaYucare` |
 | Production deployment branch | `main` (confirmed in deployment listing) |
 | Pages root / output | `pages` / `dist` |
 | Build command at last setup review | `cd .. && npm ci && npm run build:pages:approved` |
@@ -38,4 +38,4 @@ The project uses the existing free-tier resources. No paid service was activated
 
 Historical setup and migration evidence is in [Phase 1 cutover](CUSTOM_DOMAIN_CUTOVER.md), [secure migration](SECURE_DATA_MIGRATION.md) and [earlier production release](FULL_RELEASE_2026-12-19.md).
 
-The full earlier configuration inventory, original setup actions and approval stages are also preserved in [the Phase 1 checkpoint version of this guide](https://github.com/Niket-Malik/IntimaCare/blob/phase-1-intimayucare-domain-migration-complete/docs/PAGES_GATEWAY.md).
+The full earlier configuration inventory, original setup actions and approval stages are also preserved in [the Phase 1 checkpoint version of this guide](https://github.com/Niket-Malik/IntimaYucare/blob/phase-1-intimayucare-domain-migration-complete/docs/PAGES_GATEWAY.md).

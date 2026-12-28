@@ -13,8 +13,8 @@ for(const lang of ['en','hi'] as const)for(const width of [360,768,1366]){
     await expect(hours.locator('.times > div')).toHaveCount(7)
     await expect(hours.locator('.times')).toContainText('10:00')
     for(const size of [192,512]){
-      await expect(page.locator(`link[rel="icon"][sizes="${size}x${size}"]`)).toHaveAttribute('href',`/icon-${size}.png`)
-      const icon=await page.request.get(`/icon-${size}.png`)
+      await expect(page.locator(`link[rel="icon"][sizes="${size}x${size}"]`)).toHaveAttribute('href',`/icon-${size}.png?v=2`)
+      const icon=await page.request.get(`/icon-${size}.png?v=2`)
       expect(icon.status()).toBe(200)
       expect(icon.headers()['content-type']).toContain('image/png')
       const bytes=await icon.body()

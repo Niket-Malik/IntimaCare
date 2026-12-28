@@ -1,5 +1,7 @@
 # IntimaYucare patient Google Sign-In
 
+See [production polish](PRODUCTION_POLISH.md#external-and-deferred-work) for current branding follow-up; consent branding and OAuth client identifiers are separate.
+
 The production Web OAuth client is configured for `https://intimayucare.com` with callback `https://intimayucare.com/api/auth/google/callback`. Doctor password/TOTP authentication is separate. Guest booking remains available. Audience was External / In production at the last recorded Console observation. Basic scopes remain `openid`, `email`, `profile`. The current homepage, Privacy and Terms URLs are `https://intimayucare.com/en`, `https://intimayucare.com/en/privacy`, and `https://intimayucare.com/en/privacy#policy-1`. Google updated the ongoing Branding review during Phase 1. The previous consent-screen name/icon and Google approval status need owner follow-up after the redesigned website; no Console edit, review submission, scope or credential change was performed during Phase 2 release. See [OAuth evidence](OAUTH_AUDIENCE_REVIEW.md) and [current status](DEPLOYMENT_STATUS.md).
 
 ## Localhost

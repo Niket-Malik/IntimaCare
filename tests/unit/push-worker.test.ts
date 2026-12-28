@@ -22,7 +22,7 @@ describe('service worker notifications',()=>{
     await push({kind:'new',lang:'en',url:target,event:'new:test'})
     expect(shown[0].title).toBe('IntimaYucare - New Appointment')
     expect(shown[0].options.body).toBe('A new appointment request has been received. Tap to review.')
-    expect(shown[0].options.icon).toBe('/icon-192.png')
+    expect(shown[0].options.icon).toBe('/icon-192.png?v=2')
     let click:Promise<unknown>|undefined
     handlers.notificationclick({notification:{close:()=>{},data:{url:target}},waitUntil:(task:Promise<unknown>)=>{click=task}})
     await click

@@ -1,5 +1,7 @@
 # Doctor and patient Web Push
 
+See [production polish](PRODUCTION_POLISH.md#push-and-icon-behavior) for origin tracking, duplicate delivery evidence and safe retired-origin device cleanup.
+
 ## Custom-domain cutover
 
 The production origin is now `https://intimayucare.com`. Browser cookies, service workers, notification permissions, installations and push subscriptions are origin-specific. Sign in at the new host, install its PWA if desired, enable device notifications again and test delivery. Existing VAPID keys and subscriptions were preserved; old-origin deliveries may still reach old subscriptions. New-origin service-worker registration was verified, while real device delivery remains a manual check.

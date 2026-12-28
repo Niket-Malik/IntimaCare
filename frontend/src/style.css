@@ -143,7 +143,8 @@ details summary{cursor:pointer}
 .contact-actions .button{flex:1 1 auto;min-height:48px}
 .contact-chat-icon{display:inline-grid;place-items:center;flex:none}
 .contact-chat-icon svg{grid-area:1/1}
-.contact-email{margin-top:1rem}
+.contact-email{display:flex;width:fit-content;max-width:100%;margin:1rem auto 0;justify-content:center;text-align:center}
+.appointment-action-set{display:flex;flex-wrap:wrap;gap:.5rem;border:0;padding:0;margin:0;min-width:0}
 .contact-unpublished{padding-block:.6rem}
 .contact-field-error{color:#812f1f}
 [data-theme=dark] .contact-field-error{color:#ffc4b4}

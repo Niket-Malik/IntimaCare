@@ -1,8 +1,12 @@
 # IntimaYucare
 
+![IntimaYucare Logo B](frontend/public/icon-192.png)
+
 IntimaYucare is a bilingual Ayurvedic clinic appointment-request website. Patients may request appointments as guests or sign in with Google. One authorized doctor account manages booking decisions, the calendar, clinic timings, services, both doctor profiles and website content.
 
-**Production website:** [English](https://intimayucare.com/en) · [हिन्दी](https://intimayucare.com/hi). The sole canonical origin is `https://intimayucare.com`. The technically named GitHub repository `Niket-Malik/IntimaCare`, Pages project `intimacare-clinic`, backend Worker `intimacare-backend`, and D1 database `intimacare` are kept for compatibility.
+**Production website:** [English](https://intimayucare.com/en) · [हिन्दी](https://intimayucare.com/hi). The sole canonical origin is `https://intimayucare.com`. The [GitHub repository](https://github.com/Niket-Malik/IntimaYucare) is IntimaYucare. The existing Pages project `intimacare-clinic`, backend Worker `intimacare-backend`, and D1 database `intimacare` are kept for compatibility.
+
+[Production polish and repository identity](docs/PRODUCTION_POLISH.md) documents the hotfix and compatibility exceptions.
 
 ## Local development
 
