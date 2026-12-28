@@ -1,8 +1,8 @@
-const CACHE='intimacare-public-v6'
+const CACHE='intimacare-public-v7'
 const OFFLINE='/offline.html'
-const localAssets=/^\/(assets\/[^/]+|icon(?:-\d+)?\.(svg|png)|hero-\d+\.(?:webp|avif)|manifest\.webmanifest|brand-mark\.svg)$/
+const localAssets=/^\/(assets\/[^/]+|icon(?:-\d+)?\.(svg|png)|hero-\d+\.(?:webp|avif)|favicon\.(?:svg|ico)|manifest\.webmanifest|brand-mark\.svg)$/
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([OFFLINE,'/icon-192.png'])))
+  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([OFFLINE,'/icon-192.png?v=2'])))
 })
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
@@ -21,8 +21,8 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE)
     const cached=await cache.match(request)
-    if(cached)return cached
-    const response=await fetch(request)
+    if(cached&&url.pathname!=='/manifest.webmanifest')return cached
+    const response=await fetch(request).catch(error=>{if(cached)return cached;throw error})
     if(response.ok)await cache.put(request,response.clone())
     return response
   })())
@@ -52,7 +52,7 @@ self.addEventListener('push',event=>{
     const target=safeNotificationPath(message.url??'/'+lang+'/portal')
     const tag='intimacare-'+(typeof message.event==='string'?message.event.slice(0,160):'update')
     if((await self.registration.getNotifications({tag})).length)return
-    await self.registration.showNotification(title,{body,icon:'/icon-192.png',badge:'/icon-192.png',tag,data:{url:target}})
+    await self.registration.showNotification(title,{body,icon:'/icon-192.png?v=2',badge:'/icon-192.png?v=2',tag,data:{url:target}})
   })())
 })
 self.addEventListener('notificationclick',event=>{

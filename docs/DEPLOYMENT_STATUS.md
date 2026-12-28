@@ -1,5 +1,7 @@
 # IntimaYucare deployment status and remaining work
 
+See [production polish](PRODUCTION_POLISH.md) for the latest consolidated hotfix, repository rename, and validation/production receipt.
+
 ## Current release (28 December 2026)
 
 Production origin: `https://intimayucare.com`. The owner approved the Phase 2 release of source `9c61a491394da3b03c7dbd2ddb5c1eb6610e821c` and documentation updates. **Release deployed and public smoke verification passed.** Application release commit `4283249e86277bc21214e42d913b44b36e73005c`, Pages production deployment `3d456e2a-5e95-40e1-89ef-1754295ca238`, Worker active version `086460dd-6212-476e-b48c-9deb65a43011` (100%). See [Phase 2 release](PHASE_2_REDESIGN.md) for commit/deployment references and the [release and recovery procedure](DEPLOYMENT_GUIDE.md).

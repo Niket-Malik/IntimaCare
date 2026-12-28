@@ -48,7 +48,7 @@ app.get('/',c=>{
 })
 app.get('*',async c=>{
   const path=c.req.path
-  if(/^\/(?:assets\/|(?:hero-[\d]+\.(?:webp|avif)|icon(?:-\d+)?\.(?:svg|png)|google-sign-in\.png|brand-mark\.svg|manifest\.webmanifest|sw\.js|offline\.html)$)/.test(path)){
+  if(/^\/(?:assets\/|(?:hero-[\d]+\.(?:webp|avif)|icon(?:-\d+)?\.(?:svg|png)|favicon\.(?:ico|svg)|google-sign-in\.png|brand-mark\.svg|manifest\.webmanifest|sw\.js|offline\.html)$)/.test(path)){
     const response=await c.env.ASSETS.fetch(c.req.raw)
     if(path.startsWith('/assets/') && response.ok)c.header('Cache-Control','public, max-age=31536000, immutable')
     if(path==='/sw.js')c.header('Cache-Control','no-cache')
@@ -78,13 +78,12 @@ app.get('*',async c=>{
   const title=page===''?settings.clinicName[lang]+' | '+tr(lang,'label'):tr(lang,known||restricted?page as Word: 'notFound')+' | '+settings.clinicName[lang]
   const url=origin+'/'+lang+(page?'/'+page:'')
   const suffix=page?'/'+page:''
-  const descriptions:Record<string,Word>={doctor:'doctorSub',hours:'hoursSub',faq:'faq',privacy:'privacy'}
+  const descriptions:Record<string,Word>={doctor:'doctorSub',hours:'hoursSub',faq:'seoFaq',privacy:'seoPrivacy'}
   const catalog=page==='services'||page===''?settings.services.filter(service=>service.category==='men'):[]
-  const serviceNames=catalog.map(service=>service.title[lang]).filter(Boolean).join(' · ')
-  const generalDescription=descriptions[page]?tr(lang,descriptions[page])+' · '+settings.seo[lang]:settings.seo[lang]
-  const pageDescription=page==='contact'?tr(lang,'contactSeo'):page==='services'?tr(lang,'servicesSub'):generalDescription
+  const generalDescription=descriptions[page]?tr(lang,descriptions[page]):settings.seo[lang]
+  const pageDescription=page==='contact'?tr(lang,'contactSeo'):page==='services'?tr(lang,'seoServices'):generalDescription
   // Keep homepage search copy concise even when saved general SEO mentions hours.
-  const description=page===''?tr(lang,'homeSeo'):(serviceNames?pageDescription+' '+serviceNames:pageDescription).slice(0,240)
+  const description=page===''?tr(lang,'homeSeo'):pageDescription
   let metadata='<title>'+html(title)+'</title><meta name="description" content="'+html(description)+'">'
   if(known){
     const clinicName=settings.clinicName[lang]
@@ -105,7 +104,7 @@ app.get('*',async c=>{
         ...(contactPoints.length?{contactPoint:contactPoints}:{}),...(settings.email?{email:settings.email}:{})},
     }:siteSchema
     metadata+='<link rel="canonical" href="'+html(url)+'">'+['en','hi','x-default'].map(locale=>'<link rel="alternate" hreflang="'+locale+'" href="'+html(origin+'/'+(locale==='hi'?'hi':'en')+suffix)+'">').join('')
-    metadata+='<meta property="og:type" content="website"><meta property="og:url" content="'+html(url)+'"><meta property="og:title" content="'+html(title)+'"><meta property="og:description" content="'+html(description)+'"><meta property="og:image" content="'+html(origin+'/hero-1100.webp')+'"><meta name="twitter:card" content="summary_large_image">'
+    metadata+='<meta property="og:type" content="website"><meta property="og:url" content="'+html(url)+'"><meta property="og:title" content="'+html(title)+'"><meta property="og:description" content="'+html(description)+'"><meta property="og:image" content="'+html(origin+'/hero-1100.webp')+'"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="IntimaYucare"><meta name="twitter:title" content="'+html(title)+'"><meta name="twitter:description" content="'+html(description)+'"><meta name="twitter:image" content="'+html(origin+'/hero-1100.webp')+'">'
     metadata+='<script type="application/ld+json">'+serialized(schema)+'</script>'
     if(catalog.length){
       const list={

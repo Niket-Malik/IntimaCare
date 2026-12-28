@@ -1,5 +1,7 @@
 # Visual assets
 
+See [production polish](PRODUCTION_POLISH.md#push-and-icon-behavior) for versioned icons and favicon/PWA cache behavior.
+
 Production uses `https://intimayucare.com`. The approved Logo B and hero are deployed through the built Worker assets; see the [Phase 2 release record](PHASE_2_REDESIGN.md) for the actual deployment and smoke receipt.
 
 The Phase 2 editorial homepage still life was generated in the approved Figma design. Its original raster was exported and converted locally into responsive WebP and AVIF assets (600 and 1100 pixels wide). It depicts a ceramic vessel, greenery and sage linen; it contains no patient or doctor imagery.

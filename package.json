@@ -1,5 +1,5 @@
 {
-  "name": "intimacare",
+  "name": "intimayucare",
   "private": true,
   "type": "module",
   "scripts": {
@@ -50,5 +50,12 @@
     "vite": "^7",
     "vitest": "^4",
     "wrangler": "^4"
-  }
+  },
+  "description": "Bilingual Ayurvedic clinic website and appointment portal",
+  "homepage": "https://intimayucare.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Niket-Malik/IntimaYucare.git"
+  },
+  "license": "MIT"
 }

@@ -1,5 +1,7 @@
 # Doctor guide
 
+Appointment decisions show a loading state and localized result toast; see [production polish](PRODUCTION_POLISH.md#appointment-decisions).
+
 IntimaYucare uses [the existing dashboard](https://intimayucare.com/en/dashboard), reached through the single authorized doctor account. After Phase 2, the owner will personally verify login and restore the correct existing doctor photos. Do not perform these as part of deployment smoke checks.
 
 Website Content groups services into Men, Women and Couples. Edit each topic's English/Hindi title, short description and detail, then save. Both public service views read that same saved catalog. Women/Couples entries are suggested consultation topics for clinic review, not treatment or outcome promises. The service editor supports up to 12 entries per category. Titles and short descriptions must be filled in both English and Hindi; detailed descriptions are optional. Complete or remove the current blank entry to enable another Add in that category. The Why Choose copy is editable separately.

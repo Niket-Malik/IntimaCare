@@ -134,7 +134,7 @@ try{
   if(attempts.results.length!==1||attempts.results[0].state_hash!=='login-state')throw new Error('The migration must discard linking attempts and retain normal logins.')
   const migrated=JSON.parse((await database.prepare('SELECT data FROM content WHERE id=1').first()).data)
   if(migrated.duration!==30||migrated.services.length!==4)throw new Error('Service migration did not preserve clinic settings and replace the demo catalog.')
-  console.log('IntimaCare OAuth test Worker is ready.')
+  console.log('IntimaYucare OAuth test Worker is ready.')
 }catch(error){
   await simulator.dispose()
   throw error

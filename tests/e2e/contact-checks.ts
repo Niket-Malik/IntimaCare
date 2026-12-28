@@ -9,7 +9,7 @@ export async function checkContactSettings(editor:Page,doctor:APIRequestContext,
   const update=(settings:Clinic)=>doctor.put('/api/doctor/content',{data:settings})
   const legacyAddress='Contact test street'
   const localizedAddress={en:legacyAddress,hi:legacyAddress}
-  expect((await update({...original,address:localizedAddress,city:localizedAddress,seo:localizedAddress})).ok()).toBeTruthy()
+  expect((await update({...original,address:localizedAddress,city:localizedAddress,seo:localizedAddress,email:'contact@example.test'})).ok()).toBeTruthy()
   const visitor=await editor.context().newPage()
   const section=visitor.locator('main .contact-page')
   const sectionStyle=()=>section.evaluate(root=>{
@@ -55,6 +55,10 @@ export async function checkContactSettings(editor:Page,doctor:APIRequestContext,
       await visitor.setViewportSize({width,height})
       for(const lang of ['en','hi']){
         await visitor.goto(origin+'/'+lang+'/contact')
+        const email=visitor.locator('.contact-email')
+        await expect(email).toBeVisible()
+        const centered=await email.evaluate(element=>{const link=element.getBoundingClientRect(),parent=element.parentElement!.getBoundingClientRect();return Math.abs(link.left+link.width/2-parent.left-parent.width/2)<2})
+        expect(centered).toBe(true)
         const cards=visitor.locator('main .contact-number-card')
         const labels=lang==='en'?['Primary Contact Number','Secondary Contact Number']:['मुख्य संपर्क नंबर','दूसरा संपर्क नंबर']
         const call=lang==='en'?'Call Now':'अभी फ़ोन करें'

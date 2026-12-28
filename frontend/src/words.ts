@@ -250,6 +250,10 @@ invalid|Check the entered details and try again.|दी गई जानका�
 credentials|Check your sign-in details or code.|लॉग इन की जानकारी या कोड जाँचें।
 twoFactor|Enter your authenticator or recovery code to sign in.|लॉग इन के लिए ऑथेंटिकेटर या रिकवरी कोड भरें।
 accountExists|This account cannot be created. Try signing in or contact the clinic.|खाता नहीं बन सका। लॉग इन करें या क्लिनिक से संपर्क करें।
+appointmentUpdated|Appointment status updated.|अपॉइंटमेंट की स्थिति अपडेट हो गई।
+seoServices|Browse IntimaYucare consultation topics for men, women and couples, and choose an online appointment request.|IntimaYucare में पुरुषों, महिलाओं और दंपतियों के लिए परामर्श विषय देखें और ऑनलाइन अपॉइंटमेंट का अनुरोध करें।
+seoFaq|Find answers about appointments and clinic services at IntimaYucare.|IntimaYucare में अपॉइंटमेंट और क्लिनिक सेवाओं से जुड़े सवालों के जवाब जानें।
+seoPrivacy|Read IntimaYucare’s privacy policy and terms of website use.|IntimaYucare की गोपनीयता नीति और वेबसाइट उपयोग की शर्तें पढ़ें।
 scheduleError|That time is outside current consultation hours. Choose a different time.|वह समय मौजूदा परामर्श समय में नहीं है। दूसरा समय चुनें।
 conflict|This request conflicts with another change or appointment. Refresh and review the schedule.|इस अनुरोध का किसी बदलाव या अपॉइंटमेंट से टकराव है। पेज ताज़ा करके समय देखें।
 duplicate|The request already exists or changed.|अनुरोध पहले से है या बदल गया है।

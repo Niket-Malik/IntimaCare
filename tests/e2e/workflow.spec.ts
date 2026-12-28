@@ -121,6 +121,19 @@ test('doctor and patient workflow with authorization and atomic conflict checks'
     const opposite=history.items[0].state==='accepted'?'declined':'accepted'
     expect((await doctor.post('/api/doctor/appointments/'+otherRequest.id,{data:{state:opposite}})).ok()).toBeTruthy()
     await expect.poll(async()=>new Set((await receivedPush()).filter(message=>['accepted','declined'].includes(message.data.kind)).map(message=>message.data.kind)).size).toBe(2)
+    const uiBooking={...booking('UI Acceptance Fixture','9876500009'),start:750}
+    expect((await other.post('/api/book',{data:uiBooking})).status()).toBe(201)
+    const uiRequest=(await (await other.get('/api/history')).json()).items.find((item:{name:string})=>item.name===uiBooking.name)
+    const uiContext=await browser.newContext({storageState:await doctor.storageState()})
+    try{
+      const page=await uiContext.newPage()
+      await page.goto('/en/dashboard#appointment='+uiRequest.id)
+      const card=page.locator('.appointment').filter({hasText:uiBooking.name})
+      await card.getByRole('button',{name:'Accept',exact:true}).click()
+      await expect(card.locator('.badge')).toHaveText('Accepted')
+      expect((await (await doctor.get('/api/doctor/appointments/'+uiRequest.id)).json()).item.state).toBe('accepted')
+      await expect.poll(async()=>(await receivedPush()).filter(message=>message.data.kind==='accepted'&&message.data.event.includes(uiRequest.id)).length).toBe(1)
+    }finally{await uiContext.close()}
     const csv=await doctor.get('/api/doctor/export')
     expect(await csv.text()).toContain('"\'=Test Guest"')
     const walk={...booking('Walk-in demo','9876500004'),start:660}

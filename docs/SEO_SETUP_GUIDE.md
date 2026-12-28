@@ -1,5 +1,7 @@
 # IntimaYucare search and sitemap setup
 
+See [production polish](PRODUCTION_POLISH.md#public-metadata) for updated metadata and the restrained recrawl plan.
+
 The current Search Console Domain Property is [intimayucare.com](https://search.google.com/search-console?resource_id=sc-domain%3Aintimayucare.com). DNS TXT ownership was confirmed on 27 December 2026 and the sitemap processed successfully with **14 discovered public URLs**. The owner subsequently confirmed `/en` indexed. Leave the existing TXT and earlier verification binding intact. Remaining actual Google index status is unverified. [Dated evidence](SEARCH_CONSOLE_STATUS.md).
 
 - [robots.txt](https://intimayucare.com/robots.txt) and [sitemap.xml](https://intimayucare.com/sitemap.xml) use the sole canonical origin. The seven public routes in each language are home, doctor, services, hours, contact, FAQ and privacy (including Terms). No individual private booking, login, portal or dashboard URLs belong in the sitemap.

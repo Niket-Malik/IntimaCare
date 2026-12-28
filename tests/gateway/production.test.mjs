@@ -120,7 +120,7 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
       assert.ok(html.includes('<meta name="description" content="'+homeDescription+'">'))
       assert.ok(html.includes('<meta property="og:description" content="'+homeDescription+'">'))
       assert.match(html,/<section class="band section" data-nosnippet=""><div class="wrap"><h2>/)
-      for(const size of [192,512])assert.ok(html.includes('<link rel="icon" href="/icon-'+size+'.png" type="image/png" sizes="'+size+'x'+size+'">'))
+      for(const size of [192,512])assert.ok(html.includes('<link rel="icon" href="/icon-'+size+'.png?v=2" type="image/png" sizes="'+size+'x'+size+'">'))
       const bootstrapData=JSON.parse(html.match(/<script id="bootstrap" type="application\/json">([\s\S]*?)<\/script>/)[1])
       assert.equal(bootstrapData.clinic.notice[lang],lang==='en'?'Demo clinic. Hours are sample data. Use test information only.':'यह डेमो क्लिनिक है। समय उदाहरण के लिए है। केवल परीक्षण की जानकारी दें।','Production must retain its configured notice')
       assert.equal(response.headers.has('X-Robots-Tag'),false)
@@ -156,6 +156,8 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
     assert.equal(manifest.scope,'/')
     assert.equal(manifest.start_url,'/')
     assert.equal((await request('/icon-192.png')).status,200)
+    for(const asset of ['/favicon.svg','/favicon.ico','/icon-192.png?v=2','/icon-512.png?v=2'])assert.equal((await request(asset)).status,200,asset)
+    assert.equal(manifest.name,'IntimaYucare')
 
     const setup={key:bootstrap,name:'Gateway Fixture Doctor',email:'gateway-doctor@example.test',password:'Gateway fixture password 2026!'}
     const secret=(await(await request('/api/setup',{body:setup})).json()).secret
