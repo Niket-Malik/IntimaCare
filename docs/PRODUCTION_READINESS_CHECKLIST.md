@@ -1,5 +1,7 @@
 # Readiness checklist — latest recorded status
 
+Phase 2 branch: [approved redesign and release notes](PHASE_2_REDESIGN.md). The records below describe earlier production observations; the Phase 2 code still requires production release approval. Existing OAuth branding verification remains a separate Google process.
+
 ## Custom-domain follow-up
 
 - [x] New apex domain live over HTTPS; old application origin retired; local checks and public browser checks passed.

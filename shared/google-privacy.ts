@@ -3,7 +3,7 @@ import type {Clinic} from './validation'
 // Clinic-approved operational policy, not a claim of automatic deletion or backup expiry.
 export const googlePrivacy={
   en:`Google Sign-In
-IntimaCare receives your Google account identifier, email, confirmation that the email is verified, and your name when provided. We use these to create your patient account, recognize returning sign-ins, display your account name and connect signed-in appointment requests to your history. Booking contact details are collected separately. We do not receive your Google password or request access to Gmail, Drive, contacts or calendar.
+IntimaYucare receives your Google account identifier, email, confirmation that the email is verified, and your name when provided. We use these to create your patient account, recognize returning sign-ins, display your account name and connect signed-in appointment requests to your history. Booking contact details are collected separately. We do not receive your Google password or request access to Gmail, Drive, contacts or calendar.
 
 Storage and access
 Your account identifier, email and name are stored in Cloudflare D1 with an internal patient ID and creation date. Google profile photos and authentication tokens are not saved in the account database. Tokens are processed temporarily to verify sign-in. Patient sessions last up to seven days; signing out ends the current session, not the account or appointments. Account-data access is limited to the treating doctor and specifically authorized clinic staff/operators.
@@ -17,7 +17,7 @@ Google-linked account data is kept while the account is active. For a verified d
 Privacy contact and backups
 Use the phone or WhatsApp on our Contact page for access, correction or deletion requests. The clinic verifies identity through registered email/phone, or the guest's private booking link. Never send passwords or TOTP codes. The target is acknowledgement within seven working days and action within 30 calendar days, subject to the stated exceptions. Encrypted backups are for recovery. Deleted information may remain until its backup is replaced or removed during routine rotation; no fixed backup-expiry period is promised.`,
   hi:`Google से साइन इन
-IntimaCare को आपके Google खाते की पहचान संख्या, ईमेल, ईमेल सत्यापित होने की पुष्टि और उपलब्ध होने पर नाम मिलता है। इनसे मरीज़ खाता बनाया जाता है, अगली बार उसी खाते को पहचाना जाता है, नाम दिखाया जाता है और लॉग इन करके भेजे गए अपॉइंटमेंट अनुरोध हिस्ट्री से जोड़े जाते हैं। बुकिंग के संपर्क विवरण अलग लिए जाते हैं। हमें आपका Google पासवर्ड नहीं मिलता और हम Gmail, Drive, संपर्कों या कैलेंडर की अनुमति नहीं माँगते।
+IntimaYucare को आपके Google खाते की पहचान संख्या, ईमेल, ईमेल सत्यापित होने की पुष्टि और उपलब्ध होने पर नाम मिलता है। इनसे मरीज़ खाता बनाया जाता है, अगली बार उसी खाते को पहचाना जाता है, नाम दिखाया जाता है और लॉग इन करके भेजे गए अपॉइंटमेंट अनुरोध हिस्ट्री से जोड़े जाते हैं। बुकिंग के संपर्क विवरण अलग लिए जाते हैं। हमें आपका Google पासवर्ड नहीं मिलता और हम Gmail, Drive, संपर्कों या कैलेंडर की अनुमति नहीं माँगते।
 
 जानकारी रखना और पहुँच
 खाते की पहचान संख्या, ईमेल और नाम Cloudflare D1 में आंतरिक मरीज़ पहचान संख्या और खाता बनने की तारीख के साथ रहते हैं। Google प्रोफ़ाइल फ़ोटो और प्रमाणीकरण टोकन खाते के डेटाबेस में नहीं रखे जाते। साइन-इन जाँचने के लिए टोकन अस्थायी रूप से प्रोसेस होते हैं। मरीज़ का सत्र अधिकतम सात दिन रहता है। साइन आउट से मौजूदा सत्र समाप्त होता है, खाता या अपॉइंटमेंट नहीं मिटते। खाते की जानकारी तक पहुँच इलाज करने वाले डॉक्टर और विशेष रूप से अधिकृत क्लिनिक कर्मचारियों/संचालकों तक सीमित है।

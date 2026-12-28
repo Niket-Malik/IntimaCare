@@ -4,6 +4,7 @@ import type { Bootstrap } from '../../shared/clinic'
 import { api } from './client'
 import { Notice } from './ui'
 import { tr, type Word } from './words'
+import { url } from './public'
 
 const callbackErrors=new Set(['googleFailed','googleCancelled','googleUnavailable'])
 
@@ -38,10 +39,12 @@ export default function GoogleSignIn({data:{lang}}:{data:Bootstrap}){
   }
   return <section className="wrap section narrow"><div className="card form-card">
     <span className="icon-tile"><LockKeyhole size={24}/></span><h1>{t('login')}</h1>
+    <p className="auth-intro">{t('loginIntro')}</p>
     <form className="stack" onSubmit={start}>
       <Notice lang={lang} error={error}/>
       <button className="google-sign-in" disabled={busy}><img src="/google-sign-in.png" alt="" width="18" height="18"/>{t('googleContinue')}</button>
       {busy&&<p role="status">{t('sending')}</p>}
     </form>
+    <div className="auth-alternative"><p>{t('loginGuest')}</p><a className="button outline" href={url(lang,'book')}>{t('book')}</a></div>
   </div></section>
 }

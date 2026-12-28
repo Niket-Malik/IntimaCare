@@ -25,6 +25,8 @@ faq|FAQs|आम सवाल
 privacy|Privacy & Terms|गोपनीयता और शर्तें
 book|Book Appointment|अपॉइंटमेंट बुक करें
 login|Sign in|लॉग इन करें
+loginIntro|View your appointment history and updates.|अपनी अपॉइंटमेंट हिस्ट्री और अपडेट देखें।
+loginGuest|Guest appointment booking is also available.|बिना खाते के भी अपॉइंटमेंट बुक कर सकते हैं।
 navLogin|Login|लॉग इन
 navAccount|My Account|मेरा खाता
 doctor-login|Doctor sign in|डॉक्टर लॉग इन
@@ -45,11 +47,11 @@ bilingual|English & Hindi support|अंग्रेज़ी और हिन�
 visit|PLAN YOUR VISIT|मुलाकात की योजना
 visitTitle|How can we help you?|हम आपकी कैसे मदद कर सकते हैं?
 servicesSub|Consultations for sexual and reproductive health.|यौन और प्रजनन स्वास्थ्य के लिए परामर्श।
-homeSeo|Explore IntimaCare’s Ayurvedic consultation services for men, women and couples, and request an appointment online.|पुरुषों, महिलाओं और दंपतियों के लिए इंटिमाकेयर की आयुर्वेदिक परामर्श सेवाएँ जानें और ऑनलाइन अपॉइंटमेंट का अनुरोध करें।
+homeSeo|Explore IntimaYucare’s Ayurvedic consultation services for men, women and couples, and request an appointment online.|पुरुषों, महिलाओं और दंपतियों के लिए IntimaYucare की आयुर्वेदिक परामर्श सेवाएँ जानें और ऑनलाइन अपॉइंटमेंट का अनुरोध करें।
 doctorSub|Get to know our Ayurvedic doctors.|हमारे आयुर्वेदिक डॉक्टरों के बारे में जानें।
 hoursSub|Check our timings and consultation fees.|क्लिनिक का समय और परामर्श शुल्क देखें।
 contactSub|Find out how to reach the clinic.|क्लिनिक से संपर्क करने का तरीका जानें।
-contactSeo|Contact IntimaCare by phone or WhatsApp.|फ़ोन या WhatsApp से इंटिमाकेयर से संपर्क करें।
+contactSeo|Contact IntimaYucare by phone or WhatsApp.|फ़ोन या WhatsApp से IntimaYucare से संपर्क करें।
 primaryContact|Primary Contact Number|मुख्य संपर्क नंबर
 secondaryContact|Secondary Contact Number|दूसरा संपर्क नंबर
 callNow|Call Now|अभी फ़ोन करें
@@ -69,7 +71,7 @@ confirm|Wait for confirmation|पुष्टि का इंतज़ार �
 confirmInfo|The clinic reviews your request before confirming the visit.|मुलाकात की पुष्टि से पहले क्लिनिक आपका अनुरोध देखेगा।
 about|About Ayurveda|आयुर्वेद के बारे में
 aboutText|Ayurveda is a traditional system of health care originating in India. A consultation gives you time to discuss your needs with your doctor.|आयुर्वेद भारत की एक पारंपरिक स्वास्थ्य पद्धति है। परामर्श में आप अपनी ज़रूरतों पर डॉक्टर से बात कर सकते हैं।
-why|Why choose IntimaCare?|इंटिमाकेयर क्यों चुनें?
+why|Why choose IntimaYucare?|IntimaYucare क्यों चुनें?
 consultations|Consultation hours|परामर्श का समय
 opening|Opening hours|खुलने का समय
 closed|Closed|बंद
@@ -87,7 +89,7 @@ approach|Consultation approach|परामर्श का तरीका
 achievement|Achievements|उपलब्धियाँ
 photoPending|Doctor photo pending verification|डॉक्टर की फ़ोटो की पुष्टि बाकी है
 more|Learn more|और जानें
-install|Install IntimaCare|इंटिमाकेयर इंस्टॉल करें
+install|Install IntimaYucare|IntimaYucare इंस्टॉल करें
 installInfo|Select Install from the address bar or browser menu. On iPhone, use Share, then Add to Home Screen.|पता बार या मेनू से इंस्टॉल चुनें। iPhone पर शेयर से होम स्क्रीन पर जोड़ें चुनें।
 notFound|Page not found|पेज नहीं मिला
 textSize|Text size|अक्षरों का आकार
@@ -175,7 +177,7 @@ pushPermissionRequired|The browser blocked push registration. Allow notification
 pushTestQueued|The push service accepted the test. Check this device’s notifications.|पुश सेवा ने परीक्षण स्वीकार किया। इस डिवाइस की सूचनाएँ देखें।
 pushTestFailed|The push service could not accept the test. Try enabling notifications again.|पुश सेवा परीक्षण स्वीकार नहीं कर सकी। सूचनाएँ फिर चालू करने की कोशिश करें।
 pushAllAppointments|Show all appointments|सभी अपॉइंटमेंट देखें
-pushInstallHelp|Enable notifications on each device. On iPhone or iPad, add IntimaCare to the Home Screen, open the installed app, then enable notifications. On Windows or Android, allow notifications in your browser. Delivery also depends on device and browser settings.|हर डिवाइस पर सूचनाएँ चालू करें। iPhone या iPad पर इंटिमाकेयर को होम स्क्रीन पर जोड़ें, इंस्टॉल ऐप खोलें और सूचनाएँ चालू करें। Windows या Android पर ब्राउज़र में अनुमति दें। सूचनाएँ मिलने के लिए डिवाइस और ब्राउज़र की सेटिंग भी सही होनी चाहिए।
+pushInstallHelp|Enable notifications on each device. On iPhone or iPad, add IntimaYucare to the Home Screen, open the installed app, then enable notifications. On Windows or Android, allow notifications in your browser. Delivery also depends on device and browser settings.|हर डिवाइस पर सूचनाएँ चालू करें। iPhone या iPad पर IntimaYucare को होम स्क्रीन पर जोड़ें, इंस्टॉल ऐप खोलें और सूचनाएँ चालू करें। Windows या Android पर ब्राउज़र में अनुमति दें। सूचनाएँ मिलने के लिए डिवाइस और ब्राउज़र की सेटिंग भी सही होनी चाहिए।
 noBookings|You have no appointment requests yet.|अभी कोई अपॉइंटमेंट अनुरोध नहीं है।
 cancel|Cancel appointment|अपॉइंटमेंट रद्द करें
 cancelConfirm|Cancel this appointment?|यह अपॉइंटमेंट रद्द करें?
@@ -185,7 +187,7 @@ accepted|Accepted|स्वीकृत
 declined|Declined|अस्वीकृत
 cancelled|Cancelled|रद्द
 pushWorkerUnavailable|Notification service worker is not ready. Reload the page while online and try again.|सूचनाओं का सर्विस वर्कर तैयार नहीं है। इंटरनेट चालू रखकर पेज फिर लोड करें और कोशिश करें।
-pushAppPermissionRequired|Notifications are blocked for the installed app. On Android, check App info → Notifications for IntimaCare and its browser, allow notifications, then reopen the app and try again.|इंस्टॉल ऐप की सूचनाएँ बंद हैं। Android में IntimaCare और उसके ब्राउज़र के App info → Notifications में अनुमति दें। फिर ऐप दोबारा खोलकर कोशिश करें।
+pushAppPermissionRequired|Notifications are blocked for the installed app. On Android, check App info → Notifications for IntimaYucare and its browser, allow notifications, then reopen the app and try again.|इंस्टॉल ऐप की सूचनाएँ बंद हैं। Android में IntimaYucare और उसके ब्राउज़र के App info → Notifications में अनुमति दें। फिर ऐप दोबारा खोलकर कोशिश करें।
 pushPermissionDismissed|Notification permission was not granted. You can enable it later.|सूचनाओं की अनुमति नहीं दी गई। आप इसे बाद में चालू कर सकते हैं।
 pushServerError|Could not save notification settings on the server. Please try again.|सर्वर पर सूचना सेटिंग सहेजी नहीं जा सकी। फिर कोशिश करें।
 pushAccountConflict|This browser is subscribed to another account. Use a separate browser profile for this account.|यह ब्राउज़र दूसरे खाते की सूचनाओं से जुड़ा है। इस खाते के लिए अलग ब्राउज़र प्रोफ़ाइल इस्तेमाल करें।

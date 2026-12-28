@@ -1,13 +1,13 @@
 {
   "id": "/en",
-  "name": "IntimaCare",
-  "short_name": "IntimaCare",
+  "name": "IntimaYucare",
+  "short_name": "IntimaYucare",
   "description": "Ayurvedic clinic appointment requests",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f6ef",
-  "theme_color": "#234b35",
+  "background_color": "#F9F6EF",
+  "theme_color": "#125A55",
   "icons": [
     {
       "src": "/icon-192.png",

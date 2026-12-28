@@ -236,7 +236,7 @@ async function listing(c:Ctx,exporting=false){
   if(list.results.length>=pageSize)return failure(c,'exportRange',400)
   await audit(c.env.DB,c.get('user')!.id,'csv_export').run()
   const rows=list.results.map(a=>[a.date,hhmm(a.start),a.name,a.mobile,a.state].map(csv).join(','))
-  return c.body(['Date,Time,Name,Mobile,State',...rows].join('\r\n'),200,{'Content-Type':'text/csv; charset=UTF-8','Content-Disposition':'attachment; filename="intimacare-appointments.csv"'})
+  return c.body(['Date,Time,Name,Mobile,State',...rows].join('\r\n'),200,{'Content-Type':'text/csv; charset=UTF-8','Content-Disposition':'attachment; filename="intimayucare-appointments.csv"'})
 }
 api.get('/doctor/appointments',c=>listing(c))
 api.get('/doctor/appointments/:id',async c=>{

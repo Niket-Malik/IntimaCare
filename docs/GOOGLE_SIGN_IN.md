@@ -1,5 +1,7 @@
 # Google Sign-In
 
+Phase 2 branch: [approved redesign and release notes](PHASE_2_REDESIGN.md). The records below describe earlier production observations; the Phase 2 code still requires production release approval. Existing OAuth branding verification remains a separate Google process.
+
 ## Current production host — 27 December 2026
 
 Use `https://intimayucare.com` and callback `https://intimayucare.com/api/auth/google/callback`. The existing production client was saved with these exact entries and the obsolete origin/callback removed. Branding homepage, privacy and Terms links and authorized domain use the new host. Google updated the ongoing review; new-origin ownership and live sign-in need confirmation. Credentials and scopes were preserved. The records below predate cutover. See [cutover](CUSTOM_DOMAIN_CUTOVER.md).

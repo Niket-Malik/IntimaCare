@@ -188,7 +188,8 @@ function Patient({data}:{data:Bootstrap}){
   return <section className="wrap section patient-page"><h1>{guest?t('guest'):viewer?t('welcome')+', '+viewer.name:t('portal')}</h1>
     {!guest&&viewer&&<div className="actions"><BookLink lang={lang}/><a className="button outline" href={url(lang,'contact')}>{t('contactClinic')}</a><button className="button outline" onClick={()=>void signOut()}>{t('logout')}</button></div>}
     <Notice lang={lang} error={error}/>
-    {loading?<p role="status" className="skeleton">{t('sending')}</p>:<div className="stack"><h2 id={guest?undefined:'history'} tabIndex={-1}>{guest?t('guest'):t('history')}</h2>
+    <div className={guest?'stack':'patient-layout'}>
+    {loading?<p role="status" className="skeleton">{t('sending')}</p>:<div className="card stack"><h2 id={guest?undefined:'history'} tabIndex={-1}>{guest?t('guest'):t('history')}</h2>
       {!items.length&&!error&&<p className="card">{t('noBookings')}</p>}
       {items.map(item=><article className="card appointment" key={item.id}><div><strong>{item.date} · {hhmm(item.start)}</strong><p>{item.name}</p></div><span className={'badge '+item.state}>{t(item.state)}</span>{canCancel(item,clinic.cancelHours)&&<Confirm lang={lang} title={t('cancelConfirm')} action={()=>void cancel(item)}>{t('cancel')}</Confirm>}</article>)}
     </div>}
@@ -196,6 +197,7 @@ function Patient({data}:{data:Bootstrap}){
       {items.slice().sort((a,b)=>b.updated_at-a.updated_at).slice(0,5).map(item=><p key={item.id}>{t('update')} · {item.date} · {t(item.state)}</p>)}
       <PatientNotifications data={data}/>
     </section>}
+    </div>
   </section>
 }
 export default function Private(props:{data:Bootstrap;guide:(word:Word)=>void}){

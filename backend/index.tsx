@@ -48,7 +48,7 @@ app.get('/',c=>{
 })
 app.get('*',async c=>{
   const path=c.req.path
-  if(/^\/(?:assets\/|(?:hero-[\d]+\.(?:webp|avif)|icon(?:-\d+)?\.(?:svg|png)|google-sign-in\.png|manifest\.webmanifest|sw\.js|offline\.html)$)/.test(path)){
+  if(/^\/(?:assets\/|(?:hero-[\d]+\.(?:webp|avif)|icon(?:-\d+)?\.(?:svg|png)|google-sign-in\.png|brand-mark\.svg|manifest\.webmanifest|sw\.js|offline\.html)$)/.test(path)){
     const response=await c.env.ASSETS.fetch(c.req.raw)
     if(path.startsWith('/assets/') && response.ok)c.header('Cache-Control','public, max-age=31536000, immutable')
     if(path==='/sw.js')c.header('Cache-Control','no-cache')
@@ -147,6 +147,6 @@ app.onError((error,c)=>{
     if(error instanceof SyntaxError)return c.json({error:'invalid'},400)
     return c.json({error:'unavailable'},503)
   }
-  return c.text('IntimaCare is temporarily unavailable. / इंटिमाकेयर अभी उपलब्ध नहीं है।',503)
+  return c.text('IntimaYucare is temporarily unavailable. / IntimaYucare अभी उपलब्ध नहीं है।',503)
 })
 export default app

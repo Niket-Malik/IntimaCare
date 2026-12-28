@@ -1,5 +1,7 @@
 # Deployment status and remaining work
 
+Phase 2 branch: [approved redesign and release notes](PHASE_2_REDESIGN.md). The records below describe earlier production observations; the Phase 2 code still requires production release approval. Existing OAuth branding verification remains a separate Google process.
+
 ## Custom-domain cutover — 27 December 2026
 
 The sole production website is [intimayucare.com](https://intimayucare.com/en). See [cutover evidence and rollback](CUSTOM_DOMAIN_CUTOVER.md). The former Pages hostname returns HTTP 421 with `noindex, nofollow`. The historical records below describe the previous origin. Google Branding URLs and the authorized domain were changed to the new domain; Google confirmed the review remains in progress after updating the existing request. OAuth and Turnstile hostname allowlists now contain the new domain only. New-origin authenticated/device verification and Search Console ownership/indexing remain pending.

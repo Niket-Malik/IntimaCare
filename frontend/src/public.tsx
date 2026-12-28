@@ -2,7 +2,7 @@ import {contactPrivacyLabel} from '../../shared/google-privacy'
 import { useId, useState } from 'react'
 import { privacyLinkText } from '../../shared/terms'
 import { serviceCategories, type ServiceCategory } from '../../shared/service-categories'
-import { Activity, ArrowRight, CalendarDays, ChevronDown, Clock3, HandHeart, Leaf, Mail, MessageCircle, Microscope, Phone, ShieldCheck, Sprout, Stethoscope, Timer, UserRound } from 'lucide-react'
+import { Activity, ArrowRight, CalendarDays, ChevronDown, Clock3, HandHeart, Leaf, Mail, MessageCircle, Microscope, Phone, ShieldCheck, Stethoscope, Timer, UserRound } from 'lucide-react'
 import { hhmm, type Bootstrap, type Clinic, type Lang } from '../../shared/clinic'
 import { tr, type Word } from './words'
 
@@ -11,7 +11,7 @@ export const fee=(clinic:Clinic,lang:Lang)=>clinic.fee===null?tr(lang,'feeUnknow
 const dayFormat={en:new Intl.DateTimeFormat('en',{weekday:'long',timeZone:'UTC'}),hi:new Intl.DateTimeFormat('hi',{weekday:'long',timeZone:'UTC'})}
 export const labels=(day:number,lang:Lang)=>dayFormat[lang].format(new Date(Date.UTC(2026,0,4+day)))
 export function Logo({lang}:{lang:Lang}){
-  return <a href={url(lang)} className="brand"><span className="brand-icon"><Sprout size={24}/></span><span>Intima<span>Care</span></span></a>
+  return <a href={url(lang)} className="brand"><span className="brand-icon"><img src="/brand-mark.svg" width="40" height="40" alt=""/></span><span>IntimaYucare</span></a>
 }
 export function BookLink({lang,id,label}:{lang:Lang;id?:string;label?:string}){
   return <a id={id} className="button primary" href={url(lang,'book')} aria-label={label}><CalendarDays size={19}/>{tr(lang,'book')}<ArrowRight className="button-end" size={17}/></a>
@@ -50,7 +50,7 @@ function Services({data,full}:{data:Bootstrap;full?:boolean}){
       <Heading id={'service-title-'+i}>{title}</Heading>
       <p>{short}</p>
       {full&&detail&&detail!==short&&<p>{detail}</p>}
-      <BookLink lang={lang} label={tr(lang,'book')+' · '+title}/>
+      <a className="button outline" href={url(lang,'book')} aria-label={tr(lang,'book')+' · '+title}>{tr(lang,'book')}<ArrowRight size={16} aria-hidden="true"/></a>
     </article>
   })}</div></div></div>
 }
@@ -130,16 +130,16 @@ function Home({data}:{data:Bootstrap}){
         <div className="actions"><BookLink id="hero-book" lang={lang}/><a className="button outline" href={url(lang,'contact')}><Phone size={17}/>{t('contactClinic')}</a></div>
         <div className="hero-benefits"><span><ShieldCheck size={17}/>{t('guestBooking')}</span><span><MessageCircle size={17}/>{t('bilingual')}</span></div>
       </div>
-      <div className="hero-visual"><picture><source type="image/avif" srcSet="/hero-600.avif 600w, /hero-1100.avif 1100w" sizes="(min-width: 1000px) 560px, (min-width: 768px) 45vw, 95vw"/><source srcSet="/hero-600.webp 600w, /hero-1100.webp 1100w" sizes="(min-width: 1000px) 560px, (min-width: 768px) 45vw, 95vw"/><img src="/hero-1100.webp" width="1100" height="853" alt="" fetchPriority="high"/></picture></div>
+      <div className="hero-visual"><picture><source type="image/avif" srcSet="/hero-600.avif 600w, /hero-1100.avif 1100w" sizes="(min-width: 1000px) 560px, (min-width: 768px) 45vw, 95vw"/><source srcSet="/hero-600.webp 600w, /hero-1100.webp 1100w" sizes="(min-width: 1000px) 560px, (min-width: 768px) 45vw, 95vw"/><img src="/hero-1100.webp" width="1100" height="990" alt="" fetchPriority="high"/></picture></div>
     </div></section>
     <section className="section wrap quick-section">
       <div className="section-heading"><p className="kicker"><span/> {t('visit')} <span/></p><h2>{t('visitTitle')}</h2></div>
       <div className="quick-grid">{quick.map(([route,description,Icon])=><a className="card quick-card" href={url(lang,route)} key={route}><span className="icon-tile"><Icon size={24}/></span><ArrowRight size={18} className="quick-arrow"/><h3>{t(route)}</h3><p>{t(description)}</p></a>)}</div>
     </section>
-    <section className="band section"><div className="wrap"><div className="section-heading left"><p className="kicker"><span/>{t('arrange')}</p><h2>{t('three')}</h2></div><div className="card-grid steps">{([['detail','detailInfo'],['choose','chooseInfo'],['confirm','confirmInfo']] as const).map(([key,desc],index)=><article className="step-card" key={key}><span>{index+1}</span><h3>{t(key)}</h3><p>{t(desc)}</p></article>)}</div><BookLink lang={lang}/></div></section>
     <section className="section wrap"><div className="section-heading left"><h2>{t('services')}</h2><p>{t('servicesSub')}</p></div><Services data={data}/></section>
     <section className="band section"><div className="wrap"><h2>{t('doctor')}</h2><Doctors data={data} embedded/></div></section>
     <section className="section wrap details-grid"><article className="card"><span className="icon-tile"><Leaf size={24}/></span><h2>{t('about')}</h2><p>{t('aboutText')}</p></article><article className="card"><span className="icon-tile"><HandHeart size={24}/></span><h2>{t('why')}</h2><p>{clinic.why[lang]}</p></article></section>
+    <section className="band section"><div className="wrap"><div className="section-heading left"><p className="kicker"><span/>{t('arrange')}</p><h2>{t('three')}</h2></div><div className="card-grid steps">{([['detail','detailInfo'],['choose','chooseInfo'],['confirm','confirmInfo']] as const).map(([key,desc],index)=><article className="step-card" key={key}><span>{index+1}</span><h3>{t(key)}</h3><p>{t(desc)}</p></article>)}</div><BookLink lang={lang}/></div></section>
     <section className="band section" data-nosnippet=""><div className="wrap"><h2>{t('hours')}</h2><Hours data={data} compact/>{clinic.notice[lang]&&<p className="notice">{clinic.notice[lang]}</p>}</div></section>
     <section className="section wrap"><h2>{t('faq')}</h2><FAQ data={data}/></section>
     <ContactSection data={data} embedded/>
@@ -157,5 +157,5 @@ export function Public({data}:{data:Bootstrap}){
 }
 export function Footer({data}:{data:Bootstrap}){
   const {lang,clinic}=data
-  return <footer><div className="wrap footer-main"><div><Logo lang={lang}/><p>{tr(lang,'label')}</p></div><nav aria-label={tr(lang,'contact')}><a href={url(lang,'contact')}>{tr(lang,'contact')}</a><a href={url(lang,'privacy')}>{tr(lang,'privacy')}</a><a href={url(lang,'faq')}>{tr(lang,'faq')}</a></nav><details><summary>{tr(lang,'install')}</summary><p>{tr(lang,'installInfo')}</p></details></div><div className="wrap footer-bottom"><span>© IntimaCare</span><a href={url(lang,'privacy')+'#policy-4'}>{clinic.legal[4].title[lang]}</a></div></footer>
+  return <footer><div className="wrap footer-main"><div><Logo lang={lang}/><p>{tr(lang,'label')}</p></div><nav aria-label={tr(lang,'contact')}><a href={url(lang,'contact')}>{tr(lang,'contact')}</a><a href={url(lang,'privacy')}>{tr(lang,'privacy')}</a><a href={url(lang,'faq')}>{tr(lang,'faq')}</a><a href={url(lang,'privacy')+'#policy-1'}>{clinic.legal[1].title[lang]}</a></nav><details><summary>{tr(lang,'install')}</summary><p>{tr(lang,'installInfo')}</p></details></div><div className="wrap footer-bottom"><span>© IntimaYucare</span><a href={url(lang,'privacy')+'#policy-4'}>{clinic.legal[4].title[lang]}</a></div></footer>
 }

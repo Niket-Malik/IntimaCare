@@ -10,7 +10,7 @@ function unavailable(request:Request,status=503){
   const headers={'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}
   return new URL(request.url).pathname.startsWith('/api/')?
     Response.json({error:'unavailable'},{status,headers}):
-    new Response('IntimaCare is temporarily unavailable. / इंटिमाकेयर अभी उपलब्ध नहीं है।',{status,headers})
+    new Response('IntimaYucare is temporarily unavailable. / IntimaYucare अभी उपलब्ध नहीं है।',{status,headers})
 }
 
 export default {

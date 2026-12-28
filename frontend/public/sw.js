@@ -1,6 +1,6 @@
-const CACHE='intimacare-public-v5'
+const CACHE='intimacare-public-v6'
 const OFFLINE='/offline.html'
-const localAssets=/^\/(assets\/[^/]+|icon(?:-\d+)?\.(svg|png)|hero-\d+\.(?:webp|avif)|manifest\.webmanifest)$/
+const localAssets=/^\/(assets\/[^/]+|icon(?:-\d+)?\.(svg|png)|hero-\d+\.(?:webp|avif)|manifest\.webmanifest|brand-mark\.svg)$/
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([OFFLINE,'/icon-192.png'])))
 })
@@ -42,13 +42,13 @@ self.addEventListener('push',event=>{
     const hindi=message.lang==='hi'
     const lang=hindi?'hi':'en'
     const kind=['new','accepted','declined','test'].includes(message.kind)?message.kind:'update'
-    const title=kind==='new'?(hindi?'इंटिमाकेयर - नया अपॉइंटमेंट':'IntimaCare - New Appointment'):
-      kind==='test'?(hindi?'इंटिमाकेयर - परीक्षण सूचना':'IntimaCare - Test Notification'):
-      (hindi?'इंटिमाकेयर - अपॉइंटमेंट की सूचना':'IntimaCare - Appointment Update')
+    const title=kind==='new'?(hindi?'IntimaYucare - नया अपॉइंटमेंट':'IntimaYucare - New Appointment'):
+      kind==='test'?(hindi?'IntimaYucare - परीक्षण सूचना':'IntimaYucare - Test Notification'):
+      (hindi?'IntimaYucare - अपॉइंटमेंट की सूचना':'IntimaYucare - Appointment Update')
     const body=kind==='new'?(hindi?'अपॉइंटमेंट का नया अनुरोध मिला है। देखने के लिए टैप करें।':'A new appointment request has been received. Tap to review.'):
-      kind==='accepted'?(hindi?'आपका अपॉइंटमेंट अनुरोध स्वीकार किया गया है। जानकारी के लिए इंटिमाकेयर खोलें।':'Your appointment request was accepted. Open IntimaCare to review.'):
-      kind==='declined'?(hindi?'आपका अपॉइंटमेंट अनुरोध अस्वीकार किया गया है। जानकारी के लिए इंटिमाकेयर खोलें।':'Your appointment request was declined. Open IntimaCare to review.'):
-      (hindi?'जानकारी के लिए इंटिमाकेयर खोलें।':'Open IntimaCare to see the update.')
+      kind==='accepted'?(hindi?'आपका अपॉइंटमेंट अनुरोध स्वीकार किया गया है। जानकारी के लिए IntimaYucare खोलें।':'Your appointment request was accepted. Open IntimaYucare to review.'):
+      kind==='declined'?(hindi?'आपका अपॉइंटमेंट अनुरोध अस्वीकार किया गया है। जानकारी के लिए IntimaYucare खोलें।':'Your appointment request was declined. Open IntimaYucare to review.'):
+      (hindi?'जानकारी के लिए IntimaYucare खोलें।':'Open IntimaYucare to see the update.')
     const target=safeNotificationPath(message.url??'/'+lang+'/portal')
     const tag='intimacare-'+(typeof message.event==='string'?message.event.slice(0,160):'update')
     if((await self.registration.getNotifications({tag})).length)return

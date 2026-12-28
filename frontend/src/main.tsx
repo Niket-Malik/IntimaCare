@@ -1,7 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/inter/wght.css'
-import '@fontsource-variable/playfair-display/wght.css'
-import '@fontsource-variable/playfair-display/wght-italic.css'
+import '@fontsource/dm-serif-display/400.css'
 import '@fontsource-variable/noto-sans-devanagari/wght.css'
 import { App } from './app'
 import './style.css'

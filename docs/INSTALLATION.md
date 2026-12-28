@@ -1,4 +1,4 @@
-# Install IntimaCare
+# Install IntimaYucare
 
 1. Install Node.js 24, npm and Git. Open PowerShell in the project directory.
 2. Run `npm ci` and `npm run db:local`. The D1 migration creates a database under the ignored `.wrangler` directory.

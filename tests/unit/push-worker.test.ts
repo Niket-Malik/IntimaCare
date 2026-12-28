@@ -20,7 +20,7 @@ describe('service worker notifications',()=>{
     }
     const target='/en/dashboard#appointment='+'a'.repeat(64)
     await push({kind:'new',lang:'en',url:target,event:'new:test'})
-    expect(shown[0].title).toBe('IntimaCare - New Appointment')
+    expect(shown[0].title).toBe('IntimaYucare - New Appointment')
     expect(shown[0].options.body).toBe('A new appointment request has been received. Tap to review.')
     expect(shown[0].options.icon).toBe('/icon-192.png')
     let click:Promise<unknown>|undefined
@@ -28,7 +28,7 @@ describe('service worker notifications',()=>{
     await click
     expect(opened).toEqual([target])
     await push({kind:'new',lang:'hi',url:'https://attacker.example/'})
-    expect(shown[1].title).toBe('इंटिमाकेयर - नया अपॉइंटमेंट')
+    expect(shown[1].title).toBe('IntimaYucare - नया अपॉइंटमेंट')
     expect(shown[1].options.data.url).toBe('/en/portal')
     await push({kind:'accepted',lang:'en',url:'/en/portal'})
     expect(shown[2].options.body).toContain('accepted')
