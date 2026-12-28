@@ -48,7 +48,7 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | Retired-origin notification subscription cleanup | PENDING | Read-only audit: 5 subscriptions (1 confirmed current, 4 unknown, 0 confirmed retired or expired). Zero eligible deletions; explicit foreign-origin delivery blocked. Device-local cleanup and acceptance of retained unknown devices await owner confirmation. |
 | Restore both original doctor photographs | DEFERRED | Owner postponed. |
 | Physical iPhone PWA notification testing | DEFERRED | Owner postponed. |
-| Hindi homepage indexing verification | DEFERRED | Owner postponed. |
+| Hindi homepage indexing verification | DONE | Google Search Console URL Inspection: URL is on Google / Page is indexed. Last crawl Dec 28, 2026, 12:16:21 PM (Googlebot smartphone); crawl and indexing allowed, fetch successful. Declared and Google-selected canonical are the inspected `/hi` URL. Live HTTP 200, self canonical, en/hi/x-default alternates, no noindex, sitemap inclusion verified. Inspection discovery reports Temporary processing error for sitemaps; the live sitemap returns 200 with all 14 URLs, including `/hi`. No indexing request was needed. |
 | Remaining public-page indexing verification | DEFERRED | Owner postponed. |
 | Google Search title refresh | EXTERNAL | Subject to Google crawling and search processing. |
 | Google Search description refresh | EXTERNAL | Subject to Google crawling and search processing. |
