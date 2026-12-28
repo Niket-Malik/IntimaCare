@@ -1,10 +1,6 @@
-# Doctor and patient Web Push
+# PWA and Web Push
 
-See [production polish](PRODUCTION_POLISH.md#push-and-icon-behavior) for origin tracking, duplicate delivery evidence and safe retired-origin device cleanup.
-
-## Custom-domain cutover
-
-The production origin is now `https://intimayucare.com`. Browser cookies, service workers, notification permissions, installations and push subscriptions are origin-specific. Sign in at the new host, install its PWA if desired, enable device notifications again and test delivery. Existing VAPID keys and subscriptions were preserved; old-origin deliveries may still reach old subscriptions. New-origin service-worker registration was verified, while real device delivery remains a manual check.
+The sole public origin is `https://intimayucare.com`. Install through the browser on Android/desktop or Add to Home Screen on compatible iOS. Manifest and favicon use Logo B. Notifications are optional. Sign out ends the session; subscriptions persist, and protected notification links require sign-in.
 
 The doctor dashboard includes **Enable Notifications**, per-device subscription and browser permission status, **Disable device notifications**, and **Send Test Notification**. Each device signs in with the same doctor account and subscribes separately.
 
@@ -44,9 +40,9 @@ Localhost and 127.0.0.1 have separate cookies, permissions and subscriptions. Us
 
 ## Existing production setup
 
-The production Worker `intimacare-backend` already has `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` and the existing D1 push tables (migration 0005 applied). The Phase 2 release preserves all keys and subscriptions. Keep `PUBLIC_ORIGIN=https://intimayucare.com` and `LOCAL_DEV` unset. No key regeneration, migration or real push test is required for this release. If authorized separately, use `npx wrangler secret put <NAME> --config wrangler.backend.jsonc` on the intended Worker; keep private recovery copies and follow the [release guide](DEPLOYMENT_GUIDE.md). Rotation requires device re-subscription.
+The production Worker `intimacare-backend` already has `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` and the existing D1 push tables (migration 0005 applied). The existing keys and subscriptions are preserved. Keep `PUBLIC_ORIGIN=https://intimayucare.com` and `LOCAL_DEV` unset. Keep the existing VAPID key pair. If authorized separately, use `npx wrangler secret put <NAME> --config wrangler.backend.jsonc` on the intended Worker; keep private recovery copies and follow the [release guide](DEPLOYMENT_GUIDE.md). Rotation requires device re-subscription.
 
-Android/iPhone re-enablement and actual delivery after redesign are specifically deferred to the owner. Prior delivery evidence was recorded on the earlier site; local test fixtures are not physical-device results.
+Physical device verification is tracked in [Project status](PROJECT_STATUS.md).
 
 The Doctor Dashboard and appointment APIs require a doctor session. Notification links use an opaque appointment reference in the URL fragment. The browser carries the fragment through the sign-in redirect, and successful password plus TOTP sign-in opens the referenced appointment. Each appointment is loaded through the authorized API before displaying its details.
 
@@ -71,7 +67,7 @@ Denied or dismissed permissions, unsupported browsers, missing configuration, wo
 
 Operation results use a shared toast below the sticky header with success, error or information styling, a labelled close button and a five-second timeout. Loading indicators and field validation remain in place. Device permission and subscription status remain visible in Notifications after the toast closes.
 
-The user reported that the browser succeeds and only the installed Android app fails. The screenshot's generic message alone cannot identify its original network or native browser error. The previous patient implementation explicitly converted a dismissed/denied permission into `unavailable`, attempted to register any existing browser subscription on every Account-page load, and did not refresh a suspended app's subscription state. These code paths are corrected and covered by isolated tests. Account HTML is fetched from the network, API responses are not cached by the service worker, and fingerprinted assets are cached; a still-open app nevertheless keeps its running JavaScript until reopened. No caches, registrations or keys are purged by this fix.
+If browser registration works but the installed Android app fails, reopen the app and review the device permission status. Account HTML is fetched from the network, API responses are not cached by the service worker, and fingerprinted assets are cached; a still-open app nevertheless keeps its running JavaScript until reopened. The service worker caches public assets; subscriptions and VAPID keys are preserved.
 
 If the installed app reports blocked permission, check Android App info → Notifications for IntimaYucare and its browser, then reopen the app and select Enable. The app displays this guidance specifically for denied registration in Android standalone mode. [Chrome's WebAPK documentation](https://web.dev/articles/webapks) explains runtime permission requests and shared browser-profile storage. Standalone-mode browser tests simulate app lifecycle and permission behavior; they do not establish the production device's exact failure or constitute a physical Android/PWA retest.
 
@@ -81,24 +77,17 @@ Browser permission and a push-service subscription are separate. In Brave, open 
 
 [Brave's push messaging setting](https://support.brave.app/hc/en-us/articles/360017989132-How-do-I-change-my-Privacy-Settings)
 
-Local verification on Windows Brave confirmed this failure with the transport disabled. After enabling it and relaunching, the existing key pair registered successfully: the API returned 200, D1 stored one subscription, the provider accepted the test with HTTP 201, Brave recorded receipt, and `ServiceWorkerRegistration.getNotifications()` returned the expected test notification. The `.dev.vars` file, doctor account and TOTP data, appointments, and clinic content matched their pre-test hashes.
-
 A unique event and endpoint pair prevents duplicate delivery records. A guarded update claims a pending record before sending. HTTP 404 or 410 removes an expired endpoint. Other HTTP errors and network timeouts mark the delivery failed. Automatic resending is deliberately avoided after an uncertain network outcome because the provider may already have accepted it. Booking and decision responses succeed independently of push transport failures. Test notifications report provider acceptance, and dashboard history remains available.
 
 For operational inspection, a Cloudflare operator can query aggregate delivery state without patient details.
 
 ```powershell
-npx wrangler d1 execute DB --remote --command "SELECT kind,state,COUNT(*) AS total FROM push_deliveries GROUP BY kind,state"
+npx wrangler d1 execute DB --remote --config wrangler.backend.jsonc --command "SELECT kind,state,COUNT(*) AS total FROM push_deliveries GROUP BY kind,state"
 ```
 
 A sending record can remain after a Worker interruption. The request remains in the doctor's dashboard. A push service acceptance response does not guarantee a displayed alert. This free-plan implementation makes immediate best-effort attempts and cannot promise instant delivery during outages or quota exhaustion.
 
-## Verification performed and remaining live checks
 
-Automated tests register and remove subscriptions, check browser permission handling, decrypt actual outgoing Web Push payloads and validate VAPID signatures in the test provider, verify guest and authenticated triggers and duplicate suppression, remove an expired endpoint, and test the doctor notification target through password and TOTP. Service-worker tests exercise push and notification-click events without an open tab context.
+## Device origin and subscription cleanup
 
-The owner confirmed Windows/Android production delivery and correct link navigation, and subsequently confirmed successful installed Android patient-app notification enabling after the fix. The latest owner instruction also explicitly marks Android/PWA installation, offline behavior and their completed device checks, including Android push delivery, complete by manual verification. Codex did not independently repeat them, and they need not be repeated merely for this report. No exact browser versions, additional closed-tab/denied-permission scenarios or iOS delivery are inferred where not reported. See [current deployment status](DEPLOYMENT_STATUS.md).
-
-## Booking confirmation summary
-
-The 19 December 2026 release adds this summary. Only signed-in booking confirmation includes the read-only notification summary. It reads browser permission and the existing service-worker subscription; an existing endpoint is checked against authenticated `POST /api/push/status` before an enabled state is shown. Browser permission alone does not prove account registration. Disabled devices get a link to the existing localized Account Notifications section; failed lookups remain unknown. No permission request, endpoint registration/removal, delivery change or new route is introduced. Guest confirmation does not mount this summary or make its status requests. Existing Account enable/disable controls are unchanged.
+Authenticated subscription saves record the server-observed origin. The gateway rejects other origins and the dispatcher suppresses deliveries to explicitly recorded nonproduction origins. Unknown-origin subscriptions are retained because provider URLs cannot establish browser origin. On a device with redundant alerts, open browser site settings and revoke notification permission for the unwanted site, then remove its installed shortcut and site data. Keep the current domain permission enabled. In Brave Android use Settings → Site settings → Notifications; on Chrome use Settings → Site settings → Notifications. Expired provider endpoints are removed on 404/410. Do not delete all subscriptions belonging to an account.

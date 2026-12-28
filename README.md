@@ -4,9 +4,7 @@
 
 IntimaYucare is a bilingual Ayurvedic clinic appointment-request website. Patients may request appointments as guests or sign in with Google. One authorized doctor account manages booking decisions, the calendar, clinic timings, services, both doctor profiles and website content.
 
-**Production website:** [English](https://intimayucare.com/en) · [हिन्दी](https://intimayucare.com/hi). The sole canonical origin is `https://intimayucare.com`. The [GitHub repository](https://github.com/Niket-Malik/IntimaYucare) is IntimaYucare. The existing Pages project `intimacare-clinic`, backend Worker `intimacare-backend`, and D1 database `intimacare` are kept for compatibility.
-
-[Production polish and repository identity](docs/PRODUCTION_POLISH.md) documents the hotfix and compatibility exceptions.
+**Production website:** [English](https://intimayucare.com/en) · [हिन्दी](https://intimayucare.com/hi). The sole canonical origin is `https://intimayucare.com`. The [GitHub repository](https://github.com/Niket-Malik/IntimaYucare) is IntimaYucare.
 
 ## Local development
 
@@ -28,18 +26,18 @@ The active production configuration is `wrangler.backend.jsonc` and `pages/wrang
 
 ## Documentation index
 
-| Area | Guides |
+| Guide | Purpose |
 | --- | --- |
-| Current release and readiness | [Deployment status](docs/DEPLOYMENT_STATUS.md) · [Readiness checklist](docs/PRODUCTION_READINESS_CHECKLIST.md) · [Phase 2 release](docs/PHASE_2_REDESIGN.md) |
-| Design and brand | [Assets and Figma provenance](docs/ASSETS.md) |
-| Local setup | [Installation and environment](docs/INSTALLATION.md) · [Local display behavior](docs/LOCAL_DEVELOPMENT.md) |
-| Production architecture and release | [Deployment guide](docs/DEPLOYMENT_GUIDE.md) · [Pages gateway](docs/PAGES_GATEWAY.md) |
-| D1 and API | [Database schema](docs/DATABASE_SCHEMA.md) · [HTTP API](docs/API_DOCUMENTATION.md) · [Secure data migration](docs/SECURE_DATA_MIGRATION.md) · [Hosting migration](docs/MIGRATION_GUIDE.md) |
-| Accounts and appointment workflows | [Google Sign-In](docs/GOOGLE_SIGN_IN.md) · [OAuth review history](docs/OAUTH_AUDIENCE_REVIEW.md) · [Doctor guide](docs/DOCTOR_USER_GUIDE.md) · [Patient guide](docs/PATIENT_USER_GUIDE.md) · [Service categories](docs/SERVICE_CATEGORIES.md) |
-| PWA and notifications | [Device setup and Web Push](docs/PUSH_NOTIFICATIONS.md) |
-| Privacy and security | [Security](docs/SECURITY_GUIDE.md) · [Terms](docs/TERMS_OF_USE.md) · [Lifecycle and retention](docs/RETENTION_IMPLEMENTATION.md) |
-| Operations and disaster recovery | [Backup and restore](docs/BACKUP_AND_RESTORE.md) · [Operations handover](docs/OPERATIONS_HANDOVER.md) |
-| SEO | [Search setup](docs/SEO_SETUP_GUIDE.md) · [Search Console evidence](docs/SEARCH_CONSOLE_STATUS.md) · [Public indexing history](docs/PUBLIC_INDEXING_PLAN.md) |
-| Testing and releases | [Testing report](docs/TESTING_REPORT.md) · [December 19 release](docs/FULL_RELEASE_2026-12-19.md) · [Phase 1 cutover](docs/CUSTOM_DOMAIN_CUTOVER.md) |
+| [Project status](docs/PROJECT_STATUS.md) | Authoritative task and evidence tracker |
+| [Installation](docs/INSTALLATION.md) | Local setup and configuration |
+| [User guide](docs/USER_GUIDE.md) | Patient and doctor workflows |
+| [Deployment](docs/DEPLOYMENT_GUIDE.md) | Architecture, release and rollback |
+| [Database](docs/DATABASE_SCHEMA.md) | D1 schema and migrations |
+| [HTTP API](docs/API_DOCUMENTATION.md) | Routes and access |
+| [Security](docs/SECURITY_GUIDE.md) | Authentication, privacy and retention |
+| [PWA and push](docs/PUSH_NOTIFICATIONS.md) | Device setup and troubleshooting |
+| [SEO](docs/SEO_SETUP_GUIDE.md) | Canonicals, sitemap and Search Console |
+| [Backup](docs/BACKUP_AND_RESTORE.md) | Recovery and rotation planner |
+| [Testing](docs/TESTING.md) | Local and CI checks |
 
-See [LICENSE](LICENSE) for licensing. Production release smoke checks and manual follow-up status are recorded in [Deployment status](docs/DEPLOYMENT_STATUS.md).
+Licensed under [MIT](LICENSE). Logo B and hero artwork are stored in the application; Fontsource fonts, Lucide icons and Google sign-in mark retain their applicable attribution and usage terms.

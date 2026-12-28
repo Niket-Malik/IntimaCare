@@ -25,8 +25,8 @@ function totp(secret){
   return ((digest.readUInt32BE(at)&0x7fffffff)%1000000).toString().padStart(6,'0')
 }
 async function waitFor(predicate){
-  for(let i=0;i<200;i++){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,25))}
-  assert.ok(predicate(),'Timed out waiting for a local push delivery')
+  for(let i=0;i<200;i++){if(await predicate())return;await new Promise(resolve=>setTimeout(resolve,25))}
+  assert.ok(await predicate(),'Timed out waiting for a local push delivery')
 }
 
 test('production Pages origin preserves authentication, SSR, booking, PWA and encrypted push', {timeout:90000},async()=>{
@@ -202,6 +202,11 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
     for(const [device,cookies] of [['doctor',doctorCookie],['patient',patientCookie]]){
       assert.equal((await request('/api/push',{method:'PUT',body:subscription(device),cookies})).status,200)
     }
+    const retired=subscription('retired-fixture')
+    assert.equal((await request('/api/push',{method:'PUT',body:retired,cookies:doctorCookie})).status,200)
+    await database.prepare("UPDATE push_subscriptions SET subscription=json_set(subscription,'$.origin',?) WHERE endpoint=?").bind('https://intimacare-clinic.pages.dev',retired.endpoint).run()
+    // Unknown historical origins stay eligible; do not silently strip legitimate devices.
+    await database.prepare("UPDATE push_subscriptions SET subscription=json_remove(subscription,'$.origin') WHERE endpoint=?").bind(subscription('patient').endpoint).run()
     const date=new Date(Date.now()+10*86400000)
     while(date.getUTCDay()===0)date.setUTCDate(date.getUTCDate()+1)
     const booking=start=>({name:'Gateway Fixture Patient',mobile:'9876500880',email:'',date:date.toISOString().slice(0,10),start,key:random(),proof:random(),consent:true,version:'draft-1',turnstile:'gateway-fixture-turnstile'})
@@ -210,7 +215,10 @@ test('production Pages origin preserves authentication, SSR, booking, PWA and en
     assert.equal((await request('/api/book',{body:guest})).status,201)
     assert.equal((await request('/api/book',{body:patient,cookies:patientCookie})).status,201)
     await waitFor(()=>messages.filter(message=>message.data.kind==='new').length===2)
+    await waitFor(async()=> (await database.prepare("SELECT COUNT(*) AS count FROM push_deliveries WHERE endpoint=? AND state='failed'").bind(retired.endpoint).first()).count===2)
     assert.equal(messages.length,2)
+    assert.ok(messages.every(message=>message.endpoint!==retired.endpoint))
+
     assert.ok(messages.every(message=>message.data.url.startsWith('/en/dashboard#appointment=')))
     assert.ok(!JSON.stringify(messages).includes(patient.mobile))
     const history=await(await request('/api/history',{cookies:patientCookie})).json()

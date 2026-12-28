@@ -8,9 +8,9 @@ import { unstable_splitSqlQuery } from 'wrangler'
 
 const origin='http://127.0.0.1:8792'
 const issuer='https://accounts.google.com'
-const clientId='intimacare-playwright.apps.googleusercontent.com'
+const clientId='intimayucare-playwright.apps.googleusercontent.com'
 const clientSecret='playwright-fake-oauth-secret'
-const key=process.env.INTIMACARE_TEST_SETUP
+const key=process.env.INTIMAYUCARE_TEST_SETUP
 const pair=generateKeyPairSync('rsa',{modulusLength:2048})
 const otherKey=generateKeyPairSync('rsa',{modulusLength:2048}).privateKey
 const jwk={...pair.publicKey.export({format:'jwk'}),kid:'playwright',alg:'RS256',use:'sig'}
@@ -43,7 +43,7 @@ const simulator=new Miniflare(convertV4MiniflareOptions({
     serviceBindings:{BACKEND:'backend'},
   },{
   name:'backend',modules:true,scriptPath:outdir+'/index.mjs',
-  compatibilityDate:'2026-02-01',d1Databases:{DB:'intimacare-e2e'},
+  compatibilityDate:'2026-02-01',d1Databases:{DB:'intimayucare-e2e'},
   bindings:{LOCAL_DEV:'yes',BOOTSTRAP_KEY:key,GOOGLE_CLIENT_ID:clientId,GOOGLE_CLIENT_SECRET:clientSecret,VAPID_PUBLIC:vapidPublic.toString('base64url'),VAPID_PRIVATE:pushJwk.d,VAPID_SUBJECT:'mailto:test@example.test'},
   assets:{directory:'dist',binding:'ASSETS',routerConfig:{has_user_worker:true,invoke_user_worker_ahead_of_assets:true},assetConfig:{html_handling:'none'}},
   async outboundService(request){

@@ -3,6 +3,20 @@ import { runInNewContext } from 'node:vm'
 import { describe,it,expect } from 'vitest'
 
 describe('service worker notifications',()=>{
+  it('removes only superseded application caches when activating',async()=>{
+    const handlers:Record<string,(event:unknown)=>void>={}
+    const deleted:string[]=[]
+    let claimed=false
+    const self={addEventListener:(type:string,handler:(event:unknown)=>void)=>{handlers[type]=handler},clients:{claim:async()=>{claimed=true}}}
+    const caches={keys:async()=>['intimacare-public-v7','intimayucare-public-v1','unrelated-cache'],delete:async(key:string)=>{deleted.push(key);return true}}
+    runInNewContext(readFileSync('frontend/public/sw.js','utf8'),{self,caches})
+    let completion:Promise<unknown>|undefined
+    handlers.activate({waitUntil:(task:Promise<unknown>)=>{completion=task}})
+    await completion
+    expect(deleted).toEqual(['intimacare-public-v7'])
+    expect(claimed).toBe(true)
+  })
+
   it('shows localized private text and opens only an internal authorized route',async()=>{
     const handlers:Record<string,(event:unknown)=>void>={}
     const shown:{title:string;options:{body:string;icon:string;data:{url:string}}}[]=[]

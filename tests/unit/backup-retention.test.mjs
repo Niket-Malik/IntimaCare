@@ -13,7 +13,7 @@ describe('backup rotation planning never removes an existing copy',()=>{
     expect(report.gaps).toContain('off_device_destination_missing')
   })
   it('requires the newest replacement to be verified, detects tampering and leaves all synthetic archives untouched',async()=>{
-    const directory=await mkdtemp(path.join(tmpdir(),'intimacare-rotation-test-'))
+    const directory=await mkdtemp(path.join(tmpdir(),'intimayucare-rotation-test-'))
     try{
       const now=Date.parse('2026-12-20T12:00:00Z'),copies=[]
       for(const [file,createdAt] of [['old.backup','2026-10-01T00:00:00Z'],['new.backup','2026-12-20T00:00:00Z']]){
