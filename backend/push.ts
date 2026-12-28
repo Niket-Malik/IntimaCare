@@ -23,11 +23,11 @@ function decode(value:string){
   return Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))
 }
 export const pushConfigured=(env:Env)=>!!(env.VAPID_PUBLIC&&env.VAPID_PRIVATE&&env.VAPID_SUBJECT)
-type Delivery={event:string;endpoint:string;appointment_id:string|null;kind:'new'|'accepted'|'declined'|'test';subscription:string;lang:'en'|'hi'}
+type Delivery={event:string;endpoint:string;appointment_id:string|null;kind:'new'|'accepted'|'declined'|'test';subscription:string;subscription_created_at:number;lang:'en'|'hi'}
 
 export async function dispatchPush(env:Env,appointmentId?:string,event?:string){
   if(!pushConfigured(env))return {sent:0,failed:0}
-  const {results}=await db(env.DB,`SELECT d.*,s.subscription,s.lang FROM push_deliveries d
+  const {results}=await db(env.DB,`SELECT d.*,s.subscription,s.created_at AS subscription_created_at,s.lang FROM push_deliveries d
     JOIN push_subscriptions s ON s.endpoint=d.endpoint
     WHERE d.state='pending' AND ${event?'d.event=?':'d.appointment_id=?'}`,event??appointmentId).all<Delivery>()
   const counts={sent:0,failed:0}
@@ -49,7 +49,8 @@ export async function dispatchPush(env:Env,appointmentId?:string,event?:string){
       const response=await fetch(job.endpoint,{...payload,redirect:'manual',signal:AbortSignal.timeout(8000)})
       status=response.status
       ok=response.ok
-      if(status===404||status===410)await db(env.DB,'DELETE FROM push_subscriptions WHERE endpoint=?',job.endpoint).run()
+      // A device may re-register while the provider request is in flight.
+      if(status===404||status===410)await db(env.DB,'DELETE FROM push_subscriptions WHERE endpoint=? AND created_at=? AND subscription=?',job.endpoint,job.subscription_created_at,job.subscription).run()
     }catch{/* Keep payloads and subscriptions out of application logs. */}
     await db(env.DB,'UPDATE push_deliveries SET state=?,http_status=? WHERE event=? AND endpoint=?',ok?'sent':'failed',status,job.event,job.endpoint).run()
     if(ok)counts.sent++;else counts.failed++
