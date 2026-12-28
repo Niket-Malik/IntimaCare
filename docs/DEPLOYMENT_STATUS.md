@@ -2,13 +2,14 @@
 
 ## Current release (28 December 2026)
 
-Production origin: `https://intimayucare.com`. The owner approved the Phase 2 release of source `9c61a491394da3b03c7dbd2ddb5c1eb6610e821c` and documentation updates. **Release deployment result: awaiting the final smoke-test receipt.** See [Phase 2 release](PHASE_2_REDESIGN.md) for commit/deployment references and the [release and recovery procedure](DEPLOYMENT_GUIDE.md).
+Production origin: `https://intimayucare.com`. The owner approved the Phase 2 release of source `9c61a491394da3b03c7dbd2ddb5c1eb6610e821c` and documentation updates. **Release deployed and public smoke verification passed.** Application release commit `4283249e86277bc21214e42d913b44b36e73005c`, Pages production deployment `3d456e2a-5e95-40e1-89ef-1754295ca238`, Worker active version `086460dd-6212-476e-b48c-9deb65a43011` (100%). See [Phase 2 release](PHASE_2_REDESIGN.md) for commit/deployment references and the [release and recovery procedure](DEPLOYMENT_GUIDE.md).
 
 | Item | Evidence and state |
 | --- | --- |
 | Phase 1 checkpoint | Tag `phase-1-intimayucare-domain-migration-complete` at `698cf92`, previous Pages and Worker versions available at release preflight. |
 | D1 | Existing `intimacare` binding/UUID confirmed. Seven migration entries `0001`–`0007` already applied. No Phase 2 schema change required. |
-| Cloudflare | Existing project and Worker, custom domain and free-tier setup preserved. |
+| Cloudflare | Existing project and Worker, custom domain and free-tier setup preserved. Production Pages branch `main`; Worker version active at 100%, runtime vars and binding names/types match prior version. |
+| Smoke verification | 14 public SSR pages 200; new brand and assets, English desktop/Hindi mobile rendered, protected portals redirect to login, private noindex, HTTPS and 14-URL sitemap verified. Actual signed-in tests remain deferred. |
 | Source checks | Phase 2 typecheck, 35 unit tests, 62 browser cases, 120 responsive route/viewport checks, production build, gateway integration and GitHub CI run 29 passed before this documentation release. |
 | Google OAuth | External / In production at last observation. New-domain callback and Branding URLs were saved during Phase 1; review remained in progress. Consent logo/name review after redesign not re-inspected or changed. |
 | Search Console | Domain property `intimayucare.com` verified by DNS TXT; sitemap processed successfully with 14 discovered public URLs on 27 Dec. Owner confirmed `/en` indexed; remaining actual index records unverified. No resubmission or indexing request in Phase 2 release. |

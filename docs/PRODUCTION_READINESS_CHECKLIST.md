@@ -7,7 +7,7 @@ See [current deployment status](DEPLOYMENT_STATUS.md) and [Phase 2 evidence](PHA
 - [x] D1 UUID and seven applied migrations verified; no new migration needed.
 - [x] Existing infrastructure and rollback targets verified before release.
 - [x] Search Console Domain property and sitemap processed; 14 public URLs discovered. Owner confirmed `/en` indexed.
-- [ ] Phase 2 production deployment and official smoke receipt (see live release record).
+- [x] Phase 2 deployed to existing Pages and private Worker; essential public smoke and protected redirect checks passed. [Release receipt](PHASE_2_REDESIGN.md).
 - [ ] Owner: patient Google login on redesigned production site.
 - [ ] Owner: doctor password + TOTP on redesigned production site.
 - [ ] Owner: Android and iPhone PWA notification re-enablement and delivery tests.
