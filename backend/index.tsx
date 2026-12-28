@@ -91,11 +91,12 @@ app.get('*',async c=>{
     const contact=!!(settings.address[lang]&&settings.city[lang]&&(settings.phone||settings.email))
     const physicians=settings.doctorProfiles.flatMap((profile,index)=>profile.registration[lang]&&profile.name[lang]?
       [{'@type':'Physician',name:profile.name[lang],url:origin+'/'+lang+'/doctor#doctor-profile-'+(index+1)}]:[])
-    const siteSchema={'@context':'https://schema.org','@type':contact?'MedicalClinic':'WebSite',name:clinicName,url:origin+'/'+lang,inLanguage:lang,...(contact?{
+    const websiteSchema={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',name:'IntimaYucare',alternateName:new URL(origin).hostname,url:origin+'/',inLanguage:['en','hi']}
+    const siteSchema=contact?{'@context':'https://schema.org','@type':'MedicalClinic',name:clinicName,url:origin+'/'+lang,inLanguage:lang,
       address:{'@type':'PostalAddress',streetAddress:settings.address[lang],addressLocality:settings.city[lang],addressCountry:'IN'},
       ...(settings.phone?{telephone:settings.phone}:{}),...(settings.email?{email:settings.email}:{}),
       ...(physicians.length?{employee:physicians}:{})
-    }:{})}
+    }:websiteSchema
     const contactPoints=(['primaryContact','secondaryContact'] as const).filter(key=>settings[key]).map(key=>({
       '@type':'ContactPoint', name:tr(lang,key), telephone:settings[key],
     }))
@@ -106,7 +107,13 @@ app.get('*',async c=>{
     }:siteSchema
     metadata+='<link rel="canonical" href="'+html(url)+'">'+['en','hi','x-default'].map(locale=>'<link rel="alternate" hreflang="'+locale+'" href="'+html(origin+'/'+(locale==='hi'?'hi':'en')+suffix)+'">').join('')
     metadata+='<meta property="og:type" content="website"><meta property="og:url" content="'+html(url)+'"><meta property="og:title" content="'+html(title)+'"><meta property="og:description" content="'+html(description)+'"><meta property="og:image" content="'+html(origin+'/hero-1100.webp')+'"><meta name="twitter:card" content="summary_large_image"><meta property="og:site_name" content="IntimaYucare"><meta name="twitter:title" content="'+html(title)+'"><meta name="twitter:description" content="'+html(description)+'"><meta name="twitter:image" content="'+html(origin+'/hero-1100.webp')+'">'
-    metadata+='<script type="application/ld+json">'+serialized(schema)+'</script>'
+    if(page===''){
+      const organizationId=origin+'/#organization'
+      const organization={...(contact?siteSchema:{'@context':'https://schema.org'}),'@type':contact?'MedicalClinic':'Organization',
+        '@id':organizationId,name:clinicName,url:origin+'/',logo:origin+'/icon-512.png'}
+      metadata+='<script type="application/ld+json">'+serialized({...websiteSchema,publisher:{'@id':organizationId}})+'</script>'
+      metadata+='<script type="application/ld+json">'+serialized(organization)+'</script>'
+    }else metadata+='<script type="application/ld+json">'+serialized(schema)+'</script>'
     if(catalog.length){
       const list={
         '@context':'https://schema.org','@type':'ItemList',name:tr(lang,'services'),numberOfItems:catalog.length,
