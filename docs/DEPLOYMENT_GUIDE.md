@@ -1,51 +1,48 @@
-# Cloudflare deployment guide
+# IntimaYucare production release and rollback
 
-Production currently uses the [custom-domain Pages gateway](CUSTOM_DOMAIN_CUTOVER.md) at `https://intimayucare.com`. The Worker and D1 resources are unchanged.
+Production is the existing Cloudflare Pages gateway at `https://intimayucare.com`, with `intimacare-clinic` forwarding via `BACKEND` to `intimacare-backend`. The backend binds D1 `intimacare` as `DB` and Vite `dist` as `ASSETS`. Keep these identifiers and existing secrets. [Architecture and settings](PAGES_GATEWAY.md) · [Current release evidence](DEPLOYMENT_STATUS.md).
 
-## Current scope and status — supersedes historical preparation notes
+## Approved release procedure
 
-Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
+1. Review the branch, exact source commit, Git status and remote main. Confirm the owner approved the release and the Phase 1 recovery tag is reachable. Save the current successful Pages deployment ID and active Worker version privately or in the release record. Verify D1 identity, migrations and compatibility with rollback. A documentation-only change does not require a cloud deployment.
+2. For source changes, use the GitHub Verify workflow or local `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:gateway`, `npm run test:e2e` (build before browser tests). Preserve already-passing evidence for unchanged source. Use only isolated dummy data. Check rollback availability before production deployment.
+3. Fast-forward or merge reviewed source into `main`, push without rewriting history, and obtain the exact release SHA. Keep automatic production deployment disabled. Verify production bindings and required runtime settings before uploading. Do not provision new resources for an existing release. An actual schema change requires its own reviewed migration and recovery plan. Phase 2 has no migration.
+4. Build and publish the existing Worker. Preserve configured variables and secret bindings, keep `LOCAL_DEV` unset and the private Worker without public routes.
 
-OAuth is External / In production; the bilingual Google Privacy release is recorded live and final Branding submission is under review. Homepage ownership review/Publish branding remain with Google; no new Google check occurred here. [Current evidence and pending work](DEPLOYMENT_STATUS.md). Earlier preparation/status statements below are historical and must not override this section.
+```powershell
+npm run build
+npx wrangler deploy --config wrangler.backend.jsonc --keep-vars
+```
 
+5. The gateway is a separate component. When it changes, run the approved-build guard with the release SHA, then use the existing production Pages project. Do this from the repository root in PowerShell (the `pages` directory is the Pages configuration root).
 
-## Current release procedure
+```powershell
+$releaseCommit = (git rev-parse HEAD).Trim()
+$env:CF_PAGES_COMMIT_SHA = $releaseCommit
+$env:INTIMACARE_APPROVED_SHA = $releaseCommit
+npm run build:pages:approved
+Push-Location pages
+try { npx wrangler pages deploy dist --project-name intimacare-clinic --branch main --commit-hash $releaseCommit }
+finally { Pop-Location }
+```
 
-The active site uses the existing [Pages gateway/private Worker](PAGES_GATEWAY.md). The owner authorized the service Add-button/bilingual-validation and signed-in confirmation release, including updated documentation. The earlier categorized-services and local-only Demo notice behavior is preserved. Run checks, commit/push only reviewed safe source, deploy `wrangler.backend.jsonc` with existing variables/secrets retained, and publish the guarded Pages artifact for that exact commit. No new resource, paid plan, database import, SQL migration, credential rotation or booking/indexing change is needed. Keep `LOCAL_DEV` unset in production. See [service storage compatibility](SERVICE_CATEGORIES.md) and [development notice scope](LOCAL_DEVELOPMENT.md).
+The SHA values are set only for an explicitly approved release. Clear the shell-specific approval values after use. Never upload environment files, database exports, credentials or backups. The build output for Pages is just the gateway, not the frontend. Worker assets serve the frontend.
 
-## Owner verification update — 18 December 2026
+6. Verify Pages and Worker deployment metadata, unchanged D1 binding/identity and essential live responses for English/Hindi, login pages, protected redirects, branding, assets and sitemap/noindex. Keep real booking/authentication/device tests separately authorized. Document resulting IDs and results in [Phase 2 release](PHASE_2_REDESIGN.md).
 
-**Complete — manually verified by the owner:** live booking/Turnstile; both doctor profiles, photos, experience and specialization; privacy identity/contact, retention duration and under-18 policy; backup/recovery including off-device backup and recovery-key restoration; Android/PWA installation, offline behavior and completed device checks including Android push; and current Cloudflare usage/billing. Codex has not independently repeated these checks for this documentation update. No application, live data, cloud setting, booking/indexing configuration or deployment change was made. See [current status](DEPLOYMENT_STATUS.md) for evidence boundaries and remaining Google indexing/OAuth items. Setup/migration instructions below are reference procedures, not tasks to repeat completed work.
+## Rollback readiness and action
 
+The Phase 1 safe source checkpoint is tag `phase-1-intimayucare-domain-migration-complete` at `698cf923ce358d5d4192babaaed9ac6681a380c3`. Its deployed application was `00ec960`; the working production Pages deployment was `e65b49d6-2a07-4155-af36-542abedc4c0d` and Worker version `b33b23b0-fdd4-4be1-94af-cc973741aa5c`. Their existence and the current D1 ID were confirmed in the Phase 2 preflight. Both use the current custom domain. [Phase 1 evidence](CUSTOM_DOMAIN_CUTOVER.md).
 
-For the approved `intimayucare.com` architecture, use the separate
-[Pages gateway plan](PAGES_GATEWAY.md). The Workers-only instructions below are
-an alternative; do not apply them to the Pages production backend. The Pages
-plan keeps that backend private and has separate production configuration.
+Only if an actual release failure requires authorized rollback:
 
-The Pages/Workers/D1 production deployment is already live. See [current deployment status](DEPLOYMENT_STATUS.md) for completed releases, manual confirmations and outstanding checks. The Workers-only provisioning steps below are an alternative initial setup, not steps to repeat against this site's production resources.
+1. Recheck both recovery targets exist and the database schema remains compatible. Pause conflicting deployments. Do not reset or import D1 as part of a code rollback.
+2. Roll back the Worker via `npx wrangler rollback b33b23b0-fdd4-4be1-94af-cc973741aa5c --config wrangler.backend.jsonc`. Inspect target confirmation before accepting it. For the Pages project, go to Workers & Pages → `intimacare-clinic` → Deployments → find `e65b49d6-2a07-4155-af36-542abedc4c0d` → actions → **Rollback to this deployment** and confirm. Coordinate both switches in the same window and verify both active references. [Worker rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/) · [Pages rollback](https://developers.cloudflare.com/pages/configuration/rollbacks/).
+3. Keep DNS, OAuth callback, Turnstile host and the custom domain `intimayucare.com` unchanged. Verify public pages, assets, protected redirects and noindex again. New-or-old cached tabs may need reload after a version switch.
+4. Create a separate recovery branch if source is needed: `git fetch origin --tags` then `git switch -c phase-1-recovery phase-1-intimayucare-domain-migration-complete`. Never force-push main or delete the release history. Reconcile any fix via a reviewed commit.
 
-## Create a test deployment
+A code rollback is distinct from D1 disaster recovery. [Backup and recovery guide](BACKUP_AND_RESTORE.md) documents verified archive limitations and Time Travel. A restore can erase intervening legitimate records and requires specific recovery authorization. No restore or actual rollback was exercised during release readiness inspection.
 
-1. Create a Cloudflare account on the Free plan and confirm that you can use a Workers subdomain. Create a private GitHub repository for this project if you want a remote. Push reviewed source files and preserve the ignore rules.
-2. From the project root, run `npm ci`, `npx wrangler login`, and `npx wrangler d1 create intimacare`. Copy the returned D1 UUID into `wrangler.jsonc`, replacing the all-zero local placeholder.
-3. Run `npx wrangler d1 migrations apply DB --remote`. Inspect the Wrangler account and database before applying migrations.
-4. In Cloudflare, register a Turnstile widget allowed on the intended Workers hostname. Put the site key in a Worker variable named `TURNSTILE_SITE_KEY`. Put its secret in `TURNSTILE_SECRET` using `npx wrangler secret put TURNSTILE_SECRET`. The Worker checks both the token and returned hostname. [Turnstile server verification](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/)
-5. Generate independent 32-byte hex secrets for `PASSWORD_PEPPER`, `TOTP_KEY`, and the temporary `BOOTSTRAP_KEY`. Use `npx wrangler secret put NAME` for each. Store the first two in the clinic’s separate recovery vault. Deploy using `npm run deploy`. Wrangler may create the first Worker version when secrets are added. For a first deploy, keep the URL unshared until configuration is complete.
-6. Set `PUBLIC_ORIGIN` to the exact deployed HTTPS origin with no trailing slash in the Worker’s variables. The expected host is `intimacare.<account-subdomain>.workers.dev`. Set the matching Turnstile hostname. Persist non-secret variables in Wrangler or explicitly preserve Dashboard variables on redeploy. Keep `LOCAL_DEV` unset in Cloudflare. Configure the production [Google OAuth client and Worker secrets](GOOGLE_SIGN_IN.md).
-7. Open `/en/setup` on the deployed origin. Enter the bootstrap key and the doctor’s details, complete TOTP and save the one-time codes. Wait for a fresh time window to sign in at `/en/doctor-login` or `/hi/doctor-login`. Setup closes once the account exists. Remove the bootstrap secret with `npx wrangler secret delete BOOTSTRAP_KEY`.
-8. Verify SSR HTML, English and Hindi navigation, authentication, Turnstile, one guest and one patient booking with dummy data, decision and cancellation, and the encrypted backup restore procedure. Test at least one real phone and a Windows browser. Review Cloudflare CPU and D1 metrics. Only load real patient data after launch review.
-9. For Web Push, run `node scripts/vapid.mjs` in a private terminal. Configure `VAPID_PUBLIC`, `VAPID_PRIVATE` and `VAPID_SUBJECT` using Wrangler secrets and apply migration 0005. Follow the exact commands and device checks in [Push notifications](PUSH_NOTIFICATIONS.md). Keep the key pair stable. Appointment history remains the fallback when delivery is unavailable.
-10. Set `INDEX_PUBLIC=yes` after verified clinic content is published, then configure [Google Search Console](SEO_SETUP_GUIDE.md) after verifying content. Establish [encrypted backups](BACKUP_AND_RESTORE.md) with regular restore drills. For updates, run checks, back up the remote database, apply new migrations, build and run `npm run deploy` again.
+## Initial setup or future hosting changes
 
-## Free-plan limits and cost
-
-Cloudflare lists 100,000 Worker requests per day and 10 ms CPU per Free invocation. The Free static asset allowance is 20,000 files and 25 MiB per asset. D1 lists 5 million rows read per day, 100,000 rows written per day and 5 GB total storage. Daily D1 write or read exhaustion causes new queries to fail until reset. The Worker sends a generic temporary-error response for database failures and can render default public content with indexing disabled during a D1 outage. Cloudflare may return its own limit error before the Worker runs. [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) · [D1 daily limit behavior](https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/)
-
-Expected platform cost is **$0 per month** within applicable Free allowances. This is a planning estimate; actual billing, account-wide usage and production CPU consumption have not been freshly verified. The current approved site uses a Pages gateway, private Worker and production D1; the alternative workers.dev setup described above is not its active architecture. Recorded work activated no paid services.
-
-## Google audience status — 19 December 2026
-
-Read-only Console inspection found the matched production-configured client External / Testing; Branding links are now saved and publication awaits separate approval. Current origin/callback match the site and must be preserved. Direct equality to the non-exported live Worker client binding was not independently established. The Terms deployment and three Branding URL saves were subsequently owner-approved and completed; no login retest or review submission occurred. See [OAuth audience evidence and proposed corrections](OAUTH_AUDIENCE_REVIEW.md).
-
-Latest approved Terms/Google update (19 December 2026): bilingual Terms were deployed from `2ffa66a` and checked live; existing Privacy Policy and D1 records are unchanged. Only the three approved Branding URLs were saved/reopened. Audience remains External / Testing; Publish app is enabled, and publication/review/scopes still require separate approval. See [current evidence](OAUTH_AUDIENCE_REVIEW.md).
+Current production is already provisioned and uses the sole custom domain. For a separate test environment, choose separate resources and isolated data deliberately. Do not run `wrangler d1 create`, apply migrations remotely, regenerate credentials or run root `npm run deploy` against existing production. See [secure migration](SECURE_DATA_MIGRATION.md) and [future migration](MIGRATION_GUIDE.md) when a real migration is approved.

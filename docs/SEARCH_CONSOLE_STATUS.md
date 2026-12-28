@@ -1,6 +1,14 @@
 # Search Console sitemap and indexing evidence
 
-Current production origin is `https://intimayucare.com`. The earlier Search Console property and indexing figures below are historical; new-origin ownership, sitemap submission and indexing remain unverified. The new sitemap returned HTTP 200, valid XML and 14 new-origin URLs during cutover.
+## Current domain
+
+- Property `sc-domain:intimayucare.com` (Domain Property). Ownership verified via Cloudflare DNS TXT on 27 December 2026; all pre-existing DNS records preserved. Token intentionally omitted.
+- `https://intimayucare.com/sitemap.xml` returned HTTP 200 and valid XML with 14 public HTTPS URLs, seven per language. Google displayed Sitemap submitted successfully, then Success and 14 discovered pages. The owner later confirmed `/en` indexed. Remaining 13 actual indexing records and property aggregate are unverified.
+- Phase 2 release does not revisit Search Console, change the verification record, resubmit the sitemap or request indexing. Final SEO verification is deferred to the owner. [Current SEO guide](SEO_SETUP_GUIDE.md).
+
+## Historical evidence: former Pages URL-prefix property, 19 December 2026
+
+All counts, errors and proposed requests below applied to `https://intimacare-clinic.pages.dev/` before domain cutover. They must not be used as current new-domain instructions.
 
 Checked 19 December 2026 using fresh public HTTP/XML responses and the existing authorized Google Search Console URL-prefix property https://intimacare-clinic.pages.dev/. No code, production configuration, credentials, ownership access, patient/appointment data, deployment, commit or push changed. No unit test/build ran. Documentation changes are local only.
 

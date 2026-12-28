@@ -1,3 +1,4 @@
+# IntimaYucare loopback dummy development only. Do not copy production credentials or upload this file.
 BOOTSTRAP_KEY=replace-with-a-long-random-local-key
 
 # Optional for guest-only and doctor-only local testing.

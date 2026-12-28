@@ -1,8 +1,8 @@
 # Migration guide
 
-## Purchased domain and Cloudflare Paid
+## Existing custom domain and optional future migration
 
-Add the verified zone in Cloudflare and attach the desired hostname as a Workers Custom Domain. Confirm the required DNS and TLS certificate. Update `PUBLIC_ORIGIN`, Turnstile allowed hostnames, and Search Console properties. Redirect the old domain at the edge when controlled by the clinic. For workers.dev, handle permanent redirects using the Worker after the cutover has been tested. Preserve paths and avoid forwarding private query data. Patients sign in again because session cookies are origin-scoped. Ask patients using guest links to preserve the fragment when migrating.
+IntimaYucare already uses `https://intimayucare.com` on Cloudflare Pages with a private Worker and existing D1. [Phase 1 cutover evidence](CUSTOM_DOMAIN_CUTOVER.md). For a future separately approved domain migration, attach the verified hostname to the existing Pages project, check DNS/TLS, update both `PUBLIC_ORIGIN` configurations, OAuth authorized origin/callback, Turnstile and Search Console. Preserve path privacy and origin-scoped sessions/push behavior. Do not attach a second domain to the existing production app without approval.
 
 A plan upgrade can keep the same code and database. Review request, CPU and storage costs and configure applicable budget protections before selecting a paid plan.
 

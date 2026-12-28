@@ -1,5 +1,7 @@
 # Phase 1 custom-domain cutover — 27 December 2026
 
+Historical Phase 1 deployment record. IntimaCare was the public brand during this deployment; the subsequent approved IntimaYucare redesign retains the same custom domain. Search Console Domain Property verification and successful sitemap processing completed after this cutover. See [current status](DEPLOYMENT_STATUS.md) and [Phase 2 rollback procedure](DEPLOYMENT_GUIDE.md). The original cutover rollback would revert the hostname; it is not the Phase 2 rollback procedure.
+
 - Sole public origin: `https://intimayucare.com`. Existing Cloudflare Free zone active; public delegation confirmed to `addyson.ns.cloudflare.com` and `yichun.ns.cloudflare.com`. The old apex parking A record was replaced with the Pages-compatible CNAME to `intimacare-clinic.pages.dev`; null MX, SPF and DMARC public responses were preserved.
 - Existing Pages project `intimacare-clinic`; production deployment `e65b49d6-2a07-4155-af36-542abedc4c0d`, source `00ec960`. Worker version `b33b23b0-fdd4-4be1-94af-cc973741aa5c`. Original application commit `c89f5b6`; prior Worker `e532c9c7-7242-4a5b-82f5-d153cfcc16c6`; prior Pages deployment `74d396ae-06b5-406f-ac55-2495070ed61d`.
 - Cloudflare Universal SSL active for apex and wildcard, dashboard expiry 2027-03-27. Live HTTPS 200; HTTP redirects 301 to HTTPS. New sitemap HTTP 200, valid XML, 14 URLs all at new origin. Former public hostname returns 421/noindex. It remains the infrastructure CNAME target, so the existing gateway origin gate rejects it instead of destroying the project.

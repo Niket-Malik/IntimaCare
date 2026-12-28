@@ -1,4 +1,13 @@
-# Google OAuth status and Branding review
+# Google OAuth Branding review history
+
+## Current production context
+
+External / In production was verified before the domain cutover. On 27 December the existing OAuth client's origin and callback were changed to `https://intimayucare.com` and `https://intimayucare.com/api/auth/google/callback`; Branding links/domain were also changed and Google showed the review remained in progress. Domain Property ownership subsequently succeeded in Search Console. The redesigned website uses IntimaYucare and Logo B. Google consent-screen branding and review outcome remain unverified after redesign; they are separate owner/provider follow-up. No OAuth Console changes, scope/credential changes or submission are included in Phase 2 release. [Current configuration](GOOGLE_SIGN_IN.md).
+
+## Historical 19 December records
+
+Earlier URLs, review timestamps, commit mappings and pending items below reflect that review stage, not present-day configuration.
+
 
 Current production Branding settings use `https://intimayucare.com`; Google updated the existing verification request and still shows under review. Prior dated evidence below refers to the old domain. See [cutover](CUSTOM_DOMAIN_CUTOVER.md).
 

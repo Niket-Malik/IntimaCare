@@ -12,9 +12,9 @@ Legacy stored public-facing brand text is adapted on read, including the existin
 
 ## Production checkpoint and release boundary
 
-Phase 1 tag: `phase-1-intimayucare-domain-migration-complete` at `698cf92`. Last production application commit: `00ec960`. Existing Pages deployment: `e65b49d6-2a07-4155-af36-542abedc4c0d`; Worker version: `b33b23b0-fdd4-4be1-94af-cc973741aa5c`. The approved design is implemented on `phase-2-intimayucare-redesign`. Production deployment and merging into main require separate release approval.
+Phase 1 tag: `phase-1-intimayucare-domain-migration-complete` at `698cf92`. Last production application commit: `00ec960`. Existing Pages deployment: `e65b49d6-2a07-4155-af36-542abedc4c0d`; Worker version: `b33b23b0-fdd4-4be1-94af-cc973741aa5c`. The approved design is implemented on `phase-2-intimayucare-redesign`. Owner explicitly approved the final merge, documentation migration and production deployment on 28 December 2026. Actual deployment receipt follows after smoke verification.
 
-Production domain is `https://intimayucare.com`. Current sitemap ownership and initial submission were verified previously; Google reported 14 discovered URLs. Final indexing requests, OAuth consent-screen branding updates as necessary, real Google and doctor login, new-origin physical PWA push verification and doctor photo restoration remain deferred until release and final visual verification. No new OAuth scopes, credentials, production DNS, database records or deployment changes are part of the local redesign.
+Production domain is `https://intimayucare.com`. Current sitemap ownership and initial submission were verified previously; Google reported 14 discovered URLs. Owner confirmed the English homepage indexed. Final SEO review, any OAuth consent-screen branding follow-up, real patient Google login, doctor password/TOTP, Android/iPhone PWA push and doctor photo restoration are deferred to the owner; they are untouched in this release. No new OAuth scopes, credentials, production DNS, database records or deployment changes are part of the local redesign.
 
 Recovery: create a separate recovery branch from the Phase 1 tag to restore its source. In case of an approved release rollback, restore the recorded Phase 1 Pages deployment and Worker version together, with current domain and data intact. See [custom domain cutover](CUSTOM_DOMAIN_CUTOVER.md).
 
@@ -26,3 +26,8 @@ Recovery: create a separate recovery branch from the Phase 1 tag to restore its 
 - Gateway integration passed after the final stored-content brand normalization, including SSR/security, D1 connectivity, booking and encrypted push. The SVG monogram, icons, manifest, service worker and responsive hero URLs returned 200; the manifest ID remains `/en`.
 - Rendered screenshots were reviewed against the approved Figma homepage, bilingual booking form, patient portal and doctor dashboard. Native controls, existing translated labels, dynamic content and keyboard behavior were retained. Physical devices and production login/delivery remain deferred.
 - Final doctor/patient workflow rerun passed after the last profile-bio brand-only compatibility change; typecheck, 35 unit tests and gateway integration also passed on that final backend source.
+
+## Release preflight — 28 December 2026
+
+- GitHub CI run 29 confirmed successful for approved source `9c61a49`. Main/tag were verified at `698cf92` before merge. Phase 1 Pages deployment and Worker version remained available; current production branch was `main`. D1 binding UUID matched `wrangler.backend.jsonc`, seven migration entries present; read-only `PRAGMA quick_check` passed, foreign-key violations 0, rows written 0. The existing archive candidate was present and Time Travel information returned a bookmark; no restore was exercised. [Recovery procedure](DEPLOYMENT_GUIDE.md).
+- All 30 tracked Markdown documents and two environment examples were reviewed and updated; historical release records are labeled and technical identifiers retained. Internal document links resolved, no new code changes relative to the CI-tested source. Production smoke results follow after the release.

@@ -1,5 +1,7 @@
 # Security and privacy
 
+IntimaYucare production uses only `https://intimayucare.com`. The Pages service binding reaches a private Worker; unconfigured origins fail closed. Preserve all current secret names, TOTP wrapping material, password pepper, VAPID keys, session cookie identifiers and D1 data. No authentication setting or provider credential changed in Phase 2.
+
 Doctor password authentication uses native Web Crypto, per-password salts and a separately stored production HMAC pepper. PBKDF2-SHA256 uses 100,000 iterations for the current hosted Workers cap. This work factor is below the general OWASP PBKDF2 recommendation. Confirm cloud CPU viability and revisit the KDF during security review and when the runtime permits a stronger work factor. Preserve the production pepper in a separate recovery vault. Changing it without a migration invalidates the doctor’s stored password. [Workers cap discussion](https://github.com/cloudflare/workerd/pull/7550) · [OWASP password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
 
 - Sessions are opaque, hashed in D1, and use HttpOnly, Secure, SameSite cookies in HTTPS deployments. Patient sessions last seven days and doctor sessions eight hours.
@@ -26,4 +28,4 @@ Review the applicable Digital Personal Data Protection Act and rules with a qual
 - Set retention, incident response and breach notification procedures. Audit data exports and backups and run a restore drill.
 - Review staff access to Cloudflare and GitHub, browser cache behavior, data residency, cross-border processing and vendor terms.
 
-See the [operations handover and unpublished bilingual privacy draft](OPERATIONS_HANDOVER.md) for consolidated request-handling, retention, incident and recovery procedures. Owner privacy decisions and private recovery restoration are now manually verified complete; any future independent audit or public text change is a separate task.
+See the [operations handover](OPERATIONS_HANDOVER.md) for consolidated request-handling, retention, incident and recovery procedures. Owner privacy decisions and private recovery restoration are now manually verified complete; any future independent audit or public text change is a separate task.

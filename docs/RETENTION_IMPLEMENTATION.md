@@ -1,5 +1,7 @@
 # Lifecycle and retention preview — approved non-destructive release
 
+Current Phase 2 status: the non-destructive lifecycle/retention preview is already deployed in Phase 1; production migration 0007 was confirmed. No cleanup was enabled. Use the current [backup procedure](BACKUP_AND_RESTORE.md) and [deployment status](DEPLOYMENT_STATUS.md). Earlier local-only preparation and 30-day rotation planner notes are historical and are not instructions to purge backups or records.
+
 ## Historical scope decision — superseded for this full release
 
 The owner later approved pushing/deploying all local changes. See the full-release approval section below. The earlier local-only restriction no longer applies to this approved release; no automatic cleanup or backup deletion is enabled.
@@ -13,15 +15,15 @@ Owner/doctor instructions received 19 December 2026 authorize implementation and
 
 ## Approved clinic policy and responsibilities
 
-- Clinic identity: IntimaCare. Privacy requests use the existing Contact page phone/WhatsApp; do not invent a legal entity.
+- Clinic identity for current website: IntimaYucare. Privacy requests use the existing Contact page phone/WhatsApp; do not invent a legal entity.
 - Google-linked account data is retained while the account is active. Verified deletion requests have a 30-calendar-day action target, subject to necessary pending-appointment, unresolved complaint/dispute or applicable legal exceptions. Acknowledge within seven working days. Verify via registered email/phone or the guest private link; never request passwords/TOTP.
 - Completed, declined and cancelled appointments have a twelve-calendar-month period measured from the actual recorded final-status time. Pending and accepted appointments have no retention clock. Do not infer completion or backfill legacy dates.
-- The clinic owner/doctor is the responsible local/off-device backup operator. The approved target is encrypted rolling copies with a maximum 30-day lifetime, including expiry of deleted data in those copies. This target is **not yet verified as enforced**.
+- The clinic owner/doctor is the responsible backup operator. Current approved policy: encrypted backups are for recovery and deleted information may remain until the backup is replaced or removed during routine rotation. The former 30-day target was proposed historically and is neither an active fixed-expiry commitment nor verified enforcement.
 - Necessary exception records must remain on legal hold or unresolved-issue hold. Related pending/accepted appointments are also excluded by the report, matching the signed-in patient ID or booking phone. This is conservative exclusion, not proof that every clinic dispute has been recorded.
 
 ## Additive lifecycle implementation
 
-Migration `0007_appointment_retention.sql` creates an empty `appointment_lifecycle` table, an effective `appointment_records` view, an index and a future-transition trigger. It does not rewrite, delete or backfill existing appointment/user rows. Do not apply it to production during this preparation. It must precede any future release of the changed API.
+Migration `0007_appointment_retention.sql` creates an empty `appointment_lifecycle` table, an effective `appointment_records` view, an index and a future-transition trigger. It does not rewrite, delete or backfill existing appointment/user rows. It was subsequently applied in the 19 December full release. Phase 2 preflight confirmed 0007 in production migration history. No further migration is needed.
 
 The original appointment table retains its existing state constraint, foreign keys, booking conflict protection and notification triggers. A separate explicit completion record supplies `completed_at` and `final_status_at`. All patient/guest/doctor appointment reads and filters use the shared view, which exposes `completed` only when an accepted appointment has explicit completion metadata. The underlying accepted reservation stays intact; completion does not free an appointment slot or resend acceptance push notifications.
 
@@ -71,7 +73,7 @@ The example report is **not an inspection of real backup destinations**. Both di
 6. If an unavailable/failed destination prevents expiry, report the breach of the target and stop claiming a maximum 30-day retention. A paused rotation cannot guarantee that maximum.
 7. Reconcile restore operations with prior deletion requests before restoring service; an old recovery copy must not silently reintroduce deleted records.
 
-**Historical prerequisite, superseded by the latest owner scope decision:** backup automation/additional cleanup are not required for Branding. Do not publish a 30-day backup guarantee based on this planner or this runbook alone. Existing icon/scope authorization does not remove this prerequisite.
+**Historical prerequisite, superseded by the latest owner scope decision:** backup automation/additional cleanup are not required for Branding. Do not publish a 30-day backup guarantee based on this planner or this runbook alone. The owner superseded this historical prerequisite; the example remains an optional dry-run reference only.
 
 ## Changed implementation files
 

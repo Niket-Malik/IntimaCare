@@ -1,6 +1,8 @@
 # Install IntimaYucare
 
-1. Install Node.js 24, npm and Git. Open PowerShell in the project directory.
+Production: `https://intimayucare.com`. Install the IntimaYucare PWA from the supported browser menu on Android/desktop or Add to Home Screen on compatible iOS. The deployed icon uses approved Logo B. Account and device verification after redesign is deferred to the owner. Production deployment uses the separate [Pages/Worker procedure](DEPLOYMENT_GUIDE.md).
+
+1. Install Node.js 24, npm and Git. Open PowerShell in the repository (`Niket-Malik/IntimaCare`). Copy `.dev.vars.example` to ignored `.dev.vars` for local test configuration only; keep production credentials in the existing Worker. See `.env.example` for variable names, not credentials.
 2. Run `npm ci` and `npm run db:local`. The D1 migration creates a database under the ignored `.wrangler` directory.
 3. Run `npm start`. Visit `http://localhost:8787/en` or `http://localhost:8787/hi`.
 4. After frontend changes, run `npm run build` again. Wrangler watches Worker code. Keep one server running per local database.

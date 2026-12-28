@@ -40,19 +40,11 @@ The subject must be your real monitored contact address or an HTTPS contact URL 
 
 Localhost and 127.0.0.1 have separate cookies, permissions and subscriptions. Use one hostname consistently. Provider delivery still needs an internet connection. Existing patient subscriptions saved before encryption keys were stored must be enabled again in the patient portal.
 
-## Production setup
+## Existing production setup
 
-Back up the database, apply migration 0005, and configure the secrets on the intended Cloudflare Worker.
+The production Worker `intimacare-backend` already has `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` and the existing D1 push tables (migration 0005 applied). The Phase 2 release preserves all keys and subscriptions. Keep `PUBLIC_ORIGIN=https://intimayucare.com` and `LOCAL_DEV` unset. No key regeneration, migration or real push test is required for this release. If authorized separately, use `npx wrangler secret put <NAME> --config wrangler.backend.jsonc` on the intended Worker; keep private recovery copies and follow the [release guide](DEPLOYMENT_GUIDE.md). Rotation requires device re-subscription.
 
-```powershell
-npx wrangler secret put VAPID_PUBLIC
-npx wrangler secret put VAPID_PRIVATE
-npx wrangler secret put VAPID_SUBJECT
-npx wrangler d1 migrations apply DB --remote
-npm run deploy
-```
-
-Set PUBLIC_ORIGIN to the exact HTTPS clinic origin and keep LOCAL_DEV unset. Keep VAPID_PRIVATE in the clinic's recovery vault with its original key pair. Rotating the public key requires each device to subscribe again. Deploy code and migrations in a maintenance window.
+Android/iPhone re-enablement and actual delivery after redesign are specifically deferred to the owner. Prior delivery evidence was recorded on the earlier site; local test fixtures are not physical-device results.
 
 The Doctor Dashboard and appointment APIs require a doctor session. Notification links use an opaque appointment reference in the URL fragment. The browser carries the fragment through the sign-in redirect, and successful password plus TOTP sign-in opens the referenced appointment. Each appointment is loaded through the authorized API before displaying its details.
 

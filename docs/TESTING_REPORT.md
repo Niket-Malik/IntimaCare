@@ -1,5 +1,13 @@
 # Testing report
 
+## Phase 2 release verification
+
+Approved source `9c61a49`: typecheck, 35/35 unit tests, 62/62 browser tests, 120/120 route/viewport checks, build, gateway integration, and GitHub CI run 29 passed. The tests used dummy fixtures; physical device and authenticated production tests remain owner-only. See [detailed release test evidence](PHASE_2_REDESIGN.md).
+
+## Historical test and release records
+
+The remaining dated reports preserve prior test results, including former-domain SEO evidence. They are not current release instructions or claims of new tests.
+
 ## Current reconciliation — historical checks only
 
 Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.

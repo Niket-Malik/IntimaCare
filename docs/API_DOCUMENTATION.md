@@ -1,6 +1,6 @@
 # HTTP API
 
-JSON routes are relative to `/api`. Send `Content-Type: application/json` and the configured same-origin `Origin` on mutations. Errors return an `error` code translated by the UI. Private responses use `Cache-Control: no-store`.
+The sole production API base is `https://intimayucare.com/api`. JSON routes are relative to `/api`. Send `Content-Type: application/json` and the configured same-origin `Origin` on mutations. Errors return an `error` code translated by the UI. Private responses use `Cache-Control: no-store`.
 
 | Endpoint | Method | Access and purpose |
 | --- | --- | --- |
@@ -14,12 +14,14 @@ JSON routes are relative to `/api`. Send `Content-Type: application/json` and th
 | /history | GET | List appointment history for the signed-in patient. |
 | /history/:id/cancel | POST | Cancel an authorized patient appointment within the configured window. |
 | /doctor/appointments | GET | Filter by from, to, state and search query. Offset is supported. |
-| /doctor/appointments/:id | GET, POST | Load a notification target, or accept, decline or cancel with transition checks. |
+| /doctor/appointments/:id | GET, POST | Load a notification target or accept, decline, cancel or explicitly complete an accepted visit with transition checks. |
+| /doctor/appointments/:id/holds | POST | Set or clear the approved legal/unresolved-issue hold fields. |
 | /doctor/walk-in | POST | Create an accepted appointment with documented consent. |
 | /doctor/content | GET, PUT | Read and manage validated bilingual content and settings. |
 | /doctor/export | GET | Export up to 5,000 filtered rows as sanitized CSV. |
 | /doctor/audit | GET | Read recent doctor and cancellation actions. |
-| /doctor/retention | POST | Delete records before a confirmed cutoff. |
+| /doctor/retention | GET | Preview aggregate retention eligibility, no records removed. |
+| /doctor/retention | POST | Former destructive endpoint rejects requests. |
 | /push, /push/disable | PUT, POST | Register or remove the signed-in doctor's or patient's device subscription. |
 | /push/status | POST | Return configuration and ownership-scoped subscription status. |
 | /doctor/push/test | POST | Send a rate-limited encrypted test to the doctor's subscribed device. |

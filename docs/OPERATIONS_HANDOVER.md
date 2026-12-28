@@ -1,5 +1,15 @@
 # Clinic operations and recovery handover
 
+## Current IntimaYucare handover
+
+Primary site `https://intimayucare.com`; one doctor account and common appointment workflow. The current approved privacy policy uses the configured Contact phone/WhatsApp; acknowledge within seven working days and target action in 30 calendar days subject to necessary exceptions. Account data is retained while active; appointment request data is due for clinic review 12 months after recorded completed, declined or cancelled status. Pending/accepted and unknown historical final timestamps are excluded. Never ask for passwords/TOTP. See [retention implementation](RETENTION_IMPLEMENTATION.md) and [backup/recovery](BACKUP_AND_RESTORE.md). No fixed backup-expiry guarantee or automated purge exists.
+
+The four owner-only post-redesign tasks are Google login, doctor password/TOTP, Android/iPhone PWA push and doctor photograph restoration; Search Console ownership and initial sitemap processing are complete. Final SEO and Google review follow-up are separate. [Current release status](DEPLOYMENT_STATUS.md).
+
+## Historical handover, privacy drafts and prior confirmations
+
+The following material records prior owner decisions and historical drafts; approved policy and current runbooks above supersede obsolete dates/configuration, drafts and pending states.
+
 ## Current scope and status — supersedes historical preparation notes
 
 Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
@@ -58,7 +68,7 @@ The owner has manually verified clinic identity/contact, retention duration and 
 1. Receive requests through the approved private channel. Record only a reference, date, request type and outcome in the clinic's restricted register; never in GitHub issues.
 2. Verify identity proportionately. Do not ask for passwords, TOTP codes or unnecessarily broad identity documents. Confirm appointment ownership before access or amendment.
 3. Explain what will be changed, retained or refused and the applicable reason. Obtain approval before production edits or exports. Send any export through a restricted channel.
-4. Use the existing doctor retention action only after a reviewed cutoff, fresh verified backup and explicit authorization. It deletes selected appointments and some expired/old operational records; it does not provide complete patient-account erasure or an automated retention schedule.
+4. Use Clinic tools → Preview retention report for read-only aggregate counts. Confirm actual final status time and legal/unresolved/pending exceptions. The former destructive POST rejects requests. Handle verified account deletion separately through the approved clinic procedure; obtain explicit authorization before any data action.
 5. Review associated user records, Google identifiers, push subscriptions, delivery records and backup expiry separately. Deleting a live appointment does not remove it from existing encrypted backups. Record approved exceptions and the eventual backup-expiry plan.
 
 ## Recovery inventory — check privately
@@ -97,4 +107,4 @@ Latest approved Terms/Google update (19 December 2026): bilingual Terms were dep
 
 ## Subsequent approved retention policy and local preparation
 
-The owner/doctor supplied exact account/appointment retention, request-handling and backup targets on 19 December 2026. See [approved details and implementation limits](RETENTION_IMPLEMENTATION.md); the earlier placeholder templates are historical reference material. The responsible backup operator is the clinic owner/doctor. The 30-day backup target is not yet configured/verified across actual destinations, so revised public policy and Google branding submission remain paused. Local preparation does not purge records/backups or deploy. OAuth Audience was observed as External / In production in the preceding approved Publish app action; no new Google inspection/change was performed here.
+The owner/doctor supplied exact account/appointment retention, request-handling and backup targets on 19 December 2026. See [approved details and implementation limits](RETENTION_IMPLEMENTATION.md); the earlier placeholder templates are historical reference material. The responsible backup operator is the clinic owner/doctor. The previous 30-day target was superseded by approved routine-rotation wording; fixed backup expiry is not promised and no rotation automation was authorized. Local preparation does not purge records/backups or deploy. OAuth Audience was observed as External / In production in the preceding approved Publish app action; no new Google inspection/change was performed here.

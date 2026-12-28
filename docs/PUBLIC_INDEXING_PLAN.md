@@ -1,4 +1,9 @@
-# Approved public indexing release
+# Historical public indexing release — 18 December 2026
+
+The plan below preserves the original approval and former-host evidence. It is superseded for the current domain by [Search Console status](SEARCH_CONSOLE_STATUS.md) and [SEO setup](SEO_SETUP_GUIDE.md). The current sitemap already processed successfully and `/en` is owner-confirmed indexed. Do not execute old submission, verification-tag or rollback steps on the active site.
+
+## Original plan (historical)
+
 
 For subsequent indexing work use `https://intimayucare.com/` and its sitemap; verify ownership in Search Console first. The earlier plan below records the former origin.
 
@@ -37,7 +42,7 @@ Pre-approval validation passed: the proposed patch applied cleanly, both pending
 5. Deploy the existing private backend with `INDEX_PUBLIC=yes`. No database migration, appointment or account change, new service, paid feature, analytics dependency or Pages gateway rewrite is needed.
 6. Verify the live tag, canonicals and absence of public noindex directives on all sitemap URLs. Recheck private-route noindex/no-store, redirects and sitemap exclusion.
 7. The owner can click Verify in the open Search Console tab after the tag is live. Do not mark ownership complete before Google confirms it. Do not remove the tag after successful verification.
-8. Submit `https://intimacare-clinic.pages.dev/sitemap.xml` and use URL Inspection for the English and Hindi homepages after ownership and indexing readiness are confirmed. Submission and indexing requests are separate from Google's indexing outcome.
+8. The original plan proposed submitting the former Pages hostname sitemap and inspecting the two homepages. That historical workflow is superseded by the successful current-domain sitemap evidence; it must not be repeated now.
 
 ## Rollback
 

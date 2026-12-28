@@ -1,5 +1,7 @@
 # Approved bilingual Terms of Use — deployed implementation
 
+The current IntimaYucare Terms URL is `https://intimayucare.com/en/privacy#policy-1` (Hindi: `https://intimayucare.com/hi/privacy#policy-1`). The approved legal meaning, consent version and links were preserved in Phase 2. The original release and OAuth save records below are historical; no new Google review or consent change was made in this release.
+
 ## Current reconciliation
 
 Terms source 2ffa66a was previously deployed and verified. The later cc9acfd Privacy release preserved those Terms and added the approved Google disclosure. Documentation commits 8f99021 and 644dd3f record the intermediate Google requirement and accepted final manual-review submission respectively. Latest recorded OAuth Audience is External / In production; Branding URLs are saved, verification is under review, homepage ownership review is pending and Publish branding is not enabled. No tests or live checks were rerun for this documentation reconciliation. Backup automation/additional retention cleanup are owner-declared out of scope and not blockers; approved Privacy commitments remain unchanged. Earlier local-only approval, Testing and pending-submission wording below is historical, superseded by [current status](DEPLOYMENT_STATUS.md).

@@ -1,5 +1,7 @@
 # Full local release — 19 December 2026
 
+Historical 19 December release evidence for the former hostname. Migration 0007 and its application rollout are now recorded as completed; Phase 2 uses `https://intimayucare.com` and requires no new migration. See [current deployment status](DEPLOYMENT_STATUS.md).
+
 Owner authorized all current local changes after the initial snippet/favicon-only review found unrelated work. Remote main through 644dd3f was merged, preserving deployed bilingual Terms and Google Privacy code. No OAuth, Search Console ownership, scope, credential or security-rule edits are part of this release.
 
 ## Included

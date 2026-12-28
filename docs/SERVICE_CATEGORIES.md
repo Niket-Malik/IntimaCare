@@ -1,5 +1,7 @@
 # Categorized consultation services
 
+Current IntimaYucare implementation preserves the shared catalog and editor. Production `https://intimayucare.com/en/services` and `/hi/services` share the homepage data. Phase 2 brand-only compatibility applies on reads; no source migration or catalog replacement. The dated release notes below are historical.
+
 The owner-approved application source `9313367` was pushed and deployed on 19 December 2026 together with the local-only Demo notice change. Live bilingual category checks passed at mobile, tablet and desktop widths. See [deployment status](DEPLOYMENT_STATUS.md) for the verified runtime rollout; subsequent documentation-only commits do not alter the application bundles.
 
 ## Content and presentation

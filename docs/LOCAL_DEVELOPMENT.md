@@ -1,5 +1,7 @@
 # Local development display behavior
 
+These instructions apply to the IntimaYucare local loopback environment only. The sole production origin is `https://intimayucare.com`.
+
 `npm start` builds the frontend and runs Wrangler with `LOCAL_DEV=yes`. Local mode is honored only on `localhost` or `127.0.0.1`; the flag alone does not enable it on a public hostname. Do not configure `LOCAL_DEV` in production.
 
 The default sample-data notice originates in `shared/clinic.ts` in both English and Hindi. It is displayed when the notice is non-empty on the homepage's Clinic Hours section, the dedicated Clinic Hours page and the booking form. Other references to demo data in isolated test fixtures or operational documentation are not public banners.

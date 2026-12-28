@@ -1,16 +1,12 @@
 # IntimaYucare
 
-Production website: [intimayucare.com](https://intimayucare.com/en). See the [custom-domain cutover report](docs/CUSTOM_DOMAIN_CUTOVER.md). The Phase 2 redesign is prepared on the dedicated branch and requires separate production release approval. See [Phase 2 design and release notes](docs/PHASE_2_REDESIGN.md).
+IntimaYucare is a bilingual Ayurvedic clinic appointment-request website. Patients may request appointments as guests or sign in with Google. One authorized doctor account manages booking decisions, the calendar, clinic timings, services, both doctor profiles and website content.
 
-IntimaYucare is a bilingual appointment-request website for one Ayurvedic doctor and clinic. Patients can book as guests or sign in with Google for appointment history. The doctor reviews requests, manages the calendar and clinic content, and exports appointment data.
+**Production website:** [English](https://intimayucare.com/en) · [हिन्दी](https://intimayucare.com/hi). The sole canonical origin is `https://intimayucare.com`. The technically named GitHub repository `Niket-Malik/IntimaCare`, Pages project `intimacare-clinic`, backend Worker `intimacare-backend`, and D1 database `intimacare` are kept for compatibility.
 
-Development defaults include a sample schedule, two configurable public doctor profiles and twelve consultation topics grouped into Men, Women and Couples. The existing four Men topics are preserved. Services and bilingual descriptions are editable in Website Content. Use dummy information while testing. The exact default Demo notice is hidden only in explicit localhost development; stored content and production notices remain unchanged.
+## Local development
 
-See [categorized services](docs/SERVICE_CATEGORIES.md) and [local development notice behavior](docs/LOCAL_DEVELOPMENT.md).
-
-## Run locally
-
-Use Node.js 24 and npm.
+Use Node.js 24, npm and Git. With dummy data only:
 
 ```powershell
 npm ci
@@ -18,41 +14,28 @@ npm run db:local
 npm start
 ```
 
-Open [IntimaYucare](http://localhost:8787/en). For a local doctor account, follow [Installation](docs/INSTALLATION.md).
+Open [localhost:8787/en](http://localhost:8787/en) or [localhost:8787/hi](http://localhost:8787/hi). Follow [Installation](docs/INSTALLATION.md) for local `.dev.vars`, doctor setup and optional Google/Push configuration. Build before browser or gateway tests. Never commit `.dev.vars`, database files, credentials, patient information or backups.
 
 ## Architecture
 
-- `frontend/src` contains React and TypeScript pages, Tailwind styles, i18next translations, Radix Dialog components with shadcn-style composition, Driver.js, Lucide and the lazy-loaded FullCalendar portal.
-- `frontend/public` holds the manifest, service worker, original clinic artwork, icons and offline fallback.
-- `backend` contains the Hono Worker, public React server rendering, D1 queries, access controls and Web Push.
-- `shared` contains bilingual clinic defaults, time calculations and Zod validation.
-- `migrations`, `scripts`, `tests` and `screenshots` contain the schema, operational tooling and local verification artifacts.
+Browser → Cloudflare Pages gateway (custom domain) → private Hono Worker → D1. The backend serves React SSR and static Vite assets, same-origin APIs, appointment/session processing and Web Push. `frontend/src` is React/TypeScript with bilingual i18next, Tailwind, Radix, Driver.js, Lucide and FullCalendar. `shared` holds validation and reusable clinic data. `migrations` holds immutable SQL history, `scripts` contains approved operational tools and `tests` contains isolated fixtures. `frontend/public` contains the Logo B icon, hero artwork, manifest and offline fallback.
 
-Scope exclusions include live availability, public appointment identifiers, rescheduling, staff roles, prescriptions, map embeds, paid messaging and payment integration. The portal uses clinic-approved requests and a conflict check at approval time.
+The active production configuration is `wrangler.backend.jsonc` and `pages/wrangler.jsonc`. Use `wrangler.jsonc` for local development. Production approvals are commit-specific. Automatic release is disabled by design; GitHub workflow verifies source without deploying. See [release procedure and rollback](docs/DEPLOYMENT_GUIDE.md).
 
-## Guides
+## Documentation index
 
-- [Current deployment status and remaining work](docs/DEPLOYMENT_STATUS.md)
-- [Installation](docs/INSTALLATION.md)
-- [Google Sign-In configuration](docs/GOOGLE_SIGN_IN.md)
-- [Doctor and patient push notifications](docs/PUSH_NOTIFICATIONS.md)
-- [Cloudflare deployment](docs/DEPLOYMENT_GUIDE.md)
-- [Pages gateway preparation and approval controls](docs/PAGES_GATEWAY.md)
-- [Doctor guide](docs/DOCTOR_USER_GUIDE.md) and [patient guide](docs/PATIENT_USER_GUIDE.md)
-- [SEO and Google setup](docs/SEO_SETUP_GUIDE.md)
-- [Security and privacy](docs/SECURITY_GUIDE.md)
-- [Backup and restore](docs/BACKUP_AND_RESTORE.md)
-- [Hosting and database migration](docs/MIGRATION_GUIDE.md)
-- [Database schema](docs/DATABASE_SCHEMA.md) and [HTTP API](docs/API_DOCUMENTATION.md)
-- [Test results](docs/TESTING_REPORT.md) and [launch checklist](docs/PRODUCTION_READINESS_CHECKLIST.md)
+| Area | Guides |
+| --- | --- |
+| Current release and readiness | [Deployment status](docs/DEPLOYMENT_STATUS.md) · [Readiness checklist](docs/PRODUCTION_READINESS_CHECKLIST.md) · [Phase 2 release](docs/PHASE_2_REDESIGN.md) |
+| Design and brand | [Assets and Figma provenance](docs/ASSETS.md) |
+| Local setup | [Installation and environment](docs/INSTALLATION.md) · [Local display behavior](docs/LOCAL_DEVELOPMENT.md) |
+| Production architecture and release | [Deployment guide](docs/DEPLOYMENT_GUIDE.md) · [Pages gateway](docs/PAGES_GATEWAY.md) |
+| D1 and API | [Database schema](docs/DATABASE_SCHEMA.md) · [HTTP API](docs/API_DOCUMENTATION.md) · [Secure data migration](docs/SECURE_DATA_MIGRATION.md) · [Hosting migration](docs/MIGRATION_GUIDE.md) |
+| Accounts and appointment workflows | [Google Sign-In](docs/GOOGLE_SIGN_IN.md) · [OAuth review history](docs/OAUTH_AUDIENCE_REVIEW.md) · [Doctor guide](docs/DOCTOR_USER_GUIDE.md) · [Patient guide](docs/PATIENT_USER_GUIDE.md) · [Service categories](docs/SERVICE_CATEGORIES.md) |
+| PWA and notifications | [Device setup and Web Push](docs/PUSH_NOTIFICATIONS.md) |
+| Privacy and security | [Security](docs/SECURITY_GUIDE.md) · [Terms](docs/TERMS_OF_USE.md) · [Lifecycle and retention](docs/RETENTION_IMPLEMENTATION.md) |
+| Operations and disaster recovery | [Backup and restore](docs/BACKUP_AND_RESTORE.md) · [Operations handover](docs/OPERATIONS_HANDOVER.md) |
+| SEO | [Search setup](docs/SEO_SETUP_GUIDE.md) · [Search Console evidence](docs/SEARCH_CONSOLE_STATUS.md) · [Public indexing history](docs/PUBLIC_INDEXING_PLAN.md) |
+| Testing and releases | [Testing report](docs/TESTING_REPORT.md) · [December 19 release](docs/FULL_RELEASE_2026-12-19.md) · [Phase 1 cutover](docs/CUSTOM_DOMAIN_CUTOVER.md) |
 
-See [LICENSE](LICENSE) for source-code licensing and [artwork notes](docs/ASSETS.md) for asset provenance.
-
-
-See the [operations handover and unpublished bilingual privacy draft](docs/OPERATIONS_HANDOVER.md) for consolidated request-handling, retention, incident and recovery procedures. The owner manually verified booking/Turnstile, clinic profiles/photos, privacy details, backup/key recovery, Android/PWA/offline/device checks and current Cloudflare usage/billing complete on 18 December 2026. These are owner confirmations, not independent Codex retests; see the deployment status for remaining indexing/OAuth items.
-
-The current release corrects service Add buttons to use independent category limits (12 each), validates required bilingual titles/summaries, and updates signed-in booking confirmation to use Appointment History and optional notification settings. Guest private-link confirmation is preserved. See [release status](docs/DEPLOYMENT_STATUS.md).
-
-Google OAuth: **External / In production**; Branding URLs/logo/basic scopes saved, final verification successfully submitted and **under review**. Homepage ownership review is pending; Publish branding is not enabled in the last recorded check. Bilingual Privacy disclosure is live. Backup automation/additional retention cleanup are out of scope, not blockers. [Latest evidence and pending work](docs/DEPLOYMENT_STATUS.md).
-
-Approved English/Hindi Terms were committed/pushed and deployed from `2ffa66a`; live mobile/desktop text and Privacy links passed. That Terms release preserved the then-current Privacy Policy and stored records; the later cc9acfd release added the approved Google disclosure. [Terms release evidence](docs/TERMS_OF_USE.md).
+See [LICENSE](LICENSE) for licensing. Production release smoke checks and manual follow-up status are recorded in [Deployment status](docs/DEPLOYMENT_STATUS.md).

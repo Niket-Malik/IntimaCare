@@ -1,30 +1,6 @@
-# Google Sign-In
+# IntimaYucare patient Google Sign-In
 
-Phase 2 branch: [approved redesign and release notes](PHASE_2_REDESIGN.md). The records below describe earlier production observations; the Phase 2 code still requires production release approval. Existing OAuth branding verification remains a separate Google process.
-
-## Current production host — 27 December 2026
-
-Use `https://intimayucare.com` and callback `https://intimayucare.com/api/auth/google/callback`. The existing production client was saved with these exact entries and the obsolete origin/callback removed. Branding homepage, privacy and Terms links and authorized domain use the new host. Google updated the ongoing review; new-origin ownership and live sign-in need confirmation. Credentials and scopes were preserved. The records below predate cutover. See [cutover](CUSTOM_DOMAIN_CUTOVER.md).
-
-Google Sign-In is for patients; the existing doctor password/TOTP login is separate.
-
-Updated 19 December 2026 from existing local Git objects and previously recorded Console/live/test evidence. This is a documentation-only reconciliation: no new test/build, Google/Cloudflare/live inspection, indexing request, booking, data change, Git commit/push or deployment was performed. Earlier checks are historical evidence, not fresh retests.
-
-## Latest recorded Google status
-
-- Audience: **External / In production**.
-- Branding Homepage, Privacy and Terms URLs are saved; existing approved IntimaCare icon is saved.
-- Only the existing basic identity scopes are declared: `openid`, email and profile (Console shows the equivalent userinfo.email/userinfo.profile names). Sensitive/restricted lists were empty. Runtime scopes and OAuth credentials were unchanged.
-- Branding verification was successfully submitted after the owner personally completed the required questionnaire. Google confirmed **Your branding is currently under review** and that Trust and Safety received the form.
-- Homepage ownership requirements are under review. The automated ownership finding was appealed with previously verified same-account project Owner and Search Console verified-owner evidence. No IAM or Search Console access was added.
-- **Publish branding is not enabled in the latest recorded observation.** Review acceptance is not branding approval/publication.
-- Google’s panel estimated a first email within 3–5 days and a review that could take up to 4–6 weeks. These estimates are not guarantees, deadlines or a newly checked current ETA. The panel said the last approved consent screen remains in use.
-
-Previously saved URLs (before cutover): [Homepage](https://intimacare-clinic.pages.dev/en), [Privacy](https://intimacare-clinic.pages.dev/en/privacy), [Terms](https://intimacare-clinic.pages.dev/en/privacy#policy-1).
-
-Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
-
-See [OAuth evidence and commit mapping](OAUTH_AUDIENCE_REVIEW.md). Setup commands below are reference procedures, not steps to repeat on this existing deployment.
+The production Web OAuth client is configured for `https://intimayucare.com` with callback `https://intimayucare.com/api/auth/google/callback`. Doctor password/TOTP authentication is separate. Guest booking remains available. Audience was External / In production at the last recorded Console observation. Basic scopes remain `openid`, `email`, `profile`. The current homepage, Privacy and Terms URLs are `https://intimayucare.com/en`, `https://intimayucare.com/en/privacy`, and `https://intimayucare.com/en/privacy#policy-1`. Google updated the ongoing Branding review during Phase 1. The previous consent-screen name/icon and Google approval status need owner follow-up after the redesigned website; no Console edit, review submission, scope or credential change was performed during Phase 2 release. See [OAuth evidence](OAUTH_AUDIENCE_REVIEW.md) and [current status](DEPLOYMENT_STATUS.md).
 
 ## Localhost
 
@@ -49,28 +25,11 @@ See [OAuth evidence and commit mapping](OAUTH_AUDIENCE_REVIEW.md). Setup command
 
 The app uses server redirects and therefore only needs authorized redirect URIs for this flow. If you change the local port, register the matching redirect URI. Keep credentials out of source control and client-side code. [Google OpenID Connect setup](https://developers.google.com/identity/openid-connect/openid-connect) · [Google web-server OAuth guide](https://developers.google.com/identity/protocols/oauth2/web-server)
 
-## Production domain
+## Existing production configuration
 
-1. In Google Auth Platform, configure the clinic's real name, support address, homepage, terms, privacy policy, and authorized domain. Complete the brand or app verification Google requests before publishing. Use a separate production OAuth client.
-2. Add the exact production redirect URI under **Authorized redirect URIs**, for example `https://appointments.example.com/api/auth/google/callback`. If using the Workers hostname first, register its exact HTTPS URI too. Requests use the Worker’s current `PUBLIC_ORIGIN`.
-3. On the production Worker, set `PUBLIC_ORIGIN` to the HTTPS origin without a trailing slash. Upload the client credentials as Worker secrets from a trusted terminal.
-
-   ```powershell
-   npx wrangler secret put GOOGLE_CLIENT_ID
-   npx wrangler secret put GOOGLE_CLIENT_SECRET
-   ```
-
-4. For an existing deployment, take an encrypted backup and announce the sign-in change. Apply the migration and deploy together in a maintenance window. The migration retires patient passwords and sessions, preserving patient records and appointment IDs.
-
-   ```powershell
-   npx wrangler d1 migrations apply DB --remote
-   npm run deploy
-   ```
-
-5. Test with approved dummy accounts on the deployed host. Check first login, returning login, cancellation at Google, the secure session cookie, Hindi and English, and guest booking. Test the doctor’s existing password and TOTP.
-6. When switching to a custom domain, register its callback first, update `PUBLIC_ORIGIN` during cutover, and retest. Remove old redirect URIs once the clinic retires the old hostname.
-
-[Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/) · [Deployment guide](DEPLOYMENT_GUIDE.md)
+- Keep `PUBLIC_ORIGIN=https://intimayucare.com` in `wrangler.backend.jsonc` and `pages/wrangler.jsonc`. Keep existing `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in the private Worker. The production client and current exact callback were already configured. Never regenerate credentials just for a design release.
+- If an explicitly authorized future secret replacement is required, target the private Worker with `npx wrangler secret put GOOGLE_CLIENT_ID --config wrangler.backend.jsonc` or `npx wrangler secret put GOOGLE_CLIENT_SECRET --config wrangler.backend.jsonc`. Do not use root default deployment configuration for production secrets. This is a reference command only.
+- Actual post-Phase 2 patient Google login and doctor password/TOTP are deferred to the owner. Use `/en/login` or `/hi/login` for patients, `/en/doctor-login` or `/hi/doctor-login` for the single doctor. Account history remains at `/en/portal` or `/hi/portal`. No new account-linking flow or migration is needed. Preserve existing cookies and D1 subjects.
 
 ## Existing patient records
 

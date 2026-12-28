@@ -1,4 +1,26 @@
-# Deployment status and remaining work
+# IntimaYucare deployment status and remaining work
+
+## Current release (28 December 2026)
+
+Production origin: `https://intimayucare.com`. The owner approved the Phase 2 release of source `9c61a491394da3b03c7dbd2ddb5c1eb6610e821c` and documentation updates. **Release deployment result: awaiting the final smoke-test receipt.** See [Phase 2 release](PHASE_2_REDESIGN.md) for commit/deployment references and the [release and recovery procedure](DEPLOYMENT_GUIDE.md).
+
+| Item | Evidence and state |
+| --- | --- |
+| Phase 1 checkpoint | Tag `phase-1-intimayucare-domain-migration-complete` at `698cf92`, previous Pages and Worker versions available at release preflight. |
+| D1 | Existing `intimacare` binding/UUID confirmed. Seven migration entries `0001`–`0007` already applied. No Phase 2 schema change required. |
+| Cloudflare | Existing project and Worker, custom domain and free-tier setup preserved. |
+| Source checks | Phase 2 typecheck, 35 unit tests, 62 browser cases, 120 responsive route/viewport checks, production build, gateway integration and GitHub CI run 29 passed before this documentation release. |
+| Google OAuth | External / In production at last observation. New-domain callback and Branding URLs were saved during Phase 1; review remained in progress. Consent logo/name review after redesign not re-inspected or changed. |
+| Search Console | Domain property `intimayucare.com` verified by DNS TXT; sitemap processed successfully with 14 discovered public URLs on 27 Dec. Owner confirmed `/en` indexed; remaining actual index records unverified. No resubmission or indexing request in Phase 2 release. |
+| Recovery | Earlier isolated restore passed and owner confirmed off-device/key recovery. Candidate archive presence and D1 Time Travel bookmark availability rechecked, no new restoration or backup rotation. See [backup guide](BACKUP_AND_RESTORE.md). |
+| Deferred owner checks | Patient Google login, doctor password/TOTP, Android/iPhone installed-PWA notifications, both doctor photographs. All four are pending after redesign; no live login, subscription or data modification performed in this release. |
+
+Final SEO/Google review follow-up is separate. A prior success on the former host is historical rather than fresh redesigned-site assurance. Billing was previously owner-confirmed; current account-wide billing is not re-audited. Backup automation and additional retention-cleanup implementation remain out of scope; approved policy commitments and the existing non-destructive preview are retained.
+
+## Historical records (19 and 27 December 2026)
+
+The following dated records preserve evidence of earlier release stages, including the former hostname and earlier Google review. Their pending statements, URLs and procedures describe those stages only. Use the current sections and linked guides above for all new work.
+
 
 Phase 2 branch: [approved redesign and release notes](PHASE_2_REDESIGN.md). The records below describe earlier production observations; the Phase 2 code still requires production release approval. Existing OAuth branding verification remains a separate Google process.
 

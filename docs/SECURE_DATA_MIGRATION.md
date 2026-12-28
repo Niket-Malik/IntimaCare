@@ -1,5 +1,9 @@
 # Secure migration to Cloudflare D1
 
+## Current production boundary
+
+IntimaYucare is live on `https://intimayucare.com` with private Worker `intimacare-backend`, existing D1 `intimacare` and Pages gateway `intimacare-clinic`. Phase 2 preflight confirmed UUID and migrations 0001–0007. No import, schema migration, data copy or credential change is required for Phase 2. Use [current release and rollback](DEPLOYMENT_GUIDE.md). The original migration plan and older partial-review notes below are historical and must not be rerun against production.
+
 ## Current scope and status — supersedes historical preparation notes
 
 Owner decision: backup-rotation automation and additional retention-cleanup implementation are not required / out of scope for the current work. Existing local preparation is preserved but is not a release requirement or Google Branding blocker. Do not run/publish/deploy it or purge records/backups under this documentation task. The live Privacy Policy commitments remain unchanged: recovery backups may retain deleted information until replacement/removal during routine rotation; there is no fixed backup-expiry promise. This scope decision does not cancel the clinic’s approved retention/deletion commitments.
