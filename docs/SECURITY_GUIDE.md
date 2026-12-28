@@ -87,3 +87,7 @@ Before any eventual cleanup: verify the actual final date, check each exception,
 ## Operational security
 
 Review data access, security and privacy obligations with a qualified adviser. Maintain the approved clinic privacy-request and deletion procedures, consent version and incident response. Keep encrypted backups and wrapping secrets in separate secure storage. See [backup and recovery](BACKUP_AND_RESTORE.md).
+
+## Website terms
+
+The bilingual Terms and Privacy Policy are published at `/en/privacy` and `/hi/privacy` on the production origin. Appointment requests require clinic confirmation; cancellation is available subject to the displayed workflow. Guest private links allow access and cancellation. Contact details are available through the Contact page. The clinic manages the approved privacy requests and policy details.

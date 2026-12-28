@@ -40,4 +40,4 @@ The active production configuration is `wrangler.backend.jsonc` and `pages/wrang
 | [Backup](docs/BACKUP_AND_RESTORE.md) | Recovery and rotation planner |
 | [Testing](docs/TESTING.md) | Local and CI checks |
 
-Licensed under [MIT](LICENSE). Logo B and hero artwork are stored in the application; Fontsource fonts, Lucide icons and Google sign-in mark retain their applicable attribution and usage terms.
+Licensed under [MIT](LICENSE). Logo B uses the approved 160×160 vector from Figma node `1:9`; 192/512px icons retain the approved vector on ivory. The hero is the approved editorial still life, with responsive WebP/AVIF variants. Fontsource fonts, Lucide icons and Google sign-in mark retain their applicable attribution and usage terms.

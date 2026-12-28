@@ -41,7 +41,7 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | D1 database integrity | DONE | Read-only integrity: quick_check ok, zero FK violations, seven migrations; existing DB identity. |
 | Production data preservation | DONE | Read-only integrity: quick_check ok, zero FK violations, seven migrations; existing DB identity. |
 | Rollback readiness | DONE | Prior deployment versions and Git checkpoints retained. |
-| GitHub CI verification | DONE | Prior application GitHub Verify run 36 successful; current cleanup targeted checks recorded below. |
+| GitHub CI verification | DONE | GitHub Verify run [40](https://github.com/Niket-Malik/IntimaYucare/actions/runs/52317991487) successful, including full automated suite. |
 | Technical identity cleanup | DONE | Current user-facing identity consistent; technical identifiers retained for compatibility and platform safety. |
 | Turnstile widget display name | DONE | Existing widget renamed; sole hostname, sitekey and managed mode unchanged. |
 | Final documentation consolidation | DONE | Current standalone guides, one authoritative task tracker. |
@@ -59,10 +59,14 @@ Backup automation and additional retention-cleanup implementation remain outside
 
 ## Production release
 
-Previous application `95fa302`, Pages `c0e82474-5fa4-4394-bea3-cb5339723ef0`, Worker `03da34a7-c74d-47a7-bbb3-6854c6e73daf`. See [deployment guide](DEPLOYMENT_GUIDE.md) for rollback.
+Current application `2473aa82872d0acd2d70657d6f295d4aea979c62`, Worker `593f74c8-96f8-4beb-b94f-ae0199ea69a0` (100% active); gateway unchanged, Pages `c0e82474-5fa4-4394-bea3-cb5339723ef0`. Previous Worker `03da34a7-c74d-47a7-bbb3-6854c6e73daf` is the immediate rollback target. See [deployment guide](DEPLOYMENT_GUIDE.md).
 
 ## Verification and platform constraints
 
 Targeted checks: TypeScript, Vite production build, 10 unit cases, production-origin gateway integration (including rejection of known foreign subscription and continued unknown-origin delivery), and 13 isolated browser cases passed. All 38 documentation links resolved. The D1 read-only check found four subscriptions without origin metadata, zero conclusively foreign; no subscription or patient/appointment row was deleted. D1 quick_check passed, foreign-key violations zero, seven migrations applied.
 
 The Pages project has one public custom domain plus its platform-generated hostname; no second custom domain. Exact-origin rejection covers the generated hostname and preview aliases. Production/preview automatic deployment remains disabled. The GitHub integration retained its previous display name even after the same-repository metadata update; disconnect/reconnect is unnecessary for direct reviewed releases and risks reauthorization. Worker and D1 resource names, active workspace root, session and preference keys, archive format, older cache cleanup prefix, delivery tags and test compatibility references remain to preserve functionality and recovery. Original MIT copyright wording is retained. DNS record API access was denied; current HTTPS and public DNS remain verifiable, and no DNS modification was made. Google branding completion is owner-confirmed; the previously verified exact callback and sole production origin were preserved without console edits.
+
+Final live verification: all 14 public pages returned 200 with current canonical branding, the service worker matched the build hash, protected routes were noindex, and thirteen generated-hostname probes (including a non-authenticated push registration attempt) returned 421 without Location headers. All 16 Worker binding names/types match the prior version. Post-release D1 confirmed quick_check ok, zero foreign-key violations, seven migrations and five subscriptions: one current-origin, four unknown, zero confirmed foreign. No subscriptions were removed by cleanup.
+
+The repository traversal found 111 legacy-name occurrences before cleanup and 67 after (case-insensitive matches including Hindi spelling); the remaining occurrences are confined to compatibility/persistence or infrastructure identifiers, old-origin regression fixtures and copyright. No user-facing old brand remains. The 30 documentation files under `docs` were consolidated to 11; 22 superseded guides removed from the current tree and three focused guides added. Git preserves all earlier documentation. No active workspace root, backup archive or production resource was moved or recreated.
