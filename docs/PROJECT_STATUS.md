@@ -54,6 +54,10 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | Google Search description refresh | EXTERNAL | Subject to Google crawling and search processing. |
 | Google Search favicon refresh | EXTERNAL | Subject to Google crawling and search processing. |
 | Custom GitHub social preview image | OPTIONAL | Only if separately requested. |
+| Permanent hostname rejection implementation | PENDING | Local 410 gateway test passed; pending live verification. |
+| Official-domain SEO protection | PENDING | Baseline 14 public pages and metadata recorded; pending post-release check. |
+| Search Console removal submission | PENDING | Existing retired URL-prefix property verified owner; 1 indexed URL, 1 not indexed; obsolete sitemap reported Couldn't fetch. |
+| Google permanent deindexing | EXTERNAL | Google must recrawl and remove the indexed result. |
 
 Backup automation and additional retention-cleanup implementation remain outside scope. See [Security](SECURITY_GUIDE.md) and [Backup](BACKUP_AND_RESTORE.md) for approved policy and operational procedures.
 
