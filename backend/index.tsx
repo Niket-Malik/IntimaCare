@@ -83,7 +83,8 @@ app.get('*',async c=>{
   const generalDescription=descriptions[page]?tr(lang,descriptions[page]):settings.seo[lang]
   const pageDescription=page==='contact'?tr(lang,'contactSeo'):page==='services'?tr(lang,'seoServices'):generalDescription
   // Keep homepage search copy concise even when saved general SEO mentions hours.
-  const description=page===''?tr(lang,'homeSeo'):pageDescription
+  const serviceNames=page==='services'?catalog.map(service=>service.title[lang]).filter(Boolean).join(' · '):''
+  const description=page===''?tr(lang,'homeSeo'):(serviceNames?pageDescription+' '+serviceNames:pageDescription).slice(0,240)
   let metadata='<title>'+html(title)+'</title><meta name="description" content="'+html(description)+'">'
   if(known){
     const clinicName=settings.clinicName[lang]
