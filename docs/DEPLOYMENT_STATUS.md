@@ -1,6 +1,6 @@
 # IntimaYucare deployment status and remaining work
 
-See [production polish](PRODUCTION_POLISH.md) for the latest consolidated hotfix, repository rename, and validation/production receipt.
+**Latest production release (28 December 2026):** application `95fa302`, Pages `c0e82474-5fa4-4394-bea3-cb5339723ef0`, Worker `03da34a7-c74d-47a7-bbb3-6854c6e73daf`. See [production polish](PRODUCTION_POLISH.md) for current validation, Google branding review, repository rename and rollback receipt. The Phase 2 baseline below is historical.
 
 ## Phase 2 release baseline (28 December 2026)
 
