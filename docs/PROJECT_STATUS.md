@@ -45,7 +45,7 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | Technical identity cleanup | DONE | Current user-facing identity consistent; technical identifiers retained for compatibility and platform safety. |
 | Turnstile widget display name | DONE | Existing widget renamed; sole hostname, sitekey and managed mode unchanged. |
 | Final documentation consolidation | DONE | Current standalone guides, one authoritative task tracker. |
-| Retired-origin notification subscription cleanup | PENDING | Read-only audit: 5 subscriptions (1 confirmed current, 4 unknown, 0 confirmed retired or expired). Zero eligible deletions; explicit foreign-origin delivery blocked. Device-local cleanup and acceptance of retained unknown devices await owner confirmation. |
+| Retired-origin notification subscription cleanup | DONE | Owner confirmed manually checking and removing old-domain notification permissions. Dec 30 read-only production audit: 2 subscriptions (1 current origin, 1 unknown origin, 0 retired or other origin, 0 identifiable expired). Unknown-origin subscription retained; no database changes by Codex. |
 | Restore both original doctor photographs | DEFERRED | Owner postponed. |
 | Physical iPhone PWA notification testing | DEFERRED | Owner postponed. |
 | Hindi homepage indexing verification | DONE | Google Search Console URL Inspection: URL is on Google / Page is indexed. Last crawl Dec 28, 2026, 12:16:21 PM (Googlebot smartphone); crawl and indexing allowed, fetch successful. Declared and Google-selected canonical are the inspected `/hi` URL. Live HTTP 200, self canonical, en/hi/x-default alternates, no noindex, sitemap inclusion verified. Inspection discovery reports Temporary processing error for sitemaps; the live sitemap returns 200 with all 14 URLs, including `/hi`. No indexing request was needed. |
@@ -59,7 +59,7 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | Search Console removal submission | DONE | Verified owner; prefix request accepted Dec 28, 2026. Read-only check Dec 30: status Temporarily removed. Obsolete sitemap removed, submitted list empty at submission. |
 | Google permanent deindexing | EXTERNAL | Dec 30, 2026: temporary removal confirmed; three direct Google searches show no retired-host results. Page indexing report last updated Dec 25 still lists 1 indexed (`/en`) and 1 not indexed (Page with redirect). URL Inspection still reports Page is indexed, last crawl Dec 18, 11:58:02 PM, before the 410 release. Live 410 confirmed but Google processing not established. Recheck Jan 6, 2027. |
 
-Task counts (Dec 30, 2026): 54 tracked, 47 DONE, 1 PENDING, 3 DEFERRED, 2 EXTERNAL, 1 OPTIONAL. Completion is 47/54 (87.0%), including deferred and optional items in the denominator.
+Task counts (Dec 30, 2026): 54 tracked, 48 DONE, 0 PENDING, 3 DEFERRED, 2 EXTERNAL, 1 OPTIONAL. Completion is 48/54 (88.9%), including deferred and optional items in the denominator.
 
 Backup automation and additional retention-cleanup implementation remain outside scope. See [Security](SECURITY_GUIDE.md) and [Backup](BACKUP_AND_RESTORE.md) for approved policy and operational procedures.
 
@@ -105,7 +105,7 @@ Targeted isolated regression tests exercise current-origin authenticated registr
 
 Final live smoke after the Worker-only release confirmed public homepage and service worker 200, retired registration 410 with no redirect, current API foreign-origin and unauthenticated registration 403, and all 16 Worker binding names/types equal to the prior version. Production D1 still has 5 subscriptions (1 current, 4 unknown, 0 confirmed retired or expired); integrity ok, no foreign-key violations, 7 migrations. No existing subscription, patient or appointment row was removed or modified by cleanup, and no production notification was sent for testing. The Pages gateway and HTTP 410 behavior are unchanged.
 
-[GitHub Verify run 46](https://github.com/Niket-Malik/IntimaYucare/actions/runs/52355464125) passed. Android access unavailable in the current session; owner confirmation of site-specific Brave cleanup and retention of the four unidentified subscriptions is still required. The subscription cleanup status therefore remains PENDING.
+[GitHub Verify run 46](https://github.com/Niket-Malik/IntimaYucare/actions/runs/52355464125) passed. On Dec 30, the owner confirmed manually checking and removing old-domain notification permissions. A read-only production D1 aggregate returned 2 registrations: 1 current, 1 unknown, 0 retired, 0 other origin and 0 identifiable expired (no elapsed explicit expiry or recorded 404/410 delivery evidence for current registrations). The unknown origin remains unidentified and is preserved. Query metadata confirmed zero rows written. Cleanup is DONE based on the owner confirmation and aggregate audit.
 
 ## Google search branding verification — 28 December 2026
 
