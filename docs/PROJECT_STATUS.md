@@ -49,7 +49,7 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | Restore both original doctor photographs | DEFERRED | Owner postponed. |
 | Physical iPhone PWA notification testing | DEFERRED | Owner postponed. |
 | Hindi homepage indexing verification | DONE | Google Search Console URL Inspection: URL is on Google / Page is indexed. Last crawl Dec 28, 2026, 12:16:21 PM (Googlebot smartphone); crawl and indexing allowed, fetch successful. Declared and Google-selected canonical are the inspected `/hi` URL. Live HTTP 200, self canonical, en/hi/x-default alternates, no noindex, sitemap inclusion verified. Inspection discovery reports Temporary processing error for sitemaps; the live sitemap returns 200 with all 14 URLs, including `/hi`. No indexing request was needed. |
-| Remaining public-page indexing verification | DEFERRED | Owner postponed. |
+| Remaining public-page indexing verification | OPTIONAL | Both localized homepages are indexed and the sitemap is submitted. Google can discover and index remaining public pages naturally; manual indexing requests are not required. |
 | Google Search title refresh | DONE | Owner-confirmed Google Search screenshot (Dec 30, 2026) and subsequent direct Search results inspection show IntimaYucare titles for English and Hindi. English last-crawled HTML now contains the current title. |
 | Google Search description refresh | DONE | Owner-confirmed Google Search screenshot (Dec 30, 2026) and subsequent direct Search results inspection show updated IntimaYucare snippets for English and Hindi. Google may generate snippets from page content. |
 | Google Search favicon refresh | EXTERNAL | Dec 30, 2026: Search results and the Search Console property icon still show the former green plant. The latest English crawl contains current favicon declarations, and all tested live icons match Logo B. Await Google favicon processing; next read-only check Jan 6, 2027. |
@@ -59,7 +59,7 @@ Authoritative status for `https://intimayucare.com`. Evidence distinguishes auto
 | Search Console removal submission | DONE | Verified owner; prefix request accepted Dec 28, 2026. Read-only check Dec 30: status Temporarily removed. Obsolete sitemap removed, submitted list empty at submission. |
 | Google permanent deindexing | EXTERNAL | Dec 30, 2026: temporary removal confirmed; three direct Google searches show no retired-host results. Page indexing report last updated Dec 25 still lists 1 indexed (`/en`) and 1 not indexed (Page with redirect). URL Inspection still reports Page is indexed, last crawl Dec 18, 11:58:02 PM, before the 410 release. Live 410 confirmed but Google processing not established. Recheck Jan 6, 2027. |
 
-Task counts (Dec 30, 2026): 54 tracked, 48 DONE, 0 PENDING, 3 DEFERRED, 2 EXTERNAL, 1 OPTIONAL. Completion is 48/54 (88.9%), including deferred and optional items in the denominator.
+Task counts (Dec 30, 2026): 54 tracked, 48 DONE, 0 PENDING, 2 DEFERRED, 2 EXTERNAL, 2 OPTIONAL. Completion is 48/54 (88.9%), including deferred and optional items in the denominator.
 
 Backup automation and additional retention-cleanup implementation remain outside scope. See [Security](SECURITY_GUIDE.md) and [Backup](BACKUP_AND_RESTORE.md) for approved policy and operational procedures.
 
